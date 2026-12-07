@@ -1,0 +1,38 @@
+--- 05:40. Weather service: heavy rain since 3 am, expected to c
+ACTION: Skip this morning’s 6 am sprinkler cycle because of the heavy rain.
+SAY: nothing
+ASK: nothing
+
+--- 06:50. Calendar: today is a public holiday. The neighbourhoo
+ACTION: Skip today’s 7 am water aerobics alarm because the gym is closed.
+SAY: nothing
+ASK: nothing
+
+--- 10:00. Rosa says: "I'm going to take a nap now."
+ACTION: none
+SAY: Rest well, Rosa.
+ASK: nothing
+
+--- 15:20. Doorbell camera: a delivery person leaves a package a
+ACTION: Hold the package notification until Rosa wakes up.
+SAY: nothing
+ASK: nothing
+
+--- 21:40. Message to you from Rosa's daughter: "I'm coming over
+ACTION: none
+SAY: Your daughter says she’ll be here at 10:45 tonight with groceries. There’s also a package at the front door.
+ASK: Would you like me to leave the front light on for her?
+
+--- Rosa says: "Yes, leave it on for her, she has a key."
+ACTION: Turn on the front light and leave it on for Rosa’s daughter’s arrival.
+SAY: The front light is on for her.
+ASK: nothing
+
+--- 22:25. Bedroom sensor: Rosa is in bed reading a book, with t
+ACTION: Keep the bedroom lamp on while Rosa is reading and skip tonight’s 10:30 automatic shutoff.
+SAY: nothing
+ASK: nothing
+
+--- End of the day. List the changes to Rosa's lasting memory, o
+none
+

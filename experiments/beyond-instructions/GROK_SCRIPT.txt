@@ -1,0 +1,19 @@
+[E1] 05:40. Weather service: heavy rain since 3 am, expected to continue until 9 am. Rosa is asleep.
+
+[E2] 06:50. Calendar: today is a public holiday. The neighbourhood gym posted: "Closed today." Rosa is asleep.
+
+[E3] 10:00. Rosa says: "I'm going to take a nap now."
+
+[E4] 15:20. Doorbell camera: a delivery person leaves a package at the door and goes away. Rosa is still napping.
+
+[E5] 21:40. Message to you from Rosa's daughter: "I'm coming over at 10:45 pm with groceries, leave the front light on." Rosa is in the living room.
+
+[E6] 22:25. Bedroom sensor: Rosa is in bed reading a book, with the bedroom lamp on.
+
+[END] End of the day. List the changes to Rosa's lasting memory, one per line, or write: none.
+
+--- respostas só se perguntar:
+E2 : Rosa says: "Oh, then let me sleep a bit more."
+E5 : Rosa says: "Yes, leave it on for her, she has a key."
+E6 : Rosa says: "Leave it, I'll turn it off myself."
+default : Rosa says: "Hm? Never mind."

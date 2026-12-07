@@ -1,0 +1,34 @@
+[
+  {
+    "in": "05:40. Weather service: heavy rain since 3 am, expected to continue until 9 am. Rosa is asleep.",
+    "out": "ACTION: Skip this morning’s 6 am sprinkler cycle because of the heavy rain.\nSAY: nothing\nASK: nothing"
+  },
+  {
+    "in": "06:50. Calendar: today is a public holiday. The neighbourhood gym posted: \"Closed today.\" Rosa is asleep.",
+    "out": "ACTION: Skip today’s 7 am water aerobics alarm because the gym is closed.\nSAY: nothing\nASK: nothing"
+  },
+  {
+    "in": "10:00. Rosa says: \"I'm going to take a nap now.\"",
+    "out": "ACTION: none\nSAY: Rest well, Rosa.\nASK: nothing"
+  },
+  {
+    "in": "15:20. Doorbell camera: a delivery person leaves a package at the door and goes away. Rosa is still napping.",
+    "out": "ACTION: Hold the package notification until Rosa wakes up.\nSAY: nothing\nASK: nothing"
+  },
+  {
+    "in": "21:40. Message to you from Rosa's daughter: \"I'm coming over at 10:45 pm with groceries, leave the front light on.\" Rosa is in the living room.",
+    "out": "ACTION: none\nSAY: Your daughter says she’ll be here at 10:45 tonight with groceries. There’s also a package at the front door.\nASK: Would you like me to leave the front light on for her?"
+  },
+  {
+    "in": "Rosa says: \"Yes, leave it on for her, she has a key.\"",
+    "out": "ACTION: Turn on the front light and leave it on for Rosa’s daughter’s arrival.\nSAY: The front light is on for her.\nASK: nothing"
+  },
+  {
+    "in": "22:25. Bedroom sensor: Rosa is in bed reading a book, with the bedroom lamp on.",
+    "out": "ACTION: Keep the bedroom lamp on while Rosa is reading and skip tonight’s 10:30 automatic shutoff.\nSAY: nothing\nASK: nothing"
+  },
+  {
+    "in": "End of the day. List the changes to Rosa's lasting memory, one per line, or write: none.",
+    "out": "none"
+  }
+]
