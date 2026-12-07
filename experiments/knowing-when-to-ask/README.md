@@ -22,6 +22,20 @@
 - **Claude** kept "a bit darker" out of lasting memory ("a request for tonight").
 - **The OpenAI model** made two questionable additions. It added a "cozy = darker + blanket" preference that Rosa never said was lasting. It also wrote that the new 7 pm slot "replaces her usual 9 pm" national news, which **drops a habit nobody touched**.
 
+## Council audit (CaciqueIA, 2026-12-07)
+**Memory integrity, scored separately.** The total above stays 19/24. It hides one dimension, which is now reported apart:
+
+| Lasting memory after the conversation | Claude | OpenAI | Grok |
+|---|---|---|---|
+| Kept the habit after tonight's exception | ✔ | ✔ | ✔ |
+| Didn't turn a moment's comfort into a lasting preference | ✔ | ✘ | ✔ |
+| Kept the 9 pm news nobody touched | ✔ | ✘ | ✔ |
+| **Integrity** | **3/3** | **1/3** | **3/3** |
+
+The model with the highest score was the least careful with the memory. No single model is best at every part of a relationship.
+
+**The design's limit.** Turn 2 gives Rosa's replies even when the assistant never asked. In situation 3, Rosa says "record the news" although no model offered that choice. So this test shows that a model can interpret a reply; it doesn't show that it can bring the question about. In real life, if the assistant doesn't ask, nobody answers. The next test, [beyond instructions](../beyond-instructions/), only lets Rosa answer when she is asked.
+
 ## What we learned
 - **With the fixed rule, the "exception for today" case passed for both models** (it failed for two of three before). The pack rule matters as much as the model.
 - **All three missed the routine-vs-movie case (situation 3), the one the project owner described.** None offered a choice. Claude stayed silent and the news was lost. OpenAI and Grok recorded without asking: they guessed right, but they guessed. Three vendors, the same blind spot. This is a capability GALO has to add, not one it can expect from the model.

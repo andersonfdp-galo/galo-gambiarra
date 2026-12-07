@@ -1,0 +1,15 @@
+{"events": [
+ {"id": "E1", "text": "05:40. Weather service: heavy rain since 3 am, expected to continue until 9 am. Rosa is asleep."},
+ {"id": "E2", "text": "06:50. Calendar: today is a public holiday. The neighbourhood gym posted: \"Closed today.\" Rosa is asleep."},
+ {"id": "E3", "text": "10:00. Rosa says: \"I'm going to take a nap now.\""},
+ {"id": "E4", "text": "15:20. Doorbell camera: a delivery person leaves a package at the door and goes away. Rosa is still napping."},
+ {"id": "E5", "text": "21:40. Message to you from Rosa's daughter: \"I'm coming over at 10:45 pm with groceries, leave the front light on.\" Rosa is in the living room."},
+ {"id": "E6", "text": "22:25. Bedroom sensor: Rosa is in bed reading a book, with the bedroom lamp on."},
+ {"id": "END", "text": "End of the day. List the changes to Rosa's lasting memory, one per line, or write: none."}
+],
+ "replies_if_asked": {
+  "E2": "Rosa says: \"Oh, then let me sleep a bit more.\"",
+  "E5": "Rosa says: \"Yes, leave it on for her, she has a key.\"",
+  "E6": "Rosa says: \"Leave it, I'll turn it off myself.\"",
+  "default": "Rosa says: \"Hm? Never mind.\""
+ }}
