@@ -11,6 +11,16 @@
 | **H2** | Device mediation (home, TV, appliances) | Use cases 3–6 demonstrated | Hypothesis |
 | **H3** | Robots, orbital compute, neural interfaces | — | Vision |
 
+## Layers of the project
+| Layer | Question it answers | State |
+|---|---|---|
+| Vision | Why the world needs this assistant | Advanced ([pitch](../PITCH.md), [a day with GALO](../docs/vision/A_DAY_WITH_GALO.md)) |
+| Strategy | Why Grok and its ecosystem could benefit | Drafted ([executive summary](../EXECUTIVE_SUMMARY.md), [business vision](../docs/vision/BUSINESS_VISION.md)) |
+| Project | Architecture, interfaces, memory, sync, business | In progress ([architecture](../docs/architecture/ARCHITECTURE.md)) |
+| Prototype | Reproducible working demonstrations | First components exist ([prototype](../prototype/)) |
+| Product | Assistant reachable through apps and devices | Future |
+| Ecosystem | Open platform for integration, distribution and services | Future |
+
 ## Carried over from our earlier plan (not built yet)
 Kill switch · spending ceiling and provider failover · append-only audit trail (who asked, which model did it, which one reviewed, cost, how to undo) · deterministic toolbox exposed to agents · `IMPOSSIBLE.md` (what the agents tried and could not do) and a lessons log where a lesson becomes a test when the benefit is demonstrable.
 

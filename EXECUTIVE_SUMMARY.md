@@ -1,0 +1,48 @@
+# Executive summary (5 minutes)
+
+*Independent, open-source project (Apache-2.0). Not affiliated with xAI, X, SpaceX, Tesla or any company named here.*
+
+## The thesis
+The AI race is a race for the best model. A second race matters at least as much: the race for **the relationship between people and technology**. The model race is won by answering best; the relationship race by understanding the person, staying with them through life, and connecting them to whatever technology helps.
+
+**Grok doesn't have to win every benchmark to become the interface between people and technology.** An assistant that owns the relationship can call any intelligence, including a competitor's, when it is better for the task.
+
+## The problem
+Most people will never read a manual, configure an agent or write a prompt. The capability of AI, cars, robots and connected homes stops at that point. Each device brings its own assistant, and each starts from zero.
+
+## The proposal: GALO GAMBIARRA
+**One human. One relationship. Every technology.** A personal assistant that:
+1. **Remembers the person.** It keeps an open, portable memory that the person owns. That memory survives any change of model, device, vendor or plan.
+2. **Shows up everywhere.** Phone, computer, TV, car, home devices, whatever is at hand, from any maker.
+3. **Keeps working offline.** It does less without a signal but forgets nothing, and it catches up when the connection returns.
+4. **Uses the best intelligence for each task.** It is GrokBot-first and model-independent by design.
+5. **Builds the bridge when there isn't one (the gambiarra).** It finds, adapts or builds the missing integration, then tests it.
+6. **Reviews before it acts (PICO).** Another agent reviews independently, and the author answers each point.
+
+## What exists today (verifiable in this repository)
+| Component | State |
+|---|---|
+| Relationship memory: open format v0.2 with history, hash-verified export/import, data classification | **Exists**: 15 tests, CI. Read correctly by models from two vendors (Claude, OpenAI) |
+| Bridge between agents: request → memory → executor → independent reviewer of another vendor → the executor answers each point → second review → delivery | **Experimental**, several real rounds; 1 human intervention, 0 messages carried by hand |
+| Privacy by design: restricted data never leaves; executors see only what the task needs and nothing of the owner's accounts | **Tested**, including a real problem our trials found and fixed |
+| Offline continuity (local-first) | **Designed**; implementation in progress |
+| Grok / Grok Bot | **Not yet run.** A ready-made [first test](experiments/grokbot-first-test/) needs only access |
+| Devices, TVs, cars, homes | **Vision** |
+
+## Why Grok and its ecosystem
+Several pieces of the convergence are already public:
+- Grok runs in Tesla cars with voice commands for navigation, calls, music and climate ([Tesla support](https://www.tesla.com/en_ie/support/grok)).
+- Grok Bot offers persistent agents with their own computer, routines and a template marketplace.
+- Starlink reaches places with no other infrastructure.
+- Grok Build kept OpenAI's models after a December 2026 agreement (Reuters).
+
+What is missing is the layer that ties them to *each person*: a relationship that is permanent, portable and trusted. That layer must also work with devices from other companies. **The more it interoperates, the bigger the market.**
+
+## Business (hypotheses)
+Possible revenue: compute plans (free, standard, premium), a marketplace, licensing to device makers, infrastructure, transactions the person asks for, and organizations. Arithmetic, not a forecast: 1 billion users × 5% paying × US$ 5/month ≈ US$ 3 billion/year from subscriptions alone. Trust is the business model: **the person pays for capability, never to be recognised by their own assistant**, and their memory is never the product. Details: [business vision](docs/vision/BUSINESS_VISION.md).
+
+## What we ask of the Grok for Builders program
+Access to Grok Bot to run the first tests and publish them, good or bad, plus contact with the team on persistence, export and integrations. We are not asking for partnership or endorsement.
+
+## Read next
+[60-second pitch](PITCH.md) · [A day with GALO](docs/vision/A_DAY_WITH_GALO.md) · [Architecture](docs/architecture/ARCHITECTURE.md) · [Prototype and evidence](prototype/) · [Roadmap](roadmap/ROADMAP.md) · [Sources](research/SOURCES.md)

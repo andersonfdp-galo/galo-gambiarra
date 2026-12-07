@@ -11,6 +11,19 @@ An open-source initiative conceived in response to the [Grok for Builders](https
 
 🇧🇷 [Leia em português](README.pt-BR.md)
 
+## The missing link
+**One human. One relationship. Every technology.** The AI race is a race for the best model. GALO is about a second race: the relationship between people and technology. *Grok doesn't have to win every benchmark to become the interface between humanity and technology.*
+
+| If you have… | Read |
+|---|---|
+| 1 minute | [The pitch](PITCH.md) (EN/PT) · [visual page](https://andersonfdp-galo.github.io/galo-gambiarra/) |
+| 2 minutes | [A day with GALO](docs/vision/A_DAY_WITH_GALO.md) |
+| 5 minutes | [Executive summary](EXECUTIVE_SUMMARY.md) |
+| 10 minutes | [Business vision](docs/vision/BUSINESS_VISION.md) · [Ecosystem](docs/vision/ECOSYSTEM.md) |
+| An engineer's eye | [Architecture](docs/architecture/ARCHITECTURE.md) · [Prototype, tests, evidence](prototype/) · [Roadmap](roadmap/ROADMAP.md) · [Sources](research/SOURCES.md) |
+
+Vision, project and prototype are kept apart: every page says what exists, what is being built and what is a hypothesis.
+
 ---
 
 ## The problem

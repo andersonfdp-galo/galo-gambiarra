@@ -12,6 +12,7 @@
 | **Tesla** | The car and home energy as everyday interfaces | Available | H2: hypothesis |
 | **Optimus** | Physical action: *"wash the dishes"*, asked for by the assistant, not programmed by the human | In development | H3: hypothesis |
 | **Neuralink** | New ways for people with disabilities to interact | Research / trials | H3: hypothesis |
+| **Everyone else's devices** | Android and iOS phones, TVs of any maker, other car brands, Alexa-type speakers, appliances. **Indispensable:** an assistant that works only inside one ecosystem is a feature, not a universal assistant | Available | H1/H2: hypothesis |
 
 ## Why a mediator matters
 Every piece above is built for mass adoption. Mass adoption fails at the same point it always has: people who won't read the manual. A robot nobody knows how to instruct, or a car whose features nobody discovers, is value left on the table. The assistant that **understands the person** turns capability into use. It may be the product that sells every other product.

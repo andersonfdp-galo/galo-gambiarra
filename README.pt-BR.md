@@ -9,6 +9,11 @@
 
 Iniciativa de código aberto concebida a partir do programa [Grok for Builders](https://grok.com/builders). É independente: **sem afiliação, endosso ou parceria com xAI, X, SpaceX, Tesla ou Neuralink.**
 
+## O elo que falta
+**Um humano. Um relacionamento. Todas as tecnologias.** A corrida da IA é a corrida pelo melhor modelo. O GALO trata de uma segunda corrida: a do relacionamento entre as pessoas e a tecnologia. *O Grok não precisa vencer todos os benchmarks para se tornar a interface entre a humanidade e a tecnologia.*
+
+Em 1 minuto: [o pitch](PITCH.md#o-elo-que-falta) · [página visual](https://andersonfdp-galo.github.io/galo-gambiarra/). Em 5 minutos: [resumo executivo](EXECUTIVE_SUMMARY.md) (em inglês). Para engenheiros: [arquitetura](docs/architecture/ARCHITECTURE.md) e [protótipo](prototype/).
+
 ## O problema
 - Minha mulher queria a velocidade 9 do liquidificador para um suco; o manual diz velocidade 3, senão fica aguado.
 - A embalagem do pão de queijo traz temperatura e tempo, e quase todo mundo queima sem ler.
