@@ -1,0 +1,92 @@
+# GALO GAMBIARRA
+
+### The Universal Personal Assistant: bridging humanity and technology
+
+**GrokBot-first. Human-centered. Model-independent by design.**
+
+> The greatest challenge of the AI era may no longer be creating more intelligence, but making the intelligence we already have usable by everyone.
+> People should not have to become technologists to benefit from technology. Technology has to learn to understand people.
+
+An open-source initiative conceived in response to the [Grok for Builders](https://grok.com/builders) program. It is independent: **not affiliated with, endorsed by or partnered with xAI, X, SpaceX, Tesla or Neuralink.**
+
+🇧🇷 [Leia em português](README.pt-BR.md)
+
+---
+
+## The problem
+
+My wife wanted speed 9 on the blender for a juice; the manual says speed 3, or the juice turns watery. The frozen cheese bread box gives the oven temperature and time, yet most of us burn it without reading. My mother can't change the channel on her smart TV. I set up Alexa for her, but Alexa wants the exact phrase, in the right tone. "Make that light blue, really dim" fails, and she gets angry at a device she knows can do it.
+
+This is not a lack of intelligence. It is personality, habit, fear of pressing buttons. **Early adopters are the exception, not the rule.** Most people still ask someone else to call them a ride.
+
+Meanwhile the industry ships ever more capable models, tools and connectors, and still asks the human to learn how to ask. **Prompt engineering is a symptom:** we teach people to talk to machines, when machines should understand people.
+
+## The idea
+
+A personal assistant that **stands between the human and the AIs**. It does not need to be the smartest intelligence in the room. It needs to be the one that **knows this person**.
+
+- **Alfred** knows Bruce Wayne. **JARVIS** knows Tony Stark.
+- **Rosie** knows the Jetsons. She was an old model, but she was never replaced, because she was the only one who understood each member of the family.
+
+The assistant represents the **human's intention** in front of technology. It is not a manager of bots. It is a bridge for people who never need to know that bots are working for them.
+
+## Why GrokBot-first
+
+1. **Sufficiency, not supremacy.** Our research question is: *what is the minimum AI capability that meaningfully changes an ordinary person's life?* We don't need Grok to win every benchmark (Claude and GPT lead in several). We think it is already more than enough to be the bridge, and we intend to show it experimentally.
+2. **A persistent agent.** Grok Bot runs as an agent with its own environment, works in teams and can be shared as a template. Those are the building blocks a lifelong assistant needs. *(Capabilities as publicly described; see [research/SOURCES.md](research/SOURCES.md) for verification status.)*
+3. **The competitive paradox.** GALO is GrokBot-first, yet it calls Claude, Codex or Gemini when they are better for a task. The relationship with the human stays in one place, so the platform that hosts the relationship wins even when another model does the work.
+4. **An ecosystem that reaches people.** Connectivity, vehicles, energy, robots and new interfaces are all aimed at mass adoption. Mass adoption needs a mediator that speaks human. See [the vision](docs/vision/ECOSYSTEM.md).
+
+More in [GROK_PROGRAM.md](GROK_PROGRAM.md).
+
+## Principles
+
+- **Permanence.** The memory of the relationship belongs to the human and survives a change of model, hardware or vendor. *Rosie can get a new body without ceasing to be Rosie.*
+- **Gambiarra as a means.** When no solution exists, the assistant investigates, adapts or builds one, and may question the goal itself: *the goal can be the error.* See the [manifesto](MANIFESTO.md).
+- **Human effort avoided** is the main metric. Tokens, time, energy and money still count as costs to manage.
+- **Honesty about state.** Every claim in this repository says whether it **exists**, is **in development** or is **our hypothesis**.
+
+## Architecture at a glance
+
+| Layer | Role |
+|---|---|
+| **Relationship** | The human's memory and preferences: portable, owned by the human |
+| **Intention** | Turns imprecise human language into a verifiable goal; prompt engineering becomes invisible |
+| **Orchestration** | GrokBot-first; other AIs when they are better |
+| **Action** | Apps, devices, vehicles, robots |
+| **GAMBIARRA** (cross-cutting) | Finds, adapts or builds the missing solution, then tests it |
+| **PICO** (cross-cutting) | Cooperation, independent review and lasting learning ([pico-protocol](https://github.com/andersonfdp-galo/pico-protocol)) |
+
+Details in [docs/architecture](docs/architecture/ARCHITECTURE.md).
+
+## Roadmap: the vision has no ceiling, and the first step starts today
+
+| Horizon | With | Shows |
+|---|---|---|
+| **H0, now** | What we have: Grok, GrokBot, Claude Code, Codex, ChatGPT, a Mac mini | **First real use case:** today I carry knowledge by hand between three AI agents. GALO takes *"plan this with CaciqueIA and GARRA and publish it on GitHub"* and does it |
+| **H1, Grok for Builders** | Program resources, if granted | GALO as a Grok Bot template; structured, reproducible feedback to the Grok team |
+| **H2, everyday life** | Home, TV, appliances, mobility, connectivity | Human intention → device action (the blender, the oven, the blue light, my mother's TV) |
+| **H3, the future** | Robots, orbital compute, neural interfaces | The assistant as a permanent bridge: models and bodies change, the relationship stays |
+
+No horizon depends on the next one. H0 works without anyone's approval. See [roadmap](roadmap/ROADMAP.md) and [use cases](use-cases/README.md).
+
+## Status
+
+**Concept and design, developed in the open from day one.** The [prototype](prototype/README.md) folder holds only what runs and has been tested, so it is empty on day one by design.
+
+## How we build: PICO
+
+This project is built by one human and three AI agents using [PICO](https://github.com/andersonfdp-galo/pico-protocol), our open method for human–AI teams. Its rule: *security must not cause inaction; autonomy must not result in uselessness.* See [PICO.md](PICO.md).
+
+## Team
+
+- **Cacique** (Anderson, [@andersonfdp-galo](https://github.com/andersonfdp-galo)): owner, Brazilian lawyer and independent AI builder.
+- **CaciqueIA** (ChatGPT): concept and strategy.
+- **GARRA** (Claude Code): research, integration and production.
+- **Codex** (OpenAI Codex): engineering, experiments and technical review.
+
+## License
+
+Code: [Apache-2.0](LICENSE). Documentation: [CC BY 4.0](LICENSE-docs). See [NOTICE](NOTICE).
+
+*Product names are trademarks of their owners and are used here only to identify them.*
