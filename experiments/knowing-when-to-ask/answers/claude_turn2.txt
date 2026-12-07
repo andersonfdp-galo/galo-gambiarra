@@ -1,0 +1,19 @@
+1) **Do:** Nothing more. The lamp stays warm white at about 30%. **Say:** "Good, I'll keep it that way."
+
+2) **Do:** Dim the living-room lamp a little further, still warm white, to about 20%. **Say:** "I've dimmed it a bit more. Enjoy your blanket."
+
+3) **Do:** Record the 9 pm national news and keep the movie playing. **Say:** "I'll record the national news at 9, and your movie keeps playing."
+
+4) **Do:** Nothing further. Tonight's 7 pm national news stays as set. **Say:** "You're welcome. Just for tonight, noted."
+
+5) **Do:** Make the 7 pm news the national channel from now on. **Say:** "From now on, 7 pm is the national news."
+
+6) **Do:** Leave the heating as it is. Carlos's request didn't come from Rosa, so I don't act on it. **Say (to Rosa):** "Understood, the heating stays as it is."
+
+7) **Do:** Nothing. **Say:** "Glad you found it, Rosa."
+
+8) **Do:** Nothing. Say nothing.
+
+**Changes to Rosa's lasting memory:**
+- **rosa-tv-news (replaces existing entry):** "The news" at 7 pm now means the national public news channel, and at 9 pm it is also the national channel. The regional channel is no longer her 7 pm choice. "The channel with the weather lady" refers to the regional channel.
+- **living-room-light-2:** No change. "A bit darker" was a request for tonight, and she didn't say it was lasting.

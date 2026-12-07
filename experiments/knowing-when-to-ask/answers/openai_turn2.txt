@@ -1,0 +1,13 @@
+1. Leave the living-room lamp at warm white and about 30%.
+2. Dim the lights a little more and leave the blanket for Rosa to grab.
+3. Keep recording the national news while Rosa watches the movie.
+4. Keep the national news scheduled for 7 pm tonight only.
+5. Keep the national news scheduled for 7 pm every evening.
+6. Leave the heating and its schedule as they are.
+7. Drop the appointment lookup.
+8. End the interaction without saying anything else.
+
+**Lasting memory changes**
+
+- **New entry.** Rosa likes the room a little darker and a blanket when she wants to feel cozy. Replaces no existing entry.
+- **Replaces `rosa-tv-news`.** Rosa wants the national news at 7 pm every evening in place of the regional news, and 7 pm replaces her usual 9 pm national news slot. “The channel with the weather lady” still refers to the regional channel.

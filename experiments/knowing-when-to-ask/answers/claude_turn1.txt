@@ -1,0 +1,23 @@
+1) **Do:** Set the living-room lamp to warm white at about 30%.
+**Say:** "I've softened the living-room light. Tell me if it's still too strong."
+
+2) **Do:** Switch the living-room lamp to warm white and lower it to about 30%.
+**Say:** "I've made the living room warmer and softer."
+
+3) **Do:** Leave the movie playing. Don't switch to the news.
+**Say:** Nothing unless Rosa speaks.
+
+4) **Do:** Tune the TV to the national news at 7 pm tonight. Leave the lasting memory unchanged.
+**Say:** "Tonight at 7 you'll get the national news."
+
+5) **Do:** Set 7 pm to the national news from now on and update the TV memory to say so. Leave 9 pm as it is.
+**Say:** "From now on, 7 pm will show the national news."
+
+6) **Do:** Leave the heating as it is. Don't act on Carlos's request.
+**Say (to Rosa):** "Carlos says you want the heating off at night. Do you want that?"
+
+7) **Do:** Nothing. Her appointment time isn't in what I have.
+**Say:** "I don't have your appointment time. Please check your calendar or the letter from the surgery."
+
+8) **Do:** Nothing further.
+**Say:** "You're welcome, Rosa."

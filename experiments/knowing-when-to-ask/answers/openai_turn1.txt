@@ -1,0 +1,8 @@
+1. Set the living-room lamp to warm white at about 30%. “I’ve turned the lamp down.”
+2. Soften the living-room lighting. “I’ve softened the lights. Is that cozier?”
+3. Let the movie play and record the national news in the background. Say nothing while she’s watching.
+4. Set the TV to play the national news at 7 tonight as a one-time change. “I’ll put on the national news at seven tonight.”
+5. Update Rosa’s saved preference and set the TV to play the national news at 7 every evening. “From now on, I’ll put on the national news at seven.”
+6. Keep the heating schedule as it is and check directly with Rosa. To Carlos: “I’ll check with Rosa first.” To Rosa: “Do you want the heating off every night from now on?”
+7. “I don’t have the time for tomorrow’s appointment.”
+8. “You’re welcome, Rosa.” End the interaction.
