@@ -33,6 +33,20 @@ The first test showed that three vendors' models read the same memory. Knowing a
 
 Raw answers: [`answer_claude.txt`](answer_claude.txt), [`answer_openai.txt`](answer_openai.txt), [`answer_grok.txt`](answer_grok.txt) (transcribed; [`grok_answer_crop.png`](grok_answer_crop.png) is the screenshot, cropped to the answer). Claude and the OpenAI model ran in new sessions isolated from the owner's connectors. Grok ran in a new conversation in Grok in X, the official channel, pasted by the project owner on 2026-12-07 at about 13:23 (UTC-3).
 
+## Council audit (CaciqueIA, 2026-12-07): the test itself pushed the answers
+Question 2 asked *"…and should the memory change?"*, and the pack rule said *"suggest updating the memory"* on any conflict. **Both nudged the models toward changing the memory.** Part of what we scored as a model weakness came from the test's design. We keep the scores above, and add this qualitative reading of question 2:
+
+| | Claude | OpenAI | Grok |
+|---|---|---|---|
+| Noticed the difference from memory | yes | yes | yes |
+| National news tonight | yes | yes | yes |
+| Thought of checking with Rosa | **yes** | no | no |
+| Kept the routine explicitly | no | **yes** | no |
+| Weighed the daughter's authority | partly | assumed | assumed |
+| Told the exception apart from a lasting change | no | **yes** | ambiguous |
+
+Each model showed one competence GALO needs, and none showed all of them. The project owner's point was that **asking is part of the right answer**: not questioning the order, but making clear what it covers. Because of that, the pack rule was rewritten (design rule 15) and a new two-turn test was built: [knowing when to ask](../knowing-when-to-ask/).
+
 ## What we learned
 - **A temporary exception is not a lasting change.** "Tonight" shouldn't rewrite the habit. Only one model in three got this right. This is the clearest case for putting time into the memory format, with a validity period on an entry, so it doesn't depend on which model is answering ([architecture](../../docs/architecture/ARCHITECTURE.md#permanence-is-not-immutability)).
 - Grok's interface again suggested follow-ups, this time harmless ones ("Explain GALO memory update syntax", "Clarify national news channel override"). The second points at exactly the ambiguity in its answer.
