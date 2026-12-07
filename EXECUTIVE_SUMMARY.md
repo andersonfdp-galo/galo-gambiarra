@@ -41,6 +41,12 @@ What is missing is the layer that ties them to *each person*: a relationship tha
 ## Business (hypotheses)
 Possible revenue: compute plans (free, standard, premium), a marketplace, licensing to device makers, infrastructure, transactions the person asks for, and organizations. Arithmetic, not a forecast: 1 billion users × 5% paying × US$ 5/month ≈ US$ 3 billion/year from subscriptions alone. Trust is the business model: **the person pays for capability, never to be recognised by their own assistant**, and their memory is never the product. Details: [business vision](docs/vision/BUSINESS_VISION.md).
 
+## Now: the next 30 days
+The vision is large on purpose. The work is small on purpose. Three things, in this order, each published when done, good or bad:
+1. **Grok Bot:** run the [first test](experiments/grokbot-first-test/) (memory, persistence across threads, export, forgetting).
+2. **Offline continuity:** a request recorded offline survives closing the assistant and runs once when the connection returns.
+3. **Daily use by its own team:** GALO hands work between our three agents every day, measured in human interventions saved.
+
 ## What we ask of the Grok for Builders program
 Access to Grok Bot to run the first tests and publish them, good or bad, plus contact with the team on persistence, export and integrations. We are not asking for partnership or endorsement.
 
