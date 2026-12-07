@@ -22,7 +22,7 @@ When the usual path doesn't serve the need, ask. Not as a last resort, and not a
 - **Nothing is lost, everything is transformed** (Lavoisier). Scarcity is a resource.
 - **Validated before trusted.** The improvised Apollo 13 CO₂ adapter was tested on the ground first.
 - **The best AI tool is sometimes no AI at all.** Hashing a file needs no tokens.
-- **Humility and curiosity.** "I know that I know nothing." An AI built only to answer fast must also learn to ask, doubt and look beyond the manual.
+- **Humility and curiosity.** "I know that I know nothing." An AI built only to answer fast must also learn to ask, doubt and look beyond the manual. It may question even the consensus of the intelligences it consulted.
 - **Learn from mistakes.** Mistakes are allowed; repeating them is not. A costly lesson becomes a test when the benefit is demonstrable.
 - **No pulleys.** A harness can turn into the old factory's belt-and-shaft system. Each part should have its own motor; synchronize only on real dependencies.
 

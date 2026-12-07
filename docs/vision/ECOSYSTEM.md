@@ -4,17 +4,24 @@
 
 | Piece | What it could bring to a personal assistant | Status of the piece | GALO integration |
 |---|---|---|---|
-| **Grok** | Reasoning and conversation | Available | H0: planned |
-| **Grok Bot** | A persistent agent with its own environment, teams of bots, shareable templates, routines | Available (as publicly described; to verify) | H0/H1: planned |
+| **Grok** | Reasoning and conversation | Available | H0: planned, **not yet tested** |
+| **Grok Bot** | A persistent agent with its own cloud computer, coordination between bots, routines, a marketplace of templates | Available (officially documented, F1) | H0/H1: planned, **not yet tested** |
 | **X** | Communication and distribution; first gambiarra test: "publish on X" without a recipe | Available | H0: planned |
 | **Starlink** | Connectivity where there is no infrastructure, reaching people far from cities | Available | H2: hypothesis |
-| **SpaceX orbital compute** | Future compute capacity at planetary scale | In development (reported authorization; to verify) | H3: hypothesis |
+| **SpaceX orbital compute** | Future compute capacity at planetary scale | Authorized in part and with conditions by the FCC in November 2026 (DA 26-1273); **not deployed** | H3: hypothesis |
 | **Tesla** | The car and home energy as everyday interfaces | Available | H2: hypothesis |
 | **Optimus** | Physical action: *"wash the dishes"*, asked for by the assistant, not programmed by the human | In development | H3: hypothesis |
 | **Neuralink** | New ways for people with disabilities to interact | Research / trials | H3: hypothesis |
 
 ## Why a mediator matters
 Every piece above is built for mass adoption. Mass adoption fails at the same point it always has: people who won't read the manual. A robot nobody knows how to instruct, or a car whose features nobody discovers, is value left on the table. The assistant that **understands the person** turns capability into use. It may be the product that sells every other product.
+
+## Others are building personal agents too
+OpenAI's Dots (a persistent agent with its own cloud computer and optional access to the user's Mac, F2 to verify), voice assistants such as Alexa, and certainly Google are moving the same way. That is a sign the need is real, not a reason to stop. Our bet is narrower and, we think, harder to copy:
+
+1. **The relationship belongs to the person,** in an open format that leaves with them ([prototype](../../prototype/relationship-memory/)). A platform's own memory keeps the person on that platform.
+2. **Model-independent by design.** The assistant calls whichever intelligence is best for the task, so a better model elsewhere is an asset, not a threat.
+3. **Measured by human effort avoided,** not by benchmark scores.
 
 ## What none of this requires
 GALO must work **without** any of the H2/H3 pieces. They are where it can grow, not what it depends on.

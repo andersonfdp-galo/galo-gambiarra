@@ -25,7 +25,7 @@ O assistente representa a **intenção humana** perante a tecnologia. Não é um
 
 ## Por que GrokBot primeiro
 1. **Suficiência, não supremacia.** A pergunta é qual a capacidade mínima de IA que muda a vida de uma pessoa comum. O Grok não precisa vencer todos os benchmarks; achamos que já basta para ser a ponte, e vamos demonstrar isso experimentalmente.
-2. **Agente persistente.** O Grok Bot oferece agente com ambiente próprio, equipes de bots e templates (capacidades conforme descritas publicamente; verificação em [research/SOURCES.md](research/SOURCES.md)).
+2. **Agente persistente.** O Grok Bot oferece agente com computador próprio na nuvem, coordenação entre bots e templates (documentado oficialmente, ver [research/SOURCES.md](research/SOURCES.md); ainda não testamos o GALO no Grok Bot).
 3. **O paradoxo competitivo.** O GALO recorre ao Claude, ao Codex ou ao Gemini quando forem melhores, e a relação com o humano continua num lugar só.
 4. **Um ecossistema que chega às pessoas.** Conectividade, veículos, energia, robôs e novas interfaces precisam de um mediador que fale a língua humana. Ver [a visão](docs/vision/ECOSYSTEM.md).
 
@@ -46,7 +46,7 @@ O assistente representa a **intenção humana** perante a tecnologia. Não é um
 Nenhum horizonte depende do seguinte. O H0 funciona sem aprovação de ninguém.
 
 ## Estado
-**Concepção e desenho, com desenvolvimento aberto desde o primeiro dia.** A pasta `prototype/` só recebe o que roda e foi testado. O primeiro componente já existe: a [memória do relacionamento](prototype/relationship-memory/) em formato aberto, exportada e lida corretamente por dois modelos de fornecedores diferentes (teste com o Grok pendente).
+**Concepção e desenho, com desenvolvimento aberto desde o primeiro dia.** A pasta `prototype/` só recebe o que roda e foi testado. O que existe: a [memória do relacionamento](prototype/relationship-memory/) em formato aberto, lida corretamente por dois modelos de fornecedores diferentes, e uma primeira rodada em que tarefa, memória da pessoa e revisão independente circularam entre agentes de dois fornecedores sem ninguém carregar mensagens. **Nada rodou no Grok ainda**: é o próximo teste, não uma suposição.
 
 ## Equipe e licença
 Cacique (Anderson, [@andersonfdp-galo](https://github.com/andersonfdp-galo)), CaciqueIA (ChatGPT), GARRA (Claude Code) e Codex (OpenAI Codex), trabalhando com o [PICO](https://github.com/andersonfdp-galo/pico-protocol). Código sob Apache-2.0; documentação sob CC BY 4.0.

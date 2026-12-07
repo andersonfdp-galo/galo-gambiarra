@@ -33,7 +33,7 @@ The assistant represents the **human's intention** in front of technology. It is
 ## Why GrokBot-first
 
 1. **Sufficiency, not supremacy.** Our research question is: *what is the minimum AI capability that meaningfully changes an ordinary person's life?* We don't need Grok to win every benchmark (Claude and GPT lead in several). We think it is already more than enough to be the bridge, and we intend to show it experimentally.
-2. **A persistent agent.** Grok Bot runs as an agent with its own environment, works in teams and can be shared as a template. Those are the building blocks a lifelong assistant needs. *(Capabilities as publicly described; see [research/SOURCES.md](research/SOURCES.md) for verification status.)*
+2. **A persistent agent.** Grok Bot runs as an agent with its own cloud computer, coordinates with other bots and can be shared as a template. Those are the building blocks a lifelong assistant needs. *(Officially documented, see [research/SOURCES.md](research/SOURCES.md). We have not tested GALO on Grok Bot yet.)*
 3. **The competitive paradox.** GALO is GrokBot-first, yet it calls Claude, Codex or Gemini when they are better for a task. The relationship with the human stays in one place, so the platform that hosts the relationship wins even when another model does the work.
 4. **An ecosystem that reaches people.** Connectivity, vehicles, energy, robots and new interfaces are all aimed at mass adoption. Mass adoption needs a mediator that speaks human. See [the vision](docs/vision/ECOSYSTEM.md).
 
@@ -72,7 +72,7 @@ No horizon depends on the next one. H0 works without anyone's approval. See [roa
 
 ## Status
 
-**Concept and design, developed in the open from day one.** The [prototype](prototype/README.md) folder holds only what runs and has been tested. The first component exists: the [relationship memory](prototype/relationship-memory/) in an open format, exported and read correctly by two models from different vendors (Grok test pending).
+**Concept and design, developed in the open from day one.** The [prototype](prototype/README.md) folder holds only what runs and has been tested. What exists: the [relationship memory](prototype/relationship-memory/) in an open format, read correctly by two models from different vendors, and a first round in which a task, the person's memory and an independent review travelled between agents of two vendors with no human carrying messages ([architecture](docs/architecture/ARCHITECTURE.md#components-and-their-state-2026-12-07)). **Nothing has run on Grok yet**: that is the next test, not an assumption.
 
 ## How we build: PICO
 

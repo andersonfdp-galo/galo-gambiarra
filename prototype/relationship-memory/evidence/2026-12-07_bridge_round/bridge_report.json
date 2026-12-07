@@ -1,0 +1,45 @@
+{
+  "mission": "H0-BRIDGE-001",
+  "human_interventions": 1,
+  "manual_context_transfers_between_steps": 0,
+  "restricted_entries_withheld": 1,
+  "memory_digest": "139cb1b4eb4e53258a978626d884b60e080189e4f01285a1f2098f1619516bb2",
+  "envelopes": [
+    [
+      "ctx-1",
+      "context",
+      "PERSON",
+      "->",
+      "EXECUTOR-CLAUDE"
+    ],
+    [
+      "res-1",
+      "result",
+      "EXECUTOR-CLAUDE",
+      "->",
+      "REVIEWER-CODEX"
+    ],
+    [
+      "rev-1",
+      "review",
+      "REVIEWER-CODEX",
+      "->",
+      "PERSON"
+    ]
+  ],
+  "calls": [
+    {
+      "cmd": "claude -p",
+      "rc": 0,
+      "seconds": 12.2
+    },
+    {
+      "cmd": "codex exec",
+      "rc": 0,
+      "seconds": 7.2
+    }
+  ],
+  "final_inbox_person": 1,
+  "transport_export_sha256": "663e19213805825ca864b357f0408ddf6aea0e68b7a15d1bf4aaa53d54eb225e",
+  "dry_run": false
+}

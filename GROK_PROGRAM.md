@@ -23,5 +23,12 @@ The AI market is much larger than the market of people interested in AI. Most pe
 - Open templates, prompts and code under Apache-2.0 / CC BY 4.0.
 - An honest account of limits. We know Grok is not the leader in every benchmark; the point is whether it is **enough**.
 
+## What we have so far (2026-12-07)
+- Relationship memory in an open format, read correctly by Claude and an OpenAI model from the same context pack. **Grok: not yet tested** (no API access on our test machine).
+- One round of continuity between agents of two vendors: one human request, no messages carried by hand, an independent reviewer that caught real problems.
+- Sources checked against primary documents ([research/SOURCES.md](research/SOURCES.md)).
+
+The first thing we would do with program access is run the same tests on Grok and Grok Bot and publish the results, good or bad.
+
 ## Status
-Application submitted on 2026-12-05; no reply yet. **This project goes ahead whatever the answer.** H0 needs no approval.
+Application submitted on 2026-12-05; no reply yet. Applying does not mean acceptance, and nothing here implies a partnership. **This project goes ahead whatever the answer.** H0 needs no approval.
