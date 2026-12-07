@@ -72,7 +72,7 @@ No horizon depends on the next one. H0 works without anyone's approval. See [roa
 
 ## Status
 
-**Concept and design, developed in the open from day one.** The [prototype](prototype/README.md) folder holds only what runs and has been tested, so it is empty on day one by design.
+**Concept and design, developed in the open from day one.** The [prototype](prototype/README.md) folder holds only what runs and has been tested. The first component exists: the [relationship memory](prototype/relationship-memory/) in an open format, exported and read correctly by two models from different vendors (Grok test pending).
 
 ## How we build: PICO
 

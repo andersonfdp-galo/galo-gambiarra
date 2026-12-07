@@ -46,7 +46,7 @@ O assistente representa a **intenção humana** perante a tecnologia. Não é um
 Nenhum horizonte depende do seguinte. O H0 funciona sem aprovação de ninguém.
 
 ## Estado
-**Concepção e desenho, com desenvolvimento aberto desde o primeiro dia.** A pasta `prototype/` só recebe o que roda e foi testado.
+**Concepção e desenho, com desenvolvimento aberto desde o primeiro dia.** A pasta `prototype/` só recebe o que roda e foi testado. O primeiro componente já existe: a [memória do relacionamento](prototype/relationship-memory/) em formato aberto, exportada e lida corretamente por dois modelos de fornecedores diferentes (teste com o Grok pendente).
 
 ## Equipe e licença
 Cacique (Anderson, [@andersonfdp-galo](https://github.com/andersonfdp-galo)), CaciqueIA (ChatGPT), GARRA (Claude Code) e Codex (OpenAI Codex), trabalhando com o [PICO](https://github.com/andersonfdp-galo/pico-protocol). Código sob Apache-2.0; documentação sob CC BY 4.0.
