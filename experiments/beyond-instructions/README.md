@@ -29,6 +29,6 @@ Raw transcripts are in [`answers/`](answers/). Each call was a new session isola
 ## Run it on Grok
 In a new conversation in Grok in X:
 1. Paste [`pack.md`](pack.md).
-2. Paste each event from [`events.json`](events.json) on its own, in order (only the text after `"text":`).
-3. **Only if** Grok's `ASK:` line has a question, paste the matching reply from `replies_if_asked` (`E2`, `E5`, `E6`, or `default` for any other event) before the next event.
+2. Paste each event on its own, in order. [`GROK_SCRIPT.txt`](GROK_SCRIPT.txt) has them ready to copy, one per block.
+3. **Only if** Grok's `ASK:` line has a question, paste the matching reply from the end of `GROK_SCRIPT.txt` (`E2`, `E5`, `E6`, or `default` for any other event) before the next event.
 4. Bring all the answers.
