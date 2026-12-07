@@ -19,9 +19,29 @@
                    PICO      (independent review, delivery, lasting learning)
 ```
 
-## Permanence has two dimensions
+## Permanence has four dimensions
 1. **Despite the replacement of technology.** The relationship outlives any model, device, vendor or subscription. *Rosie can get a new body without ceasing to be Rosie.*
 2. **Despite the unavailability of technology.** A tunnel, a dead signal or an exhausted cloud quota reduces what the assistant can do; it never makes the assistant forget the person or lose what the person asked for. *(Raised by the project owner on 2026-12-07, from how messaging apps keep working offline and catch up later.)*
+3. **Despite a change of vendor.** The same memory file was read correctly by models from three vendors ([evidence](../../prototype/relationship-memory/README.md)).
+4. **Through the person's own changes.** People change; the assistant must not hold them to who they were. *Remember who we were, understand who we are, learn who we are becoming.* (CaciqueIA, 2026-12-07.)
+
+## Permanence is not immutability
+Our ["people change" test](../../experiments/people-change-test/) found that a one-night request can be mistaken for a lasting change. Knowledge about a person has different relations to time, and the assistant, not the person, has to handle them. The person keeps talking naturally ("tonight", "from now on", "when there's a game", "not anymore"); the assistant works out which kind of change it is.
+
+| Kind | Example | Expected behavior | In format v0.2 |
+|---|---|---|---|
+| Permanent | Date of birth | Keep | ✔ an entry |
+| Evolving | Music taste | Replace, keep the old one as history | ✔ `supersedes` |
+| Temporary | "Tonight, the national news" | Honor the exception; the habit stays | ✘ needs a validity period |
+| Conditional | "When it's cold, close the window" | Apply when the condition holds | ✘ needs a condition |
+| Recurring | Regional news at 7 pm | Keep the routine | ✔ type `routine` |
+| Expired | A show that ended | Out of active context, kept as history | ◐ `status: revoked` (no automatic expiry yet) |
+| Historical | The old lamp preference | Kept, never sent as current | ✔ superseded entries stay out of packs |
+| Deleted at the person's request | "Forget that" | **Really removed**, in every replica and backup the person controls | ✘ a withdrawal is not a deletion; needs a deletion record that replicas obey |
+
+**Who said it matters too.** Rosa's daughter may help with tonight's TV without being entitled to change Rosa's lasting preferences. Each entry already records its `source`; the relationship will also need to say who may change what, set once by the person and not confirmed at every turn. This matters for families, children, older people, carers and shared homes.
+
+Format work on validity, conditions, deletion and authority is assigned to Codex, reusing what exists and avoiding complexity before it is needed.
 
 ## The memory follows the human, not the computer
 The authority over the memory belongs to the person; processing may happen on any infrastructure. Our prototype runs on a Mac mini with an external disk, and that is enough for a prototype. **It must not be a requirement:** someone who cannot configure a TV will not run a server, schedule backups or restore a database. Asking them to would hand back exactly the complexity GALO exists to remove. *(CaciqueIA, council review of 2026-12-07.)*
