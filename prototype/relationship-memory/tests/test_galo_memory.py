@@ -129,6 +129,14 @@ class TestHistory(unittest.TestCase):
 
 
 class TestPack(unittest.TestCase):
+
+    def test_pack_states_exception_and_clarification_rules(self):
+        entries, _ = gm.load_dir(SAMPLE)
+        pack = gm.make_pack(entries, "generic")
+        self.assertIn("exception, not a new habit", pack)
+        self.assertIn("Know when to ask", pack)
+        self.assertNotIn("suggest updating the memory", pack)  # it led models to rewrite habits
+
     def setUp(self):
         self.entries, _ = gm.load_dir(SAMPLE)
 
