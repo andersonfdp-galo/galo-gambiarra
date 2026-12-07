@@ -83,6 +83,9 @@ We do not reinvent synchronization. The local-first principles (Kleppmann, Wiggi
 11. **Offline is a reduced mode, not an off switch.** A missing resource restricts only what depends on it.
 12. **The reviewer's last word reaches the person.** If review rounds end without agreement, the open points are delivered, not hidden.
 
+13. **Sufficient, not maximum.** The assistant picks the capability each request needs (local or cloud, fast or deep), weighing complexity, urgency, connection, cost, plan and real usefulness, without asking the person to choose a mode. *(Grok answered our memory test 5/5 in its "Fast" mode: everyday needs may not need the largest model. A hypothesis, not built yet.)*
+14. **Know when the mission is over.** The assistant doesn't invite more conversation for its own sake. The person's intent decides, not engagement. *(Our first Grok run suggested a follow-up about the very data the pack withheld; harmless there, and a reminder that context is selected before the model, and follow-ups serve the person.)*
+
 ## Open questions (to be answered by experiment, not by opinion)
 - How far does Grok Bot's persistence go, and can the person export what it learns? (OpenAI's Dots, for comparison, document that users cannot view, delete or edit individual memories.)
 - How does an assistant reach a session that has no official API without breaking rule 7? Connect knowledge, not sessions, may be the gambiarra: let each agent keep its identity and pass contributions with their provenance.

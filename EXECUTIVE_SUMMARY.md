@@ -5,7 +5,7 @@
 ## The thesis
 The AI race is a race for the best model. A second race matters at least as much: the race for **the relationship between people and technology**. The model race is won by answering best; the relationship race by understanding the person, staying with them through life, and connecting them to whatever technology helps.
 
-**Grok doesn't have to win every benchmark to become the interface between people and technology.** An assistant that owns the relationship can call any intelligence, including a competitor's, when it is better for the task.
+**Grok doesn't have to win every benchmark to become the interface between people and technology.** An assistant trusted with the relationship (which belongs to the person) can call any intelligence, including a competitor's, when it is better for the task.
 
 ## The problem
 Most people will never read a manual, configure an agent or write a prompt. The capability of AI, cars, robots and connected homes stops at that point. Each device brings its own assistant, and each starts from zero.
@@ -43,7 +43,7 @@ What is missing is the layer that ties them to *each person*: a relationship tha
 Possible revenue: compute plans (free, standard, premium), a marketplace, licensing to device makers, infrastructure, transactions the person asks for, and organizations. Arithmetic, not a forecast: 1 billion users × 5% paying × US$ 5/month ≈ US$ 3 billion/year from subscriptions alone. Trust is the business model: **the person pays for capability, never to be recognised by their own assistant**, and their memory is never the product. Details: [business vision](docs/vision/BUSINESS_VISION.md).
 
 ## Now: the next 30 days
-The vision is large on purpose. The work is small on purpose. Three things, in this order, each published when done, good or bad:
+The vision is large on purpose. The work is small on purpose. Three fronts, worked on at the same time (none waits for another), each published when done, good or bad:
 1. **Grok Bot:** run the [first test](experiments/grokbot-first-test/) (memory, persistence across threads, export, forgetting).
 2. **Offline continuity:** a request recorded offline survives closing the assistant and runs once when the connection returns.
 3. **Daily use by its own team:** GALO hands work between our three agents every day, measured in human interventions saved.

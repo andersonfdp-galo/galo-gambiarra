@@ -8,7 +8,7 @@ The AI race today is mostly a **model market**: who answers best. GALO points to
 - The first is won by being the smartest.
 - The second is won by being the most trusted and the most useful, every day, everywhere.
 
-An assistant does not need to win every benchmark to win the second market. It can even call a competitor's model when that model is better, as GALO's own prototype already does. The industry already works this way: Reuters reported on 2026-12-02 that OpenAI's models will stay available inside Grok Build ([source](../../research/SOURCES.md)). **Using a competitor's intelligence doesn't stop you from owning the relationship with the user.**
+An assistant does not need to win every benchmark to win the second market. It can even call a competitor's model when that model is better, as GALO's own prototype already does. The industry already works this way: Reuters reported on 2026-12-02 that OpenAI's models will stay available inside Grok Build ([source](../../research/SOURCES.md)). **Using a competitor's intelligence doesn't stop you from earning the person's trust for the relationship, which stays theirs.**
 
 ## What a personal assistant could know, with permission
 
