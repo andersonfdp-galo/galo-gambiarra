@@ -86,7 +86,7 @@ No horizon depends on the next one. H0 works without anyone's approval. See [roa
 
 ## Status
 
-**Concept and design, developed in the open from day one.** The [prototype](prototype/README.md) folder holds only what runs and has been tested. What exists: the [relationship memory](prototype/relationship-memory/) in an open format with history, read correctly by two models from different vendors, and a bridge in which the person's request, their memory, an independent review from another vendor and the executor's corrections travel between agents with no human carrying messages ([architecture](docs/architecture/ARCHITECTURE.md#components-and-their-state-2026-12-07)). **Nothing has run on Grok yet**: the [first Grok Bot test](experiments/grokbot-first-test/) is ready and waiting for access.
+**Concept and design, developed in the open from day one.** The [prototype](prototype/README.md) folder holds only what runs and has been tested. What exists: the [relationship memory](prototype/relationship-memory/) in an open format with history, read correctly by models from three vendors (Grok included), and a bridge in which the person's request, their memory, an independent review from another vendor and the executor's corrections travel between agents with no human carrying messages ([architecture](docs/architecture/ARCHITECTURE.md#components-and-their-state-2026-12-07)). **First run on Grok (2026-12-07):** the Grok model, through Grok in X, answered the same memory test 5/5, like Claude and an OpenAI model ([evidence](prototype/relationship-memory/evidence/2026-12-07_grok_x/)). The [Grok Bot test](experiments/grokbot-first-test/) (persistence, export, forgetting) is next.
 
 ## How we build: PICO
 

@@ -18,7 +18,7 @@ We call it **GALO GAMBIARRA**: an independent, open-source, GrokBot-first projec
 
 > Don't just build a smarter AI. Build the bridge that makes every intelligence useful to every human.
 
-**What is real today:** an open, portable memory of the relationship that two models from different vendors read correctly, and agents from two vendors that hand work and independent reviews to each other with no human carrying messages ([evidence](prototype/)). **What is vision:** everything about devices, cars and homes. **Nothing has run on Grok yet**; the [first Grok Bot test](experiments/grokbot-first-test/) is ready.
+**What is real today:** an open, portable memory of the relationship that models from three vendors read correctly, **Grok included**, and agents from two vendors that hand work and independent reviews to each other with no human carrying messages ([evidence](prototype/)). **What is vision:** everything about devices, cars and homes. **First Grok run:** the Grok model answered the memory test 5/5 ([evidence](prototype/relationship-memory/evidence/2026-12-07_grok_x/)); the [Grok Bot test](experiments/grokbot-first-test/) (persistence, export, forgetting) is next.
 
 ---
 
@@ -38,4 +38,4 @@ Chamamos isso de **GALO GAMBIARRA**: um projeto independente, aberto e GrokBot-f
 
 > Não construa só uma IA mais inteligente. Construa a ponte que torna toda inteligência útil para todo ser humano.
 
-**O que existe hoje:** uma memória do relacionamento aberta e portátil, lida corretamente por dois modelos de fornecedores diferentes, e agentes de dois fornecedores que passam trabalho e revisões independentes entre si sem um humano levando mensagens ([evidências](prototype/)). **O que é visão:** tudo o que envolve aparelhos, carros e casas. **Nada rodou no Grok ainda**; o [primeiro teste no Grok Bot](experiments/grokbot-first-test/) está pronto.
+**O que existe hoje:** uma memória do relacionamento aberta e portátil, lida corretamente por modelos de três fornecedores, **incluindo o Grok**, e agentes de dois fornecedores que passam trabalho e revisões independentes entre si sem um humano levando mensagens ([evidências](prototype/)). **O que é visão:** tudo o que envolve aparelhos, carros e casas. **Primeira execução no Grok:** o modelo Grok acertou 5 de 5 no teste de memória ([evidência](prototype/relationship-memory/evidence/2026-12-07_grok_x/)); o [teste no Grok Bot](experiments/grokbot-first-test/) (persistência, exportação, esquecimento) é o próximo.

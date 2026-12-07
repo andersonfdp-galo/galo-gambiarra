@@ -4,7 +4,7 @@
 
 | Piece | What it could bring to a personal assistant | Status of the piece | GALO integration |
 |---|---|---|---|
-| **Grok** | Reasoning and conversation | Available | H0: planned, **not yet tested** |
+| **Grok** | Reasoning and conversation | Available | H0: **first test passed** (memory test 5/5, 2026-12-07) |
 | **Grok Bot** | A persistent agent with its own cloud computer, coordination between bots, routines, a marketplace of templates | Available (officially documented, F1) | H0/H1: planned, **not yet tested** |
 | **X** | Communication and distribution; first gambiarra test: "publish on X" without a recipe | Available | H0: planned |
 | **Starlink** | Connectivity where there is no infrastructure, reaching people far from cities. It should widen what the assistant can do, never decide whether it exists: GALO is offline-capable | Available | H2: hypothesis |

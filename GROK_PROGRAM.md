@@ -24,7 +24,7 @@ The AI market is much larger than the market of people interested in AI. Most pe
 - An honest account of limits. We know Grok is not the leader in every benchmark; the point is whether it is **enough**.
 
 ## What we have so far (2026-12-07)
-- Relationship memory in an open format, read correctly by Claude and an OpenAI model from the same context pack. **Grok: not yet tested** (no API access on our test machine).
+- Relationship memory in an open format, read correctly by Claude and an OpenAI model from the same context pack. **Grok: 5/5 on the same test** (first run, 2026-12-07, Grok in X; [evidence](prototype/relationship-memory/evidence/2026-12-07_grok_x/)). Grok Bot: not yet tested.
 - Continuity between agents of two vendors with the full review loop: one human request, no messages carried by hand, an independent reviewer whose points the executor incorporated before delivery.
 - Offline continuity designed in from the start (local-first, cloud-enhanced): connectivity, Starlink included, widens what the assistant can do; it never decides whether the assistant exists.
 - Sources checked against primary documents ([research/SOURCES.md](research/SOURCES.md)).
