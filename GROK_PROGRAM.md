@@ -25,10 +25,11 @@ The AI market is much larger than the market of people interested in AI. Most pe
 
 ## What we have so far (2026-12-07)
 - Relationship memory in an open format, read correctly by Claude and an OpenAI model from the same context pack. **Grok: not yet tested** (no API access on our test machine).
-- One round of continuity between agents of two vendors: one human request, no messages carried by hand, an independent reviewer that caught real problems.
+- Continuity between agents of two vendors with the full review loop: one human request, no messages carried by hand, an independent reviewer whose points the executor incorporated before delivery.
+- Offline continuity designed in from the start (local-first, cloud-enhanced): connectivity, Starlink included, widens what the assistant can do; it never decides whether the assistant exists.
 - Sources checked against primary documents ([research/SOURCES.md](research/SOURCES.md)).
 
-The first thing we would do with program access is run the same tests on Grok and Grok Bot and publish the results, good or bad.
+The first thing we would do with program access is run the [ready-made Grok Bot test](experiments/grokbot-first-test/) (memory understanding, persistence across threads, export, forgetting) and publish the results, good or bad.
 
 ## Status
 Application submitted on 2026-12-05; no reply yet. Applying does not mean acceptance, and nothing here implies a partnership. **This project goes ahead whatever the answer.** H0 needs no approval.

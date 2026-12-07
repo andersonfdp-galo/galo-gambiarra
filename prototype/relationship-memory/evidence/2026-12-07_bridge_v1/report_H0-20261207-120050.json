@@ -1,0 +1,52 @@
+{
+  "mission": "H0-20261207-120050",
+  "intent_source": "stdin",
+  "human_interventions": 1,
+  "decisions_left_to_person": 0,
+  "manual_context_transfers_between_steps": 0,
+  "restricted_entries_withheld": 1,
+  "outgoing_texts_checked_for_restricted_content": 4,
+  "review_rounds": [
+    {
+      "round": 1,
+      "verdict": "ISSUES"
+    },
+    {
+      "round": 2,
+      "verdict": "OK"
+    }
+  ],
+  "open_review_points_shown_to_person": false,
+  "envelopes_this_mission": 6,
+  "envelopes_in_log_before_this_run": 12,
+  "envelopes_in_log_after_this_run": 18,
+  "calls": [
+    {
+      "step": "execute",
+      "cli": "claude",
+      "rc": 0,
+      "seconds": 6.5
+    },
+    {
+      "step": "review-1",
+      "cli": "codex",
+      "rc": 0,
+      "seconds": 5.4
+    },
+    {
+      "step": "revise-1",
+      "cli": "claude",
+      "rc": 0,
+      "seconds": 7.2
+    },
+    {
+      "step": "review-2",
+      "cli": "codex",
+      "rc": 0,
+      "seconds": 5.0
+    }
+  ],
+  "memory_digest": "139cb1b4eb4e53258a978626d884b60e080189e4f01285a1f2098f1619516bb2",
+  "transport_export_sha256": "23c88ae14e571c6b258ab6f5051974bd48b420ecf56ef3402a90e8e2002bbc6b",
+  "dry_run": false
+}

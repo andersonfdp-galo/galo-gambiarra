@@ -22,7 +22,9 @@ import sys
 from datetime import date
 from pathlib import Path
 
-FORMAT = "galo-relationship-memory/v0"
+FORMAT = "galo-relationship-memory/v0.2"
+READABLE = {"galo-relationship-memory/v0", FORMAT}  # v0 bundles stay readable
+STATUSES = ("active", "revoked")
 TYPES = {"preference", "fact", "person", "decision", "lesson", "routine", "project"}
 CLASSES = ("public", "personal", "restricted")  # design rule 1
 REQUIRED = ("id", "type", "classification", "updated", "source")
@@ -76,9 +78,21 @@ def check_entry(entry: dict, origin: str) -> list[str]:
     for key in ("updated", "created"):
         if m.get(key) and not DATE_RE.match(m[key]):
             errs.append(f"{origin}: {key} must be YYYY-MM-DD")
+    if m.get("status") and m["status"] not in STATUSES:
+        errs.append(f"{origin}: status must be one of {STATUSES}")
+    if m.get("supersedes") and m.get("supersedes") == m.get("id"):
+        errs.append(f"{origin}: an entry cannot supersede itself")
     if not entry["body"].strip():
         errs.append(f"{origin}: empty body")
     return errs
+
+
+def current(entries: list[dict]) -> list[dict]:
+    """Entries that speak for the person now: not superseded by another entry, not revoked.
+    History is never deleted by the tool; it is only left out of context packs."""
+    replaced = {e["meta"]["supersedes"] for e in entries if e["meta"].get("supersedes")}
+    return [e for e in entries
+            if e["meta"]["id"] not in replaced and e["meta"].get("status", "active") != "revoked"]
 
 
 def render_entry(entry: dict) -> str:
@@ -118,10 +132,27 @@ def load_dir(path: Path) -> tuple[list[dict], list[str]]:
                 errs.append(f"{f.name}: file name must be '{eid}.md'")
         entries.append(e)
     ids = set(seen)
+    successors: dict[str, str] = {}
     for e in entries:
+        eid = e["meta"].get("id")
         for link in e["meta"].get("links", []):
             if link not in ids:
-                errs.append(f"{e['meta'].get('id')}: link to unknown id '{link}'")
+                errs.append(f"{eid}: link to unknown id '{link}'")
+        old = e["meta"].get("supersedes")
+        if old:
+            if old not in ids:
+                errs.append(f"{eid}: supersedes unknown id '{old}'")
+            elif old in successors:
+                errs.append(f"{eid}: '{old}' is already superseded by '{successors[old]}' (history must be a line, not a fork)")
+            else:
+                successors[old] = eid
+    for start in successors:  # no cycles in the history chain
+        seen_chain, cur = set(), start
+        while cur in successors:
+            if cur in seen_chain:
+                errs.append(f"supersedes chain has a cycle through '{cur}'")
+                break
+            seen_chain.add(cur); cur = successors[cur]
     return entries, errs
 
 
@@ -153,7 +184,7 @@ def export_bundle(entries: list[dict], include_restricted: bool = False) -> dict
 
 
 def read_bundle(data: dict) -> list[dict]:
-    if data.get("format") != FORMAT:
+    if data.get("format") not in READABLE:
         raise MemoryError_(f"unsupported format: {data.get('format')!r}")
     items = data.get("entries", [])
     if bundle_digest(items) != data.get("digest"):
@@ -195,7 +226,7 @@ TARGET_NOTES = {
 
 
 def make_pack(entries: list[dict], target: str, task: str | None = None) -> str:
-    safe = [e for e in entries if e["meta"]["classification"] != "restricted"]
+    safe = [e for e in current(entries) if e["meta"]["classification"] != "restricted"]
     order = {t: i for i, t in enumerate(
         ["preference", "person", "routine", "decision", "lesson", "fact", "project"])}
     safe.sort(key=lambda e: (order.get(e["meta"]["type"], 99), e["meta"]["id"]))

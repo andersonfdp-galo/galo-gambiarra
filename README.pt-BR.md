@@ -30,7 +30,8 @@ O assistente representa a **intenção humana** perante a tecnologia. Não é um
 4. **Um ecossistema que chega às pessoas.** Conectividade, veículos, energia, robôs e novas interfaces precisam de um mediador que fale a língua humana. Ver [a visão](docs/vision/ECOSYSTEM.md).
 
 ## Princípios
-- **Permanência:** a memória da relação é do humano e sobrevive à troca de modelo, de hardware e de fornecedor. *A Rose pode ganhar um corpo novo sem deixar de ser a Rose.*
+- **Permanência:** a memória da relação é do humano e sobrevive à troca de modelo, de hardware, de fornecedor ou de plano, e também à falta de conexão: offline o assistente faz menos, mas não esquece nada nem perde pedido. *A Rose pode ganhar um corpo novo sem deixar de ser a Rose.*
+- **Local primeiro, ampliado pela nuvem:** a nuvem amplia o que o assistente faz; não decide se ele existe.
 - **Gambiarra como meio:** quando a solução não existe, o assistente investiga, adapta ou constrói uma, e pode questionar o próprio objetivo.
 - **Esforço humano evitado** como métrica principal, sem abandonar a gestão de tokens, tempo, energia e custo.
 - **Honestidade sobre o estado:** tudo aqui diz se **existe**, se está **em desenvolvimento** ou se é **hipótese nossa**.
@@ -46,7 +47,7 @@ O assistente representa a **intenção humana** perante a tecnologia. Não é um
 Nenhum horizonte depende do seguinte. O H0 funciona sem aprovação de ninguém.
 
 ## Estado
-**Concepção e desenho, com desenvolvimento aberto desde o primeiro dia.** A pasta `prototype/` só recebe o que roda e foi testado. O que existe: a [memória do relacionamento](prototype/relationship-memory/) em formato aberto, lida corretamente por dois modelos de fornecedores diferentes, e uma primeira rodada em que tarefa, memória da pessoa e revisão independente circularam entre agentes de dois fornecedores sem ninguém carregar mensagens. **Nada rodou no Grok ainda**: é o próximo teste, não uma suposição.
+**Concepção e desenho, com desenvolvimento aberto desde o primeiro dia.** A pasta `prototype/` só recebe o que roda e foi testado. O que existe: a [memória do relacionamento](prototype/relationship-memory/) em formato aberto e com histórico, lida corretamente por dois modelos de fornecedores diferentes, e uma ponte em que o pedido da pessoa, sua memória, a revisão independente de outro fornecedor e as correções do executor circulam entre agentes sem ninguém carregar mensagens. **Nada rodou no Grok ainda**: o [primeiro teste no Grok Bot](experiments/grokbot-first-test/) está pronto, aguardando acesso.
 
 ## Equipe e licença
 Cacique (Anderson, [@andersonfdp-galo](https://github.com/andersonfdp-galo)), CaciqueIA (ChatGPT), GARRA (Claude Code) e Codex (OpenAI Codex), trabalhando com o [PICO](https://github.com/andersonfdp-galo/pico-protocol). Código sob Apache-2.0; documentação sob CC BY 4.0.

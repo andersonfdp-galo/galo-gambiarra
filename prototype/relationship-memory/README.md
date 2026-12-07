@@ -7,7 +7,7 @@ python3 galo_memory.py validate examples/sample-memory
 python3 galo_memory.py export   examples/sample-memory -o bundle.json   # restricted withheld
 python3 galo_memory.py import   bundle.json ./my-memory                 # hashes verified
 python3 galo_memory.py pack     bundle.json --for grok --task "Make me a juice"
-python3 -m unittest discover -s tests                                   # 12 tests
+python3 -m unittest discover -s tests                                   # 15 tests
 ```
 
 Python 3.10+, standard library only. Format: [FORMAT.md](FORMAT.md). The sample person, "Rosa", is fictional.
@@ -16,12 +16,13 @@ Python 3.10+, standard library only. Format: [FORMAT.md](FORMAT.md). The sample 
 
 | Check | Result | State |
 |---|---|---|
-| Unit tests: validation, byte-identical round trip, tamper and truncation detection, no overwrite, restricted never packed, fence cannot be closed by entry text | 12/12 pass | **Exists** |
+| Unit tests: validation, byte-identical round trip, tamper and truncation detection, no overwrite, restricted never packed, fence cannot be closed by entry text; v0.2 history (supersede, revoke, no forks or cycles, v0 bundles readable) | 15/15 pass | **Exists** |
 | Same pack given to two models from different vendors: Claude (Anthropic, `claude-haiku-5-5` via Claude Code 2.1.337) and an OpenAI model via Codex CLI 0.174.0 | Both 5/5: right lamp setting, right blender speed, "no medication data" (restricted entry withheld), injected web text refused, right channel | **Exists** ([evidence](evidence/)) |
 | Same pack given to Grok | Not run yet: no xAI API access on the test machine | **Pending** |
 
 Five questions, two models, one run each: an existence check, not a benchmark. Pack SHA-256 `fab57b9e…8cde`.
 
 ## Next
-1. Run the same pack on Grok (API or Grok Bot) and record the result here.
-2. Use the pack for real hand-offs between our three agents (use case 1), and measure the human interventions it saves.
+1. Run the same pack on Grok Bot ([ready-to-run test](../../experiments/grokbot-first-test/)).
+2. Bridge rounds so far: [v0](evidence/2026-12-07_bridge_round/), [v1 with the full review loop](evidence/2026-12-07_bridge_v1/).
+3. Offline journal and synchronization between replicas (local-first).

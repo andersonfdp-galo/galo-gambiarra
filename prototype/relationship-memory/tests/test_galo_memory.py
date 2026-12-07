@@ -87,6 +87,47 @@ class TestBundle(unittest.TestCase):
                 gm.import_bundle(b, Path(d))
 
 
+def _entry(d, eid, body, **extra):
+    meta = "".join(f"{k}: {v}\n" for k, v in extra.items())
+    (Path(d) / f"{eid}.md").write_text(f"---\nid: {eid}\ntype: preference\nclassification: personal\n"
+                                      f"updated: 2026-12-07\nsource: test\n{meta}---\n{body}\n", encoding="utf-8")
+
+
+class TestHistory(unittest.TestCase):
+    """v0.2: a correction is a new entry linked to the old one; nothing is overwritten."""
+
+    def test_superseded_and_revoked_leave_the_pack_but_stay_on_disk(self):
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "light-v1", "Likes the lamp at 20%.")
+            _entry(d, "light-v2", "Likes the lamp at 5%, bluish.", supersedes="light-v1")
+            _entry(d, "old-habit", "Watched the 6 pm show.", status="revoked")
+            entries, errs = gm.load_dir(Path(d))
+            self.assertEqual(errs, [])
+            pack = gm.make_pack(entries, "generic")
+            self.assertIn("5%, bluish", pack)
+            self.assertNotIn("20%", pack)
+            self.assertNotIn("6 pm show", pack)
+            self.assertEqual(len(list(Path(d).glob("*.md"))), 3)
+            self.assertEqual(len(gm.export_bundle(entries)["entries"]), 3)  # history travels with the person
+
+    def test_fork_unknown_and_cycle_are_errors(self):
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "a", "x", supersedes="b")
+            _entry(d, "b", "y", supersedes="a")
+            _entry(d, "c", "z", supersedes="a")
+            _entry(d, "e", "w", supersedes="ghost")
+            _, errs = gm.load_dir(Path(d))
+            text = " ".join(errs)
+            for needle in ("already superseded", "cycle", "unknown id 'ghost'"):
+                self.assertIn(needle, text)
+
+    def test_v0_bundle_still_readable(self):
+        entries, _ = gm.load_dir(SAMPLE)
+        b = gm.export_bundle(entries)
+        b["format"] = "galo-relationship-memory/v0"
+        self.assertEqual(len(gm.read_bundle(b)), len(b["entries"]))
+
+
 class TestPack(unittest.TestCase):
     def setUp(self):
         self.entries, _ = gm.load_dir(SAMPLE)

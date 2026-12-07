@@ -41,7 +41,8 @@ More in [GROK_PROGRAM.md](GROK_PROGRAM.md).
 
 ## Principles
 
-- **Permanence.** The memory of the relationship belongs to the human and survives a change of model, hardware or vendor. *Rosie can get a new body without ceasing to be Rosie.*
+- **Permanence.** The memory of the relationship belongs to the human and survives a change of model, hardware, vendor or plan, and an outage too: offline the assistant does less, but forgets nothing and loses no request. *Rosie can get a new body without ceasing to be Rosie.*
+- **Local-first, cloud-enhanced.** The cloud widens what the assistant can do; it does not decide whether the assistant exists.
 - **Gambiarra as a means.** When no solution exists, the assistant investigates, adapts or builds one, and may question the goal itself: *the goal can be the error.* See the [manifesto](MANIFESTO.md).
 - **Human effort avoided** is the main metric. Tokens, time, energy and money still count as costs to manage.
 - **Honesty about state.** Every claim in this repository says whether it **exists**, is **in development** or is **our hypothesis**.
@@ -72,7 +73,7 @@ No horizon depends on the next one. H0 works without anyone's approval. See [roa
 
 ## Status
 
-**Concept and design, developed in the open from day one.** The [prototype](prototype/README.md) folder holds only what runs and has been tested. What exists: the [relationship memory](prototype/relationship-memory/) in an open format, read correctly by two models from different vendors, and a first round in which a task, the person's memory and an independent review travelled between agents of two vendors with no human carrying messages ([architecture](docs/architecture/ARCHITECTURE.md#components-and-their-state-2026-12-07)). **Nothing has run on Grok yet**: that is the next test, not an assumption.
+**Concept and design, developed in the open from day one.** The [prototype](prototype/README.md) folder holds only what runs and has been tested. What exists: the [relationship memory](prototype/relationship-memory/) in an open format with history, read correctly by two models from different vendors, and a bridge in which the person's request, their memory, an independent review from another vendor and the executor's corrections travel between agents with no human carrying messages ([architecture](docs/architecture/ARCHITECTURE.md#components-and-their-state-2026-12-07)). **Nothing has run on Grok yet**: the [first Grok Bot test](experiments/grokbot-first-test/) is ready and waiting for access.
 
 ## How we build: PICO
 

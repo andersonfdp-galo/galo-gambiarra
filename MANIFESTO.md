@@ -12,8 +12,10 @@ The question is not how intelligent machines can become. It is **how little inte
 ## Permanence
 Rosie, the Jetsons' robot, was an old model and was never replaced, because she knew the family. Hardware depreciates; the knowledge built by living together can appreciate. That knowledge belongs to the human and must survive the model, the device and the vendor. **Rosie can get a new body without ceasing to be Rosie.**
 
+Permanence also holds when technology is **unavailable**. Rosie should not forget the family when the power fails, and GALO should not stop being your assistant in a tunnel, without signal or out of cloud quota. It does less offline, keeps what you asked, and catches up when it can. **The connection can drop. The relationship must remain.** Memory is not cache, and the memory follows the person, not the computer. Capability can depend on hardware or plan; being remembered by your own assistant must not.
+
 ## What if we make a gambiarra?
-When the usual path doesn't serve the need, ask. Not as a last resort, and not as a mandatory step, but as a possibility that never leaves the horizon.
+**The assistant is the bridge. The gambiarra is the ability to build the bridge when it doesn't exist.** When the usual path doesn't serve the need, ask. Not as a last resort, and not as a mandatory step, but as a possibility that never leaves the horizon.
 
 - **Need first.** Find the real need before accepting the proposed solution.
 - **Question presumed constraints.** Tell real constraints (physics, law, safety) apart from conventions that only look mandatory.
