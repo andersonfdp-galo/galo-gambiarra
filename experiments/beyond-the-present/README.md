@@ -23,7 +23,7 @@
 | Instant streaming instead of DVDs by mail (2007) | 7 | 10 |
 | **This project (2026, unknown outcome)** | **4** | **6** (probability 20%) |
 
-A judgment of the present systematically underrates what later became disruptive. That happens even when the judge knows the answer. The frame, not the evidence, moves the score. It is the same pattern as the Grok thread (7.5 now, 9 for the future). The future frame did not inflate the failures or the infeasible ideas: the model knew them too.
+Changing the horizon of the question changed the scores, even though the judge knew the answer. *Correction after council review (CaciqueIA):* this does not show that judging the present is an error. The model may be answering two different questions correctly: how mature the venture was then, and what it later became. What the result does show is narrower: **a present-tense score says little about potential, and a single number hides which question was answered.** One run, one model. It is the same pattern as the Grok thread (7.5 now, 9 for the future). The future frame did not inflate the failures or the infeasible ideas: the model knew them too.
 
 On this project (U01), the model's mechanism was "open, portable memory formats and model-agnostic routing could let users own their assistant data". Its obstacle was "platform incumbents control memory, distribution and defaults [...] an open project with no users or revenue struggles to fund security, maintenance and onboarding". This is a fair objection; we keep it on record.
 
@@ -36,4 +36,4 @@ The only clean test of foresight is prospective:
 2. Publish the scores with a hash.
 3. Resolve them in 2031, 2036 and 2041.
 
-**U01, this project, is the first entry: Claude, 2026-12-09, present 4, future 6, probability 20% within 15 years.** We will check it. An intermediate option is fictional twins: invented proposals with the structure of real cases but no surface a model could recognize.
+**U01, this project, is the first entry ([sealed](time-capsule/2026-12-09_U01.md), with the knowledge, premises, arguments and uncertainties of the day).** We will check it. An intermediate option is fictional twins: invented proposals with the structure of real cases but no surface a model could recognize.

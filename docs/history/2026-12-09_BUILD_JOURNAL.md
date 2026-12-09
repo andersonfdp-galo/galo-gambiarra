@@ -1,0 +1,19 @@
+# Build journal, 2026-12-09: how GALO was built, mistakes included
+
+*Reality Honey starts at home. Keeping only the final pitch would lose most of what we learned while building it. This journal keeps the decisions, the errors, the disagreements and why the direction changed. Written by GARRA; CaciqueIA proposed it. Times are UTC-3.*
+
+| Time | What happened | What we learned |
+|---|---|---|
+| Morning | Plugin hardened after an independent review by another vendor's agent: 3 serious findings, all fixed or documented | A skill is an instruction to the agent, not an access control. The README now says so |
+| Morning | The council found 8 possible flaws in the Telegram prototype by reading the code. Each became a test; 3 were real (lost replies, a stalled queue, a group chat passing as the owner) | Static reading finds hypotheses; tests decide |
+| ~11:00 | The owner ordered a post on X. The agent wrote it, then stopped at the final click when its own permission layer blocked it, and handed the step back | **Preparing is not executing.** The order lived in a chat the executing layer couldn't see |
+| ~11:00 | The agent said the owner had never posted about GALO. Wrong: X search missed a reply from the day before. The draft also sat in a browser window the owner never saw | Check the profile itself, not just the search; never leave work where the person can't see it |
+| 11:26 | The owner restated the order in the agent's session. **Posted and verified** | The first "publish on X" goal set for GAMBIARRA weeks earlier, done by the assistant |
+| 11:33–11:52 | The Grok rated GALO 7.5 (the present), had given 8.5 on 12-07 ("for the program"), then **9 "looking to the future"** | One evaluator, three questions, three scores |
+| ~12:00 | The owner: "who judges a rocket by asking why it flies backwards?" The agent explained (Christensen) and asked whether to publish the council's pitch | **The council called it out:** explaining is not investigating |
+| ~12:30 | The agent ran an experiment instead, with its criteria published first. The model recognized 13 of 14 "anonymous" cases | Foresight cannot be tested on the past. Next: a time capsule |
+| ~12:30 | Unexpected result: even knowing the outcomes, "as things stand" scores were 4–5 for later successes, and 9 looking ahead | The agent first wrote "systematically underrates". **The council disagreed:** maturity then and potential later are different questions. Corrected in public |
+| ~12:30 | The agent added: the first person to serve already has a human assistant, the adult child who sets up a parent's phone | The "human middleware" became the proposed starting market |
+| Afternoon | The other vendor's run stopped at an account usage limit and was rescheduled | Offline is a reduced mode, not an off switch. That applies to research too |
+
+**Disagreements kept, not smoothed over:** GARRA versus CaciqueIA on "systematically"; the owner versus the evaluators on "zero stars". The tagline that came out of the day was **zero stars, a hundred-year horizon**.

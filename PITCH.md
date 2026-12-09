@@ -3,9 +3,13 @@
 *Independent, open-source project. Not affiliated with xAI, X, SpaceX, Tesla or any company named here. [Português abaixo](#o-elo-que-falta).*
 
 ## Why make a rocket fly backwards?
-Because the landing is not the point. Reuse is, then cost, then frequency, then a new industry. Every innovation is judged by its first link and justified by its last. **Even an AI that knows how history turned out rated the home-sharing site 4/10 and the landing rocket 5/10 when it judged "as things stand"** ([our test](experiments/beyond-the-present/)). GALO's first link is a light that turns blue. Its last is a daughter asking "how would Dad have solved this?" fifty years from now ([the chain, and where our evidence stops](docs/vision/WHY_BACKWARDS.md)).
+Because the landing is not the point. Reuse is, then cost, then frequency, then a new industry. Every innovation is judged by its first link and justified by its last. An AI that knows how history turned out still rated the home-sharing site 4/10 and the landing rocket 5/10 "as things stand", and 9/10 looking ahead ([our test](experiments/beyond-the-present/)): **maturity today and potential tomorrow are different questions.** GALO's first link is a light that turns blue. Its last is a daughter asking "how would Dad have solved this?" fifty years from now ([the chain, and where our evidence stops](docs/vision/WHY_BACKWARDS.md)).
 
 **People do not want to manage AI. They want to live.**
+
+A radio never asked anyone to know the band, the format, the rights or the transmitter. You tune in and ask for the song. GALO is an assistant **tuned in** to a person, a family and their heirs: plug in the TV, ask for the film, and it connects, configures and presses play.
+
+**Zero stars. A hundred-year horizon.**
 
 ## The missing link
 
@@ -28,9 +32,13 @@ We call it **GALO GAMBIARRA**: an independent, open-source, GrokBot-first projec
 ---
 
 ## Pra que um foguete dá ré?
-Porque pousar não é o objetivo. O objetivo é reaproveitar, depois baratear, depois lançar mais, depois criar uma indústria nova. Toda inovação é julgada pelo primeiro elo e justificada pelo último. **Até uma IA que sabe como a história terminou deu 4/10 ao aluguel de quartos e 5/10 ao foguete que pousa quando julgou "como as coisas estão"** ([nosso teste](experiments/beyond-the-present/)). O primeiro elo do GALO é uma luz que fica azul. O último é uma filha perguntando, daqui a cinquenta anos, "como o pai resolveria isso?" ([a cadeia, e onde nossa evidência para](docs/vision/WHY_BACKWARDS.md)).
+Porque pousar não é o objetivo. O objetivo é reaproveitar, depois baratear, depois lançar mais, depois criar uma indústria nova. Toda inovação é julgada pelo primeiro elo e justificada pelo último. Uma IA que sabe como a história terminou ainda deu 4/10 ao aluguel de quartos e 5/10 ao foguete que pousa "como as coisas estão", e 9/10 olhando adiante ([nosso teste](experiments/beyond-the-present/)): **maturidade de hoje e potencial de amanhã são perguntas diferentes.** O primeiro elo do GALO é uma luz que fica azul. O último é uma filha perguntando, daqui a cinquenta anos, "como o pai resolveria isso?" ([a cadeia, e onde nossa evidência para](docs/vision/WHY_BACKWARDS.md)).
 
 **As pessoas não querem administrar IA. Querem viver.**
+
+O rádio nunca exigiu que alguém soubesse a banda, o formato, o direito autoral ou quem transmite. Você sintoniza e pede a música. O GALO é um assistente **sintonizado** com a pessoa, a família e os herdeiros: ligue a TV na tomada, peça o filme, e ele conecta, configura e dá o play.
+
+**Zero estrelas. Um horizonte de cem anos.**
 
 ## O elo que falta
 

@@ -4,6 +4,8 @@
 
 **GrokBot-first. Human-centered. Model-independent by design.**
 
+*Zero stars. A hundred-year horizon.*
+
 > The greatest challenge of the AI era may no longer be creating more intelligence, but making the intelligence we already have usable by everyone.
 > People should not have to become technologists to benefit from technology. Technology has to learn to understand people.
 
