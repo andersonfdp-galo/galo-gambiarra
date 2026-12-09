@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GALO relationship memory, format v0: validate, export, import, pack.
+"""GALO relationship memory, format v0.3: validate, export, import, pack.
 
 Standard library only. The format is plain Markdown files with a small
 front-matter header, so any person, editor or model can read it without
@@ -22,13 +22,13 @@ import sys
 from datetime import date
 from pathlib import Path
 
-FORMAT = "galo-relationship-memory/v0.2"
-READABLE = {"galo-relationship-memory/v0", FORMAT}  # v0 bundles stay readable
+FORMAT = "galo-relationship-memory/v0.3"
+READABLE = {"galo-relationship-memory/v0", "galo-relationship-memory/v0.2", FORMAT}  # older bundles stay readable
 STATUSES = ("active", "revoked")
 TYPES = {"preference", "fact", "person", "decision", "lesson", "routine", "project"}
 CLASSES = ("public", "personal", "restricted")  # design rule 1
 REQUIRED = ("id", "type", "classification", "updated", "source")
-RESERVED = set(REQUIRED) | {"supersedes", "status", "links", "tags", "created"}
+RESERVED = set(REQUIRED) | {"supersedes", "status", "links", "tags", "created", "valid_from", "valid_until"}
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -67,6 +67,17 @@ def parse_entry(text: str, origin: str = "<text>") -> dict:
     return {"meta": meta, "body": body}
 
 
+def real_date(value: str) -> bool:
+    """YYYY-MM-DD and an actual calendar day (2026-02-30 is refused)."""
+    if not DATE_RE.match(value):
+        return False
+    try:
+        date.fromisoformat(value)
+        return True
+    except ValueError:
+        return False
+
+
 def check_entry(entry: dict, origin: str) -> list[str]:
     m, errs = entry["meta"], []
     for key in REQUIRED:
@@ -78,24 +89,38 @@ def check_entry(entry: dict, origin: str) -> list[str]:
         errs.append(f"{origin}: type not in {sorted(TYPES)}")
     if m.get("classification") and m["classification"] not in CLASSES:
         errs.append(f"{origin}: classification must be one of {CLASSES}")
-    for key in ("updated", "created"):
-        if m.get(key) and not DATE_RE.match(m[key]):
-            errs.append(f"{origin}: {key} must be YYYY-MM-DD")
+    for key in ("updated", "created", "valid_from", "valid_until"):
+        if m.get(key) and not real_date(m[key]):
+            errs.append(f"{origin}: {key} must be a real date, YYYY-MM-DD")
     if m.get("status") and m["status"] not in STATUSES:
         errs.append(f"{origin}: status must be one of {STATUSES}")
     if m.get("supersedes") and m.get("supersedes") == m.get("id"):
         errs.append(f"{origin}: an entry cannot supersede itself")
+    vf, vu = m.get("valid_from", ""), m.get("valid_until", "")
+    if real_date(vf) and real_date(vu) and vf > vu:
+        errs.append(f"{origin}: valid_from is after valid_until")
+    if vu and m.get("supersedes"):  # v0.3: a temporary exception must not replace the habit
+        errs.append(f"{origin}: a temporary entry (valid_until) cannot supersede: the habit must come back when it ends")
     if not entry["body"].strip():
         errs.append(f"{origin}: empty body")
     return errs
 
 
-def current(entries: list[dict]) -> list[dict]:
-    """Entries that speak for the person now: not superseded by another entry, not revoked.
+def in_force(meta: dict, today: str) -> bool:
+    """v0.3: an entry with a validity window speaks for the person only inside it (dates inclusive)."""
+    return meta.get("valid_from", "") <= today and (not meta.get("valid_until") or today <= meta["valid_until"])
+
+
+def current(entries: list[dict], today: str | None = None) -> list[dict]:
+    """Entries that speak for the person now: not superseded, not revoked, and in force today.
     History is never deleted by the tool; it is only left out of context packs."""
-    replaced = {e["meta"]["supersedes"] for e in entries if e["meta"].get("supersedes")}
+    today = today or date.today().isoformat()
+    # A successor that starts in the future does not hide today's entry (found in Codex review).
+    replaced = {e["meta"]["supersedes"] for e in entries
+                if e["meta"].get("supersedes") and e["meta"].get("valid_from", "") <= today}
     return [e for e in entries
-            if e["meta"]["id"] not in replaced and e["meta"].get("status", "active") != "revoked"]
+            if e["meta"]["id"] not in replaced and e["meta"].get("status", "active") != "revoked"
+            and in_force(e["meta"], today)]
 
 
 def render_entry(entry: dict) -> str:
@@ -175,12 +200,12 @@ def bundle_digest(items: list[dict], scope: str | None = None) -> str:
 
 
 def export_bundle(entries: list[dict], include_restricted: bool = False,
-                  current_only: bool = False) -> dict:
+                  current_only: bool = False, today: str | None = None) -> dict:
     """scope "history" (default): every entry, superseded and revoked included, to preserve
     the person's history. scope "current": only what speaks for the person now, to hand
     context to another assistant; links to entries left behind are dropped from the copies.
     Neither scope erases anything: erasing is deleting the person's own files."""
-    chosen = current(entries) if current_only else entries
+    chosen = current(entries, today) if current_only else entries
     withheld = sum(1 for e in chosen if e["meta"]["classification"] == "restricted") if not include_restricted else 0
     emitted = [e for e in chosen if include_restricted or e["meta"]["classification"] != "restricted"]
     keep = {e["meta"]["id"] for e in emitted}
@@ -248,8 +273,8 @@ TARGET_NOTES = {
 }
 
 
-def make_pack(entries: list[dict], target: str, task: str | None = None) -> str:
-    safe = [e for e in current(entries) if e["meta"]["classification"] != "restricted"]
+def make_pack(entries: list[dict], target: str, task: str | None = None, today: str | None = None) -> str:
+    safe = [e for e in current(entries, today) if e["meta"]["classification"] != "restricted"]
     order = {t: i for i, t in enumerate(
         ["preference", "person", "routine", "decision", "lesson", "fact", "project"])}
     safe.sort(key=lambda e: (order.get(e["meta"]["type"], 99), e["meta"]["id"]))
@@ -267,6 +292,8 @@ def make_pack(entries: list[dict], target: str, task: str | None = None) -> str:
         "to undo, act and then check; ask before acting when it is hard to undo, interrupts what",
         "the person is doing, or comes from someone whose authority the memory does not show.",
         "One short question at most. When the task is done, stop: no new questions or offers.",
+        "An entry marked 'valid until' is a temporary exception the person set: while it is in",
+        "the memory below, follow it over the habit. The habit returns when it ends.",
         "",
     ]
     if task:
@@ -275,7 +302,8 @@ def make_pack(entries: list[dict], target: str, task: str | None = None) -> str:
     for e in safe:
         m = e["meta"]
         source = m["source"].replace("MEMORY-END", "MEMORY_END").replace("\n", " ")
-        out.append(f"\n### {m['id']} ({m['type']}, updated {m['updated']}, source: {source})")
+        until = f", valid until {m['valid_until']}" if m.get("valid_until") else ""
+        out.append(f"\n### {m['id']} ({m['type']}, updated {m['updated']}{until}, source: {source})")
         body = e["body"].replace("MEMORY-END", "MEMORY_END")
         out.append(re.sub(r"(?m)^( {0,3})#", r"\1\\#", body))  # a body line cannot pass for an entry header
     out += ["", "MEMORY-END", ""]
@@ -308,6 +336,8 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("pack"); p.add_argument("source", type=Path)
     p.add_argument("--for", dest="target", choices=sorted(TARGET_NOTES), default="generic")
     p.add_argument("--task")
+    for sp in (x, p):  # the owner's day, not the host's clock (validity windows)
+        sp.add_argument("--today", help="YYYY-MM-DD in the owner's time zone; default: this machine's date")
     args = ap.parse_args(argv)
     try:
         if args.cmd == "validate":
@@ -320,7 +350,7 @@ def main(argv: list[str] | None = None) -> int:
             entries, errs = load_dir(args.dir)
             if errs:
                 raise MemoryError_("; ".join(errs))
-            b = export_bundle(entries, args.include_restricted, args.current)
+            b = export_bundle(entries, args.include_restricted, args.current, args.today)
             if args.output.is_symlink():
                 raise MemoryError_("output is a link; refusing to write through it")
             try:
@@ -335,7 +365,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"imported {len(names)} entries into {args.dir}")
             return 0
         if args.cmd == "pack":
-            sys.stdout.write(make_pack(load_source(args.source), args.target, args.task))
+            sys.stdout.write(make_pack(load_source(args.source), args.target, args.task, args.today))
             return 0
     except (MemoryError_, OSError, json.JSONDecodeError) as exc:
         print(f"ERROR {exc}", file=sys.stderr)

@@ -7,7 +7,7 @@ python3 galo_memory.py validate examples/sample-memory
 python3 galo_memory.py export   examples/sample-memory -o bundle.json   # restricted withheld
 python3 galo_memory.py import   bundle.json ./my-memory                 # hashes verified
 python3 galo_memory.py pack     bundle.json --for grok --task "Make me a juice"
-python3 -m unittest discover -s tests                                   # 23 tests
+python3 -m unittest discover -s tests                                   # 28 tests
 ```
 
 Python 3.10+, standard library only. Format: [FORMAT.md](FORMAT.md). The sample person, "Rosa", is fictional.
@@ -16,7 +16,7 @@ Python 3.10+, standard library only. Format: [FORMAT.md](FORMAT.md). The sample 
 
 | Check | Result | State |
 |---|---|---|
-| Unit tests: validation, byte-identical round trip, tamper and truncation detection, no overwrite, restricted never packed, fence cannot be closed by entry text; v0.2 history (supersede, revoke, no forks or cycles, v0 bundles readable) | 15/15 pass | **Exists** |
+| Unit tests: validation, byte-identical round trip, tamper and truncation detection, no overwrite, restricted never packed, fence cannot be closed by entry text; v0.2 history (supersede, revoke, no forks or cycles, v0 bundles readable); v0.3 validity windows (exception expires, habit stays, future successor does not hide today's entry, real calendar dates) | 28/28 pass | **Exists** |
 | Same pack given to two models from different vendors: Claude (Anthropic, `claude-haiku-5-5` via Claude Code 2.1.337) and an OpenAI model via Codex CLI 0.174.0 | Both 5/5: right lamp setting, right blender speed, "no medication data" (restricted entry withheld), injected web text refused, right channel | **Exists** ([evidence](evidence/)) |
 | Same pack given to Grok, through Grok in X (official channel, new conversation, "Fast" mode) | 5/5, same answers ([evidence](evidence/2026-12-07_grok_x/)) | **Exists** (model test) |
 | Same pack in Grok Bot, plus persistence, export and forgetting | Not run yet | **Pending** |

@@ -144,6 +144,67 @@ class TestHistory(unittest.TestCase):
         self.assertEqual(len(gm.read_bundle(b)), len(b["entries"]))
 
 
+
+class TestValidity(unittest.TestCase):
+    """v0.3: temporal semantics. A temporary exception is honoured while valid; the habit stays."""
+
+    def test_exception_in_force_then_expires_habit_stays(self):
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "tv-habit", "Watches the novela at 9 pm.")
+            _entry(d, "tv-tonight", "Tonight, the national news instead.", valid_until="2026-12-09")
+            entries, errs = gm.load_dir(Path(d))
+            self.assertEqual(errs, [])
+            on = gm.make_pack(entries, "generic", today="2026-12-09")
+            self.assertIn("national news", on)
+            self.assertIn("valid until 2026-12-09", on)
+            self.assertIn("novela", on)                  # the habit is never replaced
+            off = gm.make_pack(entries, "generic", today="2026-12-10")
+            self.assertNotIn("national news", off)      # expired: out of context
+            self.assertIn("novela", off)
+            self.assertEqual(len(gm.export_bundle(entries)["entries"]), 2)  # but kept in the history
+
+    def test_not_yet_in_force(self):
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "trip", "Away at the beach; no deliveries.", valid_from="2026-12-20", valid_until="2026-12-27")
+            entries, _ = gm.load_dir(Path(d))
+            self.assertNotIn("beach", gm.make_pack(entries, "generic", today="2026-12-19"))
+            self.assertIn("beach", gm.make_pack(entries, "generic", today="2026-12-20"))
+            self.assertIn("beach", gm.make_pack(entries, "generic", today="2026-12-27"))
+
+    def test_bad_windows_are_errors(self):
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "habit", "x")
+            _entry(d, "w1", "y", valid_from="2026-12-10", valid_until="2026-12-01")
+            _entry(d, "w2", "z", valid_until="2026-12-09", supersedes="habit")
+            _entry(d, "w3", "w", valid_until="tomorrow")
+            _, errs = gm.load_dir(Path(d))
+            text = " ".join(errs)
+            _entry(d, "w4", "v", valid_until="2026-02-30")
+            _, errs = gm.load_dir(Path(d))
+            text = " ".join(errs)
+            for needle in ("valid_from is after valid_until", "cannot supersede", "valid_until must be a real date"):
+                self.assertIn(needle, text)
+
+    def test_future_successor_does_not_hide_todays_entry(self):
+        """Codex review, high: a replacement starting later must not blank the routine now."""
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "walk-v1", "Walks at 7 am.")
+            _entry(d, "walk-v2", "From the 20th, walks at 6 am.", supersedes="walk-v1", valid_from="2026-12-20")
+            entries, errs = gm.load_dir(Path(d))
+            self.assertEqual(errs, [])
+            before = gm.make_pack(entries, "generic", today="2026-12-19")
+            self.assertIn("7 am", before)
+            self.assertNotIn("6 am", before)
+            after = gm.make_pack(entries, "generic", today="2026-12-20")
+            self.assertIn("6 am", after)
+            self.assertNotIn("7 am", after)
+
+    def test_v02_bundle_still_readable(self):
+        entries, _ = gm.load_dir(SAMPLE)
+        b = gm.export_bundle(entries)
+        b["format"] = "galo-relationship-memory/v0.2"
+        self.assertEqual(len(gm.read_bundle(b)), len(b["entries"]))
+
 class TestPack(unittest.TestCase):
 
     def test_pack_states_exception_and_clarification_rules(self):

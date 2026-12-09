@@ -1,6 +1,6 @@
-# GALO relationship memory: format v0.2
+# GALO relationship memory: format v0.3
 
-**State: exists and is tested** (15 unit tests, one cross-model check). It will change as we learn; older bundles stay readable.
+**State: exists and is tested** (28 unit tests, one cross-model check). It will change as we learn; older bundles stay readable.
 
 ## Why a format, not a database
 The memory of the relationship belongs to the person (Principle: *Permanence*). It has to outlive any model, host or vendor, including us. So the format is plain text that a person can read in any editor and a model can read with no tool at all.
@@ -32,6 +32,7 @@ For juice, the blender manual says speed 3. Speed 9 makes the juice watery.
 | `links`, `tags` | optional, comma-separated |
 | `supersedes` | optional (v0.2): this entry corrects an earlier one |
 | `status` | optional (v0.2): active (default) or revoked |
+| `valid_from`, `valid_until` | optional (v0.3): the dates, inclusive, when the entry speaks for the person |
 
 Header keys are lowercase. Text after a colon is the value: there are no inline comments.
 
@@ -41,6 +42,17 @@ The memory of a relationship changes: a preference is corrected, a habit ends. T
 - A withdrawal is `status: revoked` on the entry.
 - Context packs use only the **current** entries (not superseded, not revoked). Exports carry the whole history, because the history belongs to the person too.
 - Deleting for real is the person's decision and is done on their files, not by the tool.
+
+## Time: validity windows (v0.3)
+People change in more than one way. "Tonight, the national news" is an exception, not a new habit. The [people-change test](../../experiments/people-change-test/) showed models confusing the two.
+- **A temporary exception** is its own entry with `valid_until`. While it is in force, the context pack shows it as "valid until …" and tells the model to follow it over the habit. When it ends, it leaves the pack by itself and stays in the history. It **cannot** `supersede` the habit, because the habit must come back.
+- **A future change** is an entry with `valid_from`. A successor that starts in the future does not hide today's entry until its day comes.
+- **"Today" is the owner's day.** Packs and current exports take `--today YYYY-MM-DD`; without it the tool uses the machine's date, which can be wrong near midnight in another time zone.
+
+Known limits, from the Codex review (2026-12-09):
+- An exception does not name which habit it overrides, and two overlapping exceptions are left for the model to resolve.
+- A v0.2 memory that used `valid_from` or `valid_until` as its own custom keys would now be read with this meaning.
+- Conditions ("when it's cold"), deletion that replicas obey, and authority (who may change what) are not in the format yet.
 
 ## Memory is not cache
 This format is the **permanent memory**. A cache can be rebuilt and thrown away; this cannot. The event journal and the queue of actions waiting for a network or a device are separate parts of GALO ([architecture](../../docs/architecture/ARCHITECTURE.md#memory-is-not-cache)), being built next.

@@ -25,4 +25,8 @@
 | 16:42 | The council: **the owner is still the human middleware of the assistant being built.** All day the owner carried knowledge between agents by copying and pasting | The first case for the human-middleware design is the project itself. Removing that duty, while keeping the owner's direction, is the next real leap |
 | 16:50 | The council found a timestamp that contradicted the timeline. Cause: chat-export times are UTC and were labelled as local time | Times read from tools need their time zone; corrected with an errata |
 
+| ~17:00 | The owner asked the Grok, in its own app, to apply PICO to the three public repositories, with nothing private given. Scores by ruler: present 4.5, trajectory 8.5, transformation 7.5–8.5 | The method was usable from outside, from public text alone. Whether it **improves** a review needs a control |
+| ~17:00 | Its "new" contribution on temporal semantics was already in our architecture, marked missing since 12-07. Codex contested all four contributions; the "memory + intention protocol" pivot was rejected | An outside reader can resurface what we wrote and did not build. That alone is useful |
+| ~17:30 | Validity windows were built (format v0.3). **Codex found a high-severity bug in GARRA's first version** (a future successor hid today's entry). Fixed with a test | Review by another vendor before publishing, again |
+
 **Disagreements kept, not smoothed over:** GARRA versus CaciqueIA on "systematically"; the owner versus the evaluators on "zero stars". The tagline that came out of the day was **zero stars, a hundred-year horizon**.
