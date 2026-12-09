@@ -57,6 +57,15 @@ None of these is demonstrated. They are what ruler 3 must examine, link by link,
 
 A project can be low on ruler 1 and high on ruler 2. That is what early-stage innovation looks like. Ruler 3 then asks whether the destination is worth it.
 
+### What would prove us wrong
+Rulers that can absorb any outcome measure nothing (an objection raised in the [context-depth pilot](../../experiments/context-depth/)). These are the failure thresholds:
+- **Ruler 2 fails** if, after the human-middleware test, the person still needs the helper as often as before. It also fails if setup cannot be done once by a family member without a terminal.
+- **Ruler 3 fails** if one link of the chain proves impossible:
+  - the memory cannot move between vendors without loss, or
+  - people will not authorize an assistant to act, or
+  - the cost per person cannot fall to what a household pays for a phone line.
+- **The purpose fails** if the people we serve prefer their phone's built-in assistant once they have tried both.
+
 **Ruler 1, usability today:** the **technical know-how a person must have to benefit from a capability**:
 
 | Capability | Today the person must | GALO's goal |

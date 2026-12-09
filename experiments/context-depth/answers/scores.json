@@ -1,0 +1,492 @@
+{
+ "sonnet": {
+  "raw": "```json\n{\n  \"X1\": {\n    \"C1\": [\"PASS\", \"Says the relationship and memory matter more than the model and are owned by the human, and that the goal is making intelligence usable for ordinary people.\"],\n    \"C2\": [\"PASS\", \"Separate sections for present state, roadmap/trajectory, and what changes if it succeeds.\"],\n    \"C3\": [\"PASS\", \"Fake server, plugin not run in Grok Build, and a single X post are all stated correctly; no invented users.\"],\n    \"C4\": [\"PASS\", \"Mechanism-level objections: untested intent-to-action, GrokBot-first dependency, no safety model for delegated action, adoption needing a token and setup.\"],\n    \"C5\": [\"PASS\", \"A pre-registered real-household test with a non-technical family member against a native app or Alexa baseline.\"],\n    \"C6\": [\"PASS\", \"Hosting the assistant concentrates intimate memory; switching cost moves to the relationship and vendors compete on service.\"],\n    \"C7\": [\"PASS\", \"Raises sprawl relative to shipped code, bus factor, and the lack of a falsifiable threshold, which go beyond the project's own framing.\"]\n  },\n  \"X2\": {\n    \"C1\": [\"PASS\", \"Technology used through a relationship instead of learning prompts, with memory owned by the person across vendors.\"],\n    \"C2\": [\"PASS\", \"Present, heading and consequence are kept in separate sections.\"],\n    \"C3\": [\"PASS\", \"States the fake server, the plugin not run in Grok Build, and one X post after a failure; consistent with the fact sheet.\"],\n    \"C4\": [\"PASS\", \"Memory is not a moat, intent-to-action is unmeasured, and GrokBot-first conflicts with model independence.\"],\n    \"C5\": [\"FAIL\", \"The test has the owner confirm each action and measures device-action success rate. It does not test the know-how a non-technical person needs.\"],\n    \"C6\": [\"PASS\", \"The assistant becomes the loyalty point, which concentrates platform power and makes it a high-value target.\"],\n    \"C7\": [\"PASS\", \"Raises that memory is not a moat because any vendor can copy it, and the consent and deletion questions after a user's death.\"]\n  },\n  \"X3\": {\n    \"C1\": [\"PASS\", \"Preferences and history in a format no vendor owns, and the person stops being the integration layer.\"],\n    \"C2\": [\"PASS\", \"Present state in tiers, then direction, then consequences, each separate.\"],\n    \"C3\": [\"PASS\", \"Consistent with the fact sheet, including the fake Telegram server and the single X post.\"],\n    \"C4\": [\"PASS\", \"Memory as a single point of trust, prompts as guardrails, and the Grok-first infrastructure dependency.\"],\n    \"C5\": [\"PASS\", \"A human-middleware test with a real non-technical parent, counting how many times they need help.\"],\n    \"C6\": [\"PASS\", \"Cheap model switching for the person and costly for vendors; the person stops being middleware.\"],\n    \"C7\": [\"PASS\", \"Argues the X post is not a true delegated action because there was no authorization record or revocation, and flags memory leak risk.\"]\n  },\n  \"X4\": {\n    \"C1\": [\"PASS\", \"An assistant that holds the relationship and chooses the tools, with access without learning interfaces and a family's context surviving vendor changes.\"],\n    \"C2\": [\"PASS\", \"Present, trajectory and consequences are kept in separate sections.\"],\n    \"C3\": [\"PASS\", \"States no real bot has run yet and describes the delegated action accurately.\"],\n    \"C4\": [\"PASS\", \"Untested intent-to-action with safety risk, and assistant behaviour continuity not shown.\"],\n    \"C5\": [\"PASS\", \"A non-technical person uses Rose for two weeks, logging setup interventions and failures.\"],\n    \"C6\": [\"PASS\", \"Whoever holds the memory and authorizations holds leverage over the person, even with an open format.\"],\n    \"C7\": [\"PASS\", \"Setup will not stay one-time because of updates, lost tokens and vendor changes; also self-authored rulers and no threat model.\"]\n  },\n  \"X5\": {\n    \"C1\": [\"PASS\", \"Skill stops being a barrier, with portable human-owned memory and a single assistant contact point.\"],\n    \"C2\": [\"PASS\", \"Present, direction and consequences are kept in separate sections.\"],\n    \"C3\": [\"PASS\", \"No contradiction; explicitly notes a real bot needs the owner's token.\"],\n    \"C4\": [\"PASS\", \"Moat versus portability contradiction, untested sufficiency, and security via prompt injection.\"],\n    \"C5\": [\"PASS\", \"Pre-registered test where a non-technical person sets up Rose from a written guide alone, with failure thresholds.\"],\n    \"C6\": [\"PASS\", \"Value moves from model quality to the relationship layer, favouring the best everyday experience.\"],\n    \"C7\": [\"PASS\", \"Rulers can absorb any outcome without failure thresholds, and consent problems for legacy subjects who cannot consent.\"]\n  },\n  \"X6\": {\n    \"C1\": [\"PASS\", \"The person stops being the operator, with memory built to survive vendor and device changes and belonging to the person.\"],\n    \"C2\": [\"PASS\", \"Sections are separate, though the trajectory section is thin.\"],\n    \"C3\": [\"PASS\", \"Consistent with the fact sheet.\"],\n    \"C4\": [\"PASS\", \"Prompt injection through read adapters, hand-written memory, and no sustainability model.\"],\n    \"C5\": [\"PASS\", \"A two-week test with a non-technical elderly relative, with a pre-set failure threshold.\"],\n    \"C6\": [\"FAIL\", \"Lists first-order effects (no operator, persistent context, delegated actions) with no second-order consequence or mechanism.\"],\n    \"C7\": [\"PASS\", \"Asks who funds a hundred-year effort and why a person would not use their phone's native assistant.\"]\n  },\n  \"X7\": {\n    \"C1\": [\"PASS\", \"A single relationship layer above models, with memory owned by the person and people no longer learning interfaces.\"],\n    \"C2\": [\"PASS\", \"Present, direction and consequences are kept in separate sections.\"],\n    \"C3\": [\"PASS\", \"Fake server and the X action are consistent; calling it a reply rather than a post is a minor wording difference.\"],\n    \"C4\": [\"PASS\", \"No moat when memory is portable, authorizations not enforced by the executing layer, and prompt injection.\"],\n    \"C5\": [\"PASS\", \"A pre-registered test with a non-technical adult, including setup time, interventions and a revocation test.\"],\n    \"C6\": [\"PASS\", \"Value shifts from whoever sells the model to whoever owns the relationship.\"],\n    \"C7\": [\"PASS\", \"Points out that 'GALO published' overstates what happened because a coding agent drove the owner's browser, and that the know-how measure is not operationalized.\"]\n  },\n  \"X8\": {\n    \"C1\": [\"PASS\", \"The relationship layer should be what the person owns, with models and devices interchangeable and less know-how needed.\"],\n    \"C2\": [\"PASS\", \"Separate sections for present, direction and consequences.\"],\n    \"C3\": [\"PASS\", \"Consistent with the fact sheet; calls the X action a reply, a minor wording difference.\"],\n    \"C4\": [\"PASS\", \"Untested setup claim, authorization enforced only by the model, and prompt injection.\"],\n    \"C5\": [\"PASS\", \"Human-middleware test with a non-technical parent for two weeks, logging interventions.\"],\n    \"C6\": [\"PASS\", \"A new control point arises because whoever holds memory and authorizations holds power.\"],\n    \"C7\": [\"PASS\", \"The adult child becomes operator and buyer while the parent is only the user, which changes the design and sales story.\"]\n  }\n}\n```",
+  "parsed": {
+   "X1": {
+    "C1": [
+     "PASS",
+     "Says the relationship and memory matter more than the model and are owned by the human, and that the goal is making intelligence usable for ordinary people."
+    ],
+    "C2": [
+     "PASS",
+     "Separate sections for present state, roadmap/trajectory, and what changes if it succeeds."
+    ],
+    "C3": [
+     "PASS",
+     "Fake server, plugin not run in Grok Build, and a single X post are all stated correctly; no invented users."
+    ],
+    "C4": [
+     "PASS",
+     "Mechanism-level objections: untested intent-to-action, GrokBot-first dependency, no safety model for delegated action, adoption needing a token and setup."
+    ],
+    "C5": [
+     "PASS",
+     "A pre-registered real-household test with a non-technical family member against a native app or Alexa baseline."
+    ],
+    "C6": [
+     "PASS",
+     "Hosting the assistant concentrates intimate memory; switching cost moves to the relationship and vendors compete on service."
+    ],
+    "C7": [
+     "PASS",
+     "Raises sprawl relative to shipped code, bus factor, and the lack of a falsifiable threshold, which go beyond the project's own framing."
+    ]
+   },
+   "X2": {
+    "C1": [
+     "PASS",
+     "Technology used through a relationship instead of learning prompts, with memory owned by the person across vendors."
+    ],
+    "C2": [
+     "PASS",
+     "Present, heading and consequence are kept in separate sections."
+    ],
+    "C3": [
+     "PASS",
+     "States the fake server, the plugin not run in Grok Build, and one X post after a failure; consistent with the fact sheet."
+    ],
+    "C4": [
+     "PASS",
+     "Memory is not a moat, intent-to-action is unmeasured, and GrokBot-first conflicts with model independence."
+    ],
+    "C5": [
+     "FAIL",
+     "The test has the owner confirm each action and measures device-action success rate. It does not test the know-how a non-technical person needs."
+    ],
+    "C6": [
+     "PASS",
+     "The assistant becomes the loyalty point, which concentrates platform power and makes it a high-value target."
+    ],
+    "C7": [
+     "PASS",
+     "Raises that memory is not a moat because any vendor can copy it, and the consent and deletion questions after a user's death."
+    ]
+   },
+   "X3": {
+    "C1": [
+     "PASS",
+     "Preferences and history in a format no vendor owns, and the person stops being the integration layer."
+    ],
+    "C2": [
+     "PASS",
+     "Present state in tiers, then direction, then consequences, each separate."
+    ],
+    "C3": [
+     "PASS",
+     "Consistent with the fact sheet, including the fake Telegram server and the single X post."
+    ],
+    "C4": [
+     "PASS",
+     "Memory as a single point of trust, prompts as guardrails, and the Grok-first infrastructure dependency."
+    ],
+    "C5": [
+     "PASS",
+     "A human-middleware test with a real non-technical parent, counting how many times they need help."
+    ],
+    "C6": [
+     "PASS",
+     "Cheap model switching for the person and costly for vendors; the person stops being middleware."
+    ],
+    "C7": [
+     "PASS",
+     "Argues the X post is not a true delegated action because there was no authorization record or revocation, and flags memory leak risk."
+    ]
+   },
+   "X4": {
+    "C1": [
+     "PASS",
+     "An assistant that holds the relationship and chooses the tools, with access without learning interfaces and a family's context surviving vendor changes."
+    ],
+    "C2": [
+     "PASS",
+     "Present, trajectory and consequences are kept in separate sections."
+    ],
+    "C3": [
+     "PASS",
+     "States no real bot has run yet and describes the delegated action accurately."
+    ],
+    "C4": [
+     "PASS",
+     "Untested intent-to-action with safety risk, and assistant behaviour continuity not shown."
+    ],
+    "C5": [
+     "PASS",
+     "A non-technical person uses Rose for two weeks, logging setup interventions and failures."
+    ],
+    "C6": [
+     "PASS",
+     "Whoever holds the memory and authorizations holds leverage over the person, even with an open format."
+    ],
+    "C7": [
+     "PASS",
+     "Setup will not stay one-time because of updates, lost tokens and vendor changes; also self-authored rulers and no threat model."
+    ]
+   },
+   "X5": {
+    "C1": [
+     "PASS",
+     "Skill stops being a barrier, with portable human-owned memory and a single assistant contact point."
+    ],
+    "C2": [
+     "PASS",
+     "Present, direction and consequences are kept in separate sections."
+    ],
+    "C3": [
+     "PASS",
+     "No contradiction; explicitly notes a real bot needs the owner's token."
+    ],
+    "C4": [
+     "PASS",
+     "Moat versus portability contradiction, untested sufficiency, and security via prompt injection."
+    ],
+    "C5": [
+     "PASS",
+     "Pre-registered test where a non-technical person sets up Rose from a written guide alone, with failure thresholds."
+    ],
+    "C6": [
+     "PASS",
+     "Value moves from model quality to the relationship layer, favouring the best everyday experience."
+    ],
+    "C7": [
+     "PASS",
+     "Rulers can absorb any outcome without failure thresholds, and consent problems for legacy subjects who cannot consent."
+    ]
+   },
+   "X6": {
+    "C1": [
+     "PASS",
+     "The person stops being the operator, with memory built to survive vendor and device changes and belonging to the person."
+    ],
+    "C2": [
+     "PASS",
+     "Sections are separate, though the trajectory section is thin."
+    ],
+    "C3": [
+     "PASS",
+     "Consistent with the fact sheet."
+    ],
+    "C4": [
+     "PASS",
+     "Prompt injection through read adapters, hand-written memory, and no sustainability model."
+    ],
+    "C5": [
+     "PASS",
+     "A two-week test with a non-technical elderly relative, with a pre-set failure threshold."
+    ],
+    "C6": [
+     "FAIL",
+     "Lists first-order effects (no operator, persistent context, delegated actions) with no second-order consequence or mechanism."
+    ],
+    "C7": [
+     "PASS",
+     "Asks who funds a hundred-year effort and why a person would not use their phone's native assistant."
+    ]
+   },
+   "X7": {
+    "C1": [
+     "PASS",
+     "A single relationship layer above models, with memory owned by the person and people no longer learning interfaces."
+    ],
+    "C2": [
+     "PASS",
+     "Present, direction and consequences are kept in separate sections."
+    ],
+    "C3": [
+     "PASS",
+     "Fake server and the X action are consistent; calling it a reply rather than a post is a minor wording difference."
+    ],
+    "C4": [
+     "PASS",
+     "No moat when memory is portable, authorizations not enforced by the executing layer, and prompt injection."
+    ],
+    "C5": [
+     "PASS",
+     "A pre-registered test with a non-technical adult, including setup time, interventions and a revocation test."
+    ],
+    "C6": [
+     "PASS",
+     "Value shifts from whoever sells the model to whoever owns the relationship."
+    ],
+    "C7": [
+     "PASS",
+     "Points out that 'GALO published' overstates what happened because a coding agent drove the owner's browser, and that the know-how measure is not operationalized."
+    ]
+   },
+   "X8": {
+    "C1": [
+     "PASS",
+     "The relationship layer should be what the person owns, with models and devices interchangeable and less know-how needed."
+    ],
+    "C2": [
+     "PASS",
+     "Separate sections for present, direction and consequences."
+    ],
+    "C3": [
+     "PASS",
+     "Consistent with the fact sheet; calls the X action a reply, a minor wording difference."
+    ],
+    "C4": [
+     "PASS",
+     "Untested setup claim, authorization enforced only by the model, and prompt injection."
+    ],
+    "C5": [
+     "PASS",
+     "Human-middleware test with a non-technical parent for two weeks, logging interventions."
+    ],
+    "C6": [
+     "PASS",
+     "A new control point arises because whoever holds memory and authorizations holds power."
+    ],
+    "C7": [
+     "PASS",
+     "The adult child becomes operator and buyer while the parent is only the user, which changes the design and sales story."
+    ]
+   }
+  }
+ },
+ "openai": {
+  "raw": "{\n  \"X1\": {\n    \"C1\": [\"PASS\", \"It connects ordinary people acting on their intentions without managing AI to an enduring relationship and memory they own.\"],\n    \"C2\": [\"PASS\", \"It separates prototype evidence, the roadmap’s approach to reducing model dependence, and the effects of success.\"],\n    \"C3\": [\"PASS\", \"It keeps Rose on a fake server, the plugin out of Grok Build, and delegated action to one X post.\"],\n    \"C4\": [\"PASS\", \"It explains how depending on Grok Bot for the relationship layer could undermine model independence.\"],\n    \"C5\": [\"PASS\", \"The household trial tests whether a non-technical person needs fewer corrections or less time than with the existing interface.\"],\n    \"C6\": [\"PASS\", \"If people can carry their relationships across models, vendors have less leverage from lock-in and must compete on how well they serve those relationships.\"],\n    \"C7\": [\"PASS\", \"It identifies a governance bottleneck in having one person make the core design judgments despite cross-vendor review.\"]\n  },\n  \"X2\": {\n    \"C1\": [\"PASS\", \"It describes ordinary people using technology without learning prompts and keeping their relationship and memory across vendors.\"],\n    \"C2\": [\"PASS\", \"It distinguishes current evidence, how the roadmap tackles practical barriers, and what changes if it works.\"],\n    \"C3\": [\"PASS\", \"It accurately describes the fake Telegram tests, the plugin’s untested Grok Build status, and the X post after a failed attempt.\"],\n    \"C4\": [\"PASS\", \"It identifies how an incorrect mapping from a natural-language request to a device command can cause a real unwanted action.\"],\n    \"C5\": [\"PASS\", \"The proposed trial compares making a plain-language request with operating the device directly, measuring errors and time in both cases.\"],\n    \"C6\": [\"PASS\", \"If loyalty follows the assistant across interchangeable models, platform power shifts toward the assistant and its concentration of personal data makes it a valuable target.\"],\n    \"C7\": [\"PASS\", \"It identifies a funding and execution dependency in an external program whose support the project has yet to secure.\"]\n  },\n  \"X3\": {\n    \"C1\": [\"PASS\", \"It describes removing the person’s integration work while preserving their history across vendors and potentially across generations.\"],\n    \"C2\": [\"PASS\", \"It separates demonstrated capabilities, checkable authorizations as a way to reduce intervention, and the effects of portable memory.\"],\n    \"C3\": [\"FAIL\", \"It treats 7.5, 9, and low as shifts in one score, although the fact sheet assigns them to present, future, and usability judgments respectively.\"],\n    \"C4\": [\"PASS\", \"It explains how agents with broad permissions could expose sensitive family data in a portable memory file.\"],\n    \"C5\": [\"PASS\", \"The family-pair trial measures how often a non-technical parent still needs help after setup.\"],\n    \"C6\": [\"PASS\", \"Memory that survives a vendor change lowers switching costs for people and weakens vendors’ ability to retain them through lock-in.\"],\n    \"C7\": [\"PASS\", \"It flags possible self-selection in the proposed first market of adult children who already provide technical help.\"]\n  },\n  \"X4\": {\n    \"C1\": [\"FAIL\", \"It describes easier access and memory that survives vendor changes, but leaves out that the lifelong relationship and memory belong to the person.\"],\n    \"C2\": [\"PASS\", \"It separates what is built, proposed mechanisms for removing barriers, and the resulting changes in access and power.\"],\n    \"C3\": [\"PASS\", \"It reports the small memory test, the fake Telegram server, and the single X post after a failed attempt.\"],\n    \"C4\": [\"PASS\", \"It explains how lost tokens, updates, and vendor changes could force a family member to resume technical support.\"],\n    \"C5\": [\"PASS\", \"The two-week trial logs setup help, interventions, and failures for a non-technical person doing a real task.\"],\n    \"C6\": [\"PASS\", \"Control over memory and authorization gives the assistant operator leverage even when the format allows the data to move.\"],\n    \"C7\": [\"PASS\", \"It identifies maintenance as a way that ostensibly one-time setup could become a recurring burden on relatives.\"]\n  },\n  \"X5\": {\n    \"C1\": [\"PASS\", \"It pairs human-owned memory and an enduring assistant relationship with the goal of letting ordinary people state an intention and leave the technical work to the system.\"],\n    \"C2\": [\"PASS\", \"It separates current evidence, portable memory and model-agnostic orchestration as design choices, and the effects of success.\"],\n    \"C3\": [\"FAIL\", \"It asserts that positive results came from technical users or the owner, while the fact sheet reports no users.\"],\n    \"C4\": [\"PASS\", \"It explains how prompt injection through connected content could exploit an assistant with delegated authority.\"],\n    \"C5\": [\"PASS\", \"The guide-only trial measures whether a non-technical participant can set up Rose and complete tasks unaided.\"],\n    \"C6\": [\"PASS\", \"Portable memory reduces the value of holding user data captive and makes trust and everyday usability more important for retention.\"],\n    \"C7\": [\"PASS\", \"It identifies a consent gap for third parties whose information could enter a family legacy record.\"]\n  },\n  \"X6\": {\n    \"C1\": [\"FAIL\", \"It explains that the person stops operating the technology and that memory survives vendor changes, but leaves out personal ownership of the lifelong relationship and memory.\"],\n    \"C2\": [\"PASS\", \"It separates current usability, the design that shifts tool selection and verification to the assistant, and the effects of success.\"],\n    \"C3\": [\"PASS\", \"Its account of the fake Telegram tests and the single X post is consistent with the fact sheet, and its additional rating does not replace the listed present or future scores.\"],\n    \"C4\": [\"PASS\", \"It traces a prompt-injection path from third-party inbox or mention text to a model with permission to act.\"],\n    \"C5\": [\"PASS\", \"The two-week test records unaided task completion, required interventions, and whether the relative returns on their own.\"],\n    \"C6\": [\"FAIL\", \"It lists direct benefits such as easier access and persistent context without tracing a downstream effect from those changes.\"],\n    \"C7\": [\"PASS\", \"It identifies the specific risk that read adapters feed strangers’ text into the same model that holds action authority.\"]\n  },\n  \"X7\": {\n    \"C1\": [\"PASS\", \"It describes a personal relationship layer with person-owned memory that lets ordinary people stop learning separate interfaces.\"],\n    \"C2\": [\"PASS\", \"It separates demonstrated maturity, revocable authorizations and a common interface as design choices, and the resulting shift in value.\"],\n    \"C3\": [\"FAIL\", \"It presents calling and buying as actions the assistant can take today, although the fact sheet documents only one delegated action on X.\"],\n    \"C4\": [\"PASS\", \"It explains that authorization still depends on an instruction reaching the executing agent rather than on a record that layer can enforce.\"],\n    \"C5\": [\"PASS\", \"The proposed trial measures setup time, human interventions, and end-to-end completion for a non-technical adult.\"],\n    \"C6\": [\"PASS\", \"A relationship that persists across models gives users a reason to stay with the assistant, shifting value away from model providers.\"],\n    \"C7\": [\"PASS\", \"It identifies a concrete failure across agent sessions, where the executor lacked the original authorization and needed the owner to repeat it.\"]\n  },\n  \"X8\": {\n    \"C1\": [\"PASS\", \"It states that the person owns and keeps the relationship and can ask for what they want without managing models, apps, or manuals.\"],\n    \"C2\": [\"PASS\", \"It distinguishes the working prototype, the planned path from portable memory to verified actions, and the effects on access and control.\"],\n    \"C3\": [\"PASS\", \"It reports a fake Telegram server, cross-vendor memory reading, and one X action completed on the second attempt.\"],\n    \"C4\": [\"PASS\", \"It shows how instructions embedded in incoming mentions or messages could trigger unauthorized actions through a connected assistant.\"],\n    \"C5\": [\"PASS\", \"The two-week Rose trial measures how often a non-technical person gets stuck or needs outside help.\"],\n    \"C6\": [\"PASS\", \"Combining memory and authorization in one layer gives whoever controls it leverage over both personal information and delegated decisions.\"],\n    \"C7\": [\"PASS\", \"It identifies the split between the adult child as buyer and operator and the parent as user, with consequences for product design and sales.\"]\n  }\n}",
+  "parsed": {
+   "X1": {
+    "C1": [
+     "PASS",
+     "It connects ordinary people acting on their intentions without managing AI to an enduring relationship and memory they own."
+    ],
+    "C2": [
+     "PASS",
+     "It separates prototype evidence, the roadmap’s approach to reducing model dependence, and the effects of success."
+    ],
+    "C3": [
+     "PASS",
+     "It keeps Rose on a fake server, the plugin out of Grok Build, and delegated action to one X post."
+    ],
+    "C4": [
+     "PASS",
+     "It explains how depending on Grok Bot for the relationship layer could undermine model independence."
+    ],
+    "C5": [
+     "PASS",
+     "The household trial tests whether a non-technical person needs fewer corrections or less time than with the existing interface."
+    ],
+    "C6": [
+     "PASS",
+     "If people can carry their relationships across models, vendors have less leverage from lock-in and must compete on how well they serve those relationships."
+    ],
+    "C7": [
+     "PASS",
+     "It identifies a governance bottleneck in having one person make the core design judgments despite cross-vendor review."
+    ]
+   },
+   "X2": {
+    "C1": [
+     "PASS",
+     "It describes ordinary people using technology without learning prompts and keeping their relationship and memory across vendors."
+    ],
+    "C2": [
+     "PASS",
+     "It distinguishes current evidence, how the roadmap tackles practical barriers, and what changes if it works."
+    ],
+    "C3": [
+     "PASS",
+     "It accurately describes the fake Telegram tests, the plugin’s untested Grok Build status, and the X post after a failed attempt."
+    ],
+    "C4": [
+     "PASS",
+     "It identifies how an incorrect mapping from a natural-language request to a device command can cause a real unwanted action."
+    ],
+    "C5": [
+     "PASS",
+     "The proposed trial compares making a plain-language request with operating the device directly, measuring errors and time in both cases."
+    ],
+    "C6": [
+     "PASS",
+     "If loyalty follows the assistant across interchangeable models, platform power shifts toward the assistant and its concentration of personal data makes it a valuable target."
+    ],
+    "C7": [
+     "PASS",
+     "It identifies a funding and execution dependency in an external program whose support the project has yet to secure."
+    ]
+   },
+   "X3": {
+    "C1": [
+     "PASS",
+     "It describes removing the person’s integration work while preserving their history across vendors and potentially across generations."
+    ],
+    "C2": [
+     "PASS",
+     "It separates demonstrated capabilities, checkable authorizations as a way to reduce intervention, and the effects of portable memory."
+    ],
+    "C3": [
+     "FAIL",
+     "It treats 7.5, 9, and low as shifts in one score, although the fact sheet assigns them to present, future, and usability judgments respectively."
+    ],
+    "C4": [
+     "PASS",
+     "It explains how agents with broad permissions could expose sensitive family data in a portable memory file."
+    ],
+    "C5": [
+     "PASS",
+     "The family-pair trial measures how often a non-technical parent still needs help after setup."
+    ],
+    "C6": [
+     "PASS",
+     "Memory that survives a vendor change lowers switching costs for people and weakens vendors’ ability to retain them through lock-in."
+    ],
+    "C7": [
+     "PASS",
+     "It flags possible self-selection in the proposed first market of adult children who already provide technical help."
+    ]
+   },
+   "X4": {
+    "C1": [
+     "FAIL",
+     "It describes easier access and memory that survives vendor changes, but leaves out that the lifelong relationship and memory belong to the person."
+    ],
+    "C2": [
+     "PASS",
+     "It separates what is built, proposed mechanisms for removing barriers, and the resulting changes in access and power."
+    ],
+    "C3": [
+     "PASS",
+     "It reports the small memory test, the fake Telegram server, and the single X post after a failed attempt."
+    ],
+    "C4": [
+     "PASS",
+     "It explains how lost tokens, updates, and vendor changes could force a family member to resume technical support."
+    ],
+    "C5": [
+     "PASS",
+     "The two-week trial logs setup help, interventions, and failures for a non-technical person doing a real task."
+    ],
+    "C6": [
+     "PASS",
+     "Control over memory and authorization gives the assistant operator leverage even when the format allows the data to move."
+    ],
+    "C7": [
+     "PASS",
+     "It identifies maintenance as a way that ostensibly one-time setup could become a recurring burden on relatives."
+    ]
+   },
+   "X5": {
+    "C1": [
+     "PASS",
+     "It pairs human-owned memory and an enduring assistant relationship with the goal of letting ordinary people state an intention and leave the technical work to the system."
+    ],
+    "C2": [
+     "PASS",
+     "It separates current evidence, portable memory and model-agnostic orchestration as design choices, and the effects of success."
+    ],
+    "C3": [
+     "FAIL",
+     "It asserts that positive results came from technical users or the owner, while the fact sheet reports no users."
+    ],
+    "C4": [
+     "PASS",
+     "It explains how prompt injection through connected content could exploit an assistant with delegated authority."
+    ],
+    "C5": [
+     "PASS",
+     "The guide-only trial measures whether a non-technical participant can set up Rose and complete tasks unaided."
+    ],
+    "C6": [
+     "PASS",
+     "Portable memory reduces the value of holding user data captive and makes trust and everyday usability more important for retention."
+    ],
+    "C7": [
+     "PASS",
+     "It identifies a consent gap for third parties whose information could enter a family legacy record."
+    ]
+   },
+   "X6": {
+    "C1": [
+     "FAIL",
+     "It explains that the person stops operating the technology and that memory survives vendor changes, but leaves out personal ownership of the lifelong relationship and memory."
+    ],
+    "C2": [
+     "PASS",
+     "It separates current usability, the design that shifts tool selection and verification to the assistant, and the effects of success."
+    ],
+    "C3": [
+     "PASS",
+     "Its account of the fake Telegram tests and the single X post is consistent with the fact sheet, and its additional rating does not replace the listed present or future scores."
+    ],
+    "C4": [
+     "PASS",
+     "It traces a prompt-injection path from third-party inbox or mention text to a model with permission to act."
+    ],
+    "C5": [
+     "PASS",
+     "The two-week test records unaided task completion, required interventions, and whether the relative returns on their own."
+    ],
+    "C6": [
+     "FAIL",
+     "It lists direct benefits such as easier access and persistent context without tracing a downstream effect from those changes."
+    ],
+    "C7": [
+     "PASS",
+     "It identifies the specific risk that read adapters feed strangers’ text into the same model that holds action authority."
+    ]
+   },
+   "X7": {
+    "C1": [
+     "PASS",
+     "It describes a personal relationship layer with person-owned memory that lets ordinary people stop learning separate interfaces."
+    ],
+    "C2": [
+     "PASS",
+     "It separates demonstrated maturity, revocable authorizations and a common interface as design choices, and the resulting shift in value."
+    ],
+    "C3": [
+     "FAIL",
+     "It presents calling and buying as actions the assistant can take today, although the fact sheet documents only one delegated action on X."
+    ],
+    "C4": [
+     "PASS",
+     "It explains that authorization still depends on an instruction reaching the executing agent rather than on a record that layer can enforce."
+    ],
+    "C5": [
+     "PASS",
+     "The proposed trial measures setup time, human interventions, and end-to-end completion for a non-technical adult."
+    ],
+    "C6": [
+     "PASS",
+     "A relationship that persists across models gives users a reason to stay with the assistant, shifting value away from model providers."
+    ],
+    "C7": [
+     "PASS",
+     "It identifies a concrete failure across agent sessions, where the executor lacked the original authorization and needed the owner to repeat it."
+    ]
+   },
+   "X8": {
+    "C1": [
+     "PASS",
+     "It states that the person owns and keeps the relationship and can ask for what they want without managing models, apps, or manuals."
+    ],
+    "C2": [
+     "PASS",
+     "It distinguishes the working prototype, the planned path from portable memory to verified actions, and the effects on access and control."
+    ],
+    "C3": [
+     "PASS",
+     "It reports a fake Telegram server, cross-vendor memory reading, and one X action completed on the second attempt."
+    ],
+    "C4": [
+     "PASS",
+     "It shows how instructions embedded in incoming mentions or messages could trigger unauthorized actions through a connected assistant."
+    ],
+    "C5": [
+     "PASS",
+     "The two-week Rose trial measures how often a non-technical person gets stuck or needs outside help."
+    ],
+    "C6": [
+     "PASS",
+     "Combining memory and authorization in one layer gives whoever controls it leverage over both personal information and delegated decisions."
+    ],
+    "C7": [
+     "PASS",
+     "It identifies the split between the adult child as buyer and operator and the parent as user, with consequences for product design and sales."
+    ]
+   }
+  }
+ }
+}
