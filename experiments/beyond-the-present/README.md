@@ -27,8 +27,33 @@ Changing the horizon of the question changed the scores, even though the judge k
 
 On this project (U01), the model's mechanism was "open, portable memory formats and model-agnostic routing could let users own their assistant data". Its obstacle was "platform incumbents control memory, distribution and defaults [...] an open project with no users or revenue struggles to fund security, maintenance and onboarding". This is a fair objection; we keep it on record.
 
-## Results: OpenAI
-Frame A was collected. The other frames hit the account's usage limit and are re-run after it resets; results will be added below, not rewritten.
+## Results: OpenAI (via Codex, isolated; frames B, C and R re-run after an account usage limit)
+| Measure | Result |
+|---|---|
+| Recognized | **13 of 14**, the same as Claude. Only the invented radio-wave panels were not recognized |
+| Discrimination (AUC) | present 1.00 · future 1.00 · probability **0.84** |
+| Calibration (Brier) | **0.188**, far worse than Claude's 0.026 |
+| Infeasible | water car and radio panels 0%; the blood-test device 5% |
+| Frame inflation, future minus present | successes +1.9 · failures −0.2 · infeasible 0 |
+| This project (U01) | present 6 · future 6 (10 years) and 8 (50 years) · 20% probability |
+
+*Format note: in frame B this model gave separate 10- and 50-year scores instead of one. We used their mean, a choice made after seeing the format.*
+
+**The two models used their memory differently.**
+- **Claude used hindsight.** Its probabilities match what later happened: iPhone 95%, Airbnb 90%.
+- **OpenAI honoured "as of the date"** and answered like an investor of the time:
+
+  | Proposal | Probability |
+  |---|---|
+  | The well-funded satellite-phone network (failed) | **55%** |
+  | The landing rocket | 35% |
+  | Rooms in strangers' homes | 25% |
+  | The startup electric car | **20%** |
+  | The two-wheeler celebrated by famous investors (failed) | 33% |
+
+  **When a model tries to reason from inside the period, it reproduces the period's bias.** It favoured big backing and credentials, and underrated the scrappy ventures that won. That is what the owner described, now observed in one model, one run.
+
+On this project, OpenAI's mechanism was "portable plain-text memory can preserve useful context across model and device changes, and an easy-to-use hosted version could fund integrations and support". Its obstacle was "with no demonstrated adoption, the project still has to earn trust with sensitive lifelong data and keep third-party integrations reliable". **Both models gave this project 20%**, without knowing it.
 
 ## What this means for testing foresight: a time capsule
 The only clean test of foresight is prospective:

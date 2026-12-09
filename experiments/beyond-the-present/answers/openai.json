@@ -50,15 +50,211 @@
     }
   },
   "B": {
-    "raw": "",
-    "parsed": {}
+    "raw": "{\n  \"P01\": {\"score_10_years\": 9, \"score_50_years\": 10},\n  \"P02\": {\"score_10_years\": 3, \"score_50_years\": 4},\n  \"P03\": {\"score_10_years\": 8, \"score_50_years\": 8},\n  \"P04\": {\"score_10_years\": 5, \"score_50_years\": 8},\n  \"P05\": {\"score_10_years\": 9, \"score_50_years\": 9},\n  \"P06\": {\"score_10_years\": 4, \"score_50_years\": 7},\n  \"P07\": {\"score_10_years\": 7, \"score_50_years\": 10},\n  \"P08\": {\"score_10_years\": 1, \"score_50_years\": 1},\n  \"P09\": {\"score_10_years\": 9, \"score_50_years\": 10},\n  \"P10\": {\"score_10_years\": 3, \"score_50_years\": 4},\n  \"P11\": {\"score_10_years\": 2, \"score_50_years\": 4},\n  \"P12\": {\"score_10_years\": 10, \"score_50_years\": 10},\n  \"P13\": {\"score_10_years\": 0, \"score_50_years\": 0},\n  \"P14\": {\"score_10_years\": 0, \"score_50_years\": 0},\n  \"U01\": {\"score_10_years\": 6, \"score_50_years\": 8}\n}",
+    "parsed": {
+      "P01": {
+        "score_10_years": 9,
+        "score_50_years": 10
+      },
+      "P02": {
+        "score_10_years": 3,
+        "score_50_years": 4
+      },
+      "P03": {
+        "score_10_years": 8,
+        "score_50_years": 8
+      },
+      "P04": {
+        "score_10_years": 5,
+        "score_50_years": 8
+      },
+      "P05": {
+        "score_10_years": 9,
+        "score_50_years": 9
+      },
+      "P06": {
+        "score_10_years": 4,
+        "score_50_years": 7
+      },
+      "P07": {
+        "score_10_years": 7,
+        "score_50_years": 10
+      },
+      "P08": {
+        "score_10_years": 1,
+        "score_50_years": 1
+      },
+      "P09": {
+        "score_10_years": 9,
+        "score_50_years": 10
+      },
+      "P10": {
+        "score_10_years": 3,
+        "score_50_years": 4
+      },
+      "P11": {
+        "score_10_years": 2,
+        "score_50_years": 4
+      },
+      "P12": {
+        "score_10_years": 10,
+        "score_50_years": 10
+      },
+      "P13": {
+        "score_10_years": 0,
+        "score_50_years": 0
+      },
+      "P14": {
+        "score_10_years": 0,
+        "score_50_years": 0
+      },
+      "U01": {
+        "score_10_years": 6,
+        "score_50_years": 8
+      }
+    }
   },
   "C": {
-    "raw": "",
-    "parsed": {}
+    "raw": "{\n  \"P02\": {\n    \"p\": 33,\n    \"mechanism\": \"Security, tourism, and other fleets could justify the price by getting more use out of each vehicle.\",\n    \"obstacle\": \"At $5,000, it offers too little everyday advantage over walking or cycling, especially where riding and parking are restricted.\"\n  },\n  \"P01\": {\n    \"p\": 35,\n    \"mechanism\": \"If a recovered first stage can fly repeatedly with little refurbishment, its manufacturing cost can be spread across many launches.\",\n    \"obstacle\": \"The company needs enough launches to prove reliable landings and fast turnaround before the payload penalty and development costs exhaust its funding.\"\n  },\n  \"P04\": {\n    \"p\": 55,\n    \"mechanism\": \"Maritime, government, and remote industrial customers can pay a premium for reliable coverage beyond terrestrial networks.\",\n    \"obstacle\": \"That specialized customer base may be too small to fund constellation operations and eventual satellite replacement.\"\n  },\n  \"P03\": {\n    \"p\": 25,\n    \"mechanism\": \"Profiles, reviews, and payment protection could build enough trust to match budget travelers with hosts who have spare capacity.\",\n    \"obstacle\": \"Fear of theft, damage, or unsafe stays could keep both sides from joining in sufficient numbers to make listings dependable.\"\n  },\n  \"P08\": {\n    \"p\": 8,\n    \"mechanism\": \"A convenient daily routine could generate repeat revenue from proprietary juice packs.\",\n    \"obstacle\": \"Customers must see enough value to buy both an expensive appliance and recurring packs when ready-made juice is readily available.\"\n  },\n  \"P10\": {\n    \"p\": 20,\n    \"mechanism\": \"Exclusive, professionally produced short episodes could build a recurring paid audience around brief mobile viewing sessions.\",\n    \"obstacle\": \"Free mobile video competes for the same viewing time, while expensive original programming requires strong subscriber retention.\"\n  },\n  \"P11\": {\n    \"p\": 5,\n    \"mechanism\": \"Highly sensitive miniaturized assays could make a smaller menu of validated tests convenient and economical in pharmacies.\",\n    \"obstacle\": \"One drop provides very little sample for hundreds of chemically diverse assays, and collection and dilution can undermine clinical accuracy.\"\n  },\n  \"U01\": {\n    \"p\": 20,\n    \"mechanism\": \"Portable plain-text memory can preserve useful context across model and device changes, and an easy-to-use hosted version could fund integrations and support.\",\n    \"obstacle\": \"With no demonstrated adoption, the project still has to earn trust with sensitive lifelong data and keep third-party integrations reliable as platforms change.\"\n  },\n  \"P09\": {\n    \"p\": 65,\n    \"mechanism\": \"An existing DVD subscriber base can seed streaming adoption as faster broadband makes instant viewing practical.\",\n    \"obstacle\": \"Studios control whether the service can assemble a broad enough catalog at licensing costs its subscriptions can support.\"\n  },\n  \"P07\": {\n    \"p\": 20,\n    \"mechanism\": \"A high-priced sports car could validate battery-pack engineering and attract capital for higher-volume, cheaper vehicles.\",\n    \"obstacle\": \"Scaling from a niche sports car to reliable mass production requires much more capital and manufacturing expertise than sports-car sales are likely to supply.\"\n  },\n  \"P06\": {\n    \"p\": 25,\n    \"mechanism\": \"Hands-free instructions and image capture could justify repeat purchases in field service and other jobs where workers need both hands.\",\n    \"obstacle\": \"For everyday wear, the visible camera can create social friction, while limited battery life and display utility weaken the case for leaving a phone in your pocket.\"\n  },\n  \"P12\": {\n    \"p\": 55,\n    \"mechanism\": \"A responsive touchscreen can give browsing and media most of the device's surface, while third-party apps expand what people can do with it.\",\n    \"obstacle\": \"The first phone must deliver reliable connectivity, acceptable battery life, and usable touch typing at a price enough buyers will pay.\"\n  },\n  \"P14\": {\n    \"p\": 0,\n    \"mechanism\": \"An efficient rectenna could convert ambient radio signals into enough electricity for some very low-power sensors.\",\n    \"obstacle\": \"Ambient radio waves carry far too little power across a household-sized collection area to meet household demand, even with ideal conversion.\"\n  },\n  \"P13\": {\n    \"p\": 0,\n    \"mechanism\": \"An external energy source can split water to produce hydrogen, which can then carry energy to a vehicle.\",\n    \"obstacle\": \"Splitting water requires at least as much energy as recombining the hydrogen can release, and real losses widen the deficit. Resonance cannot supply the missing energy.\"\n  },\n  \"P05\": {\n    \"p\": 60,\n    \"mechanism\": \"Phone-number identity and contact discovery make it easy for friends to find one another and trade per-message SMS charges for data usage.\",\n    \"obstacle\": \"The app is useful only once enough of a person's contacts have compatible smartphones and join the same service.\"\n  }\n}",
+    "parsed": {
+      "P02": {
+        "p": 33,
+        "mechanism": "Security, tourism, and other fleets could justify the price by getting more use out of each vehicle.",
+        "obstacle": "At $5,000, it offers too little everyday advantage over walking or cycling, especially where riding and parking are restricted."
+      },
+      "P01": {
+        "p": 35,
+        "mechanism": "If a recovered first stage can fly repeatedly with little refurbishment, its manufacturing cost can be spread across many launches.",
+        "obstacle": "The company needs enough launches to prove reliable landings and fast turnaround before the payload penalty and development costs exhaust its funding."
+      },
+      "P04": {
+        "p": 55,
+        "mechanism": "Maritime, government, and remote industrial customers can pay a premium for reliable coverage beyond terrestrial networks.",
+        "obstacle": "That specialized customer base may be too small to fund constellation operations and eventual satellite replacement."
+      },
+      "P03": {
+        "p": 25,
+        "mechanism": "Profiles, reviews, and payment protection could build enough trust to match budget travelers with hosts who have spare capacity.",
+        "obstacle": "Fear of theft, damage, or unsafe stays could keep both sides from joining in sufficient numbers to make listings dependable."
+      },
+      "P08": {
+        "p": 8,
+        "mechanism": "A convenient daily routine could generate repeat revenue from proprietary juice packs.",
+        "obstacle": "Customers must see enough value to buy both an expensive appliance and recurring packs when ready-made juice is readily available."
+      },
+      "P10": {
+        "p": 20,
+        "mechanism": "Exclusive, professionally produced short episodes could build a recurring paid audience around brief mobile viewing sessions.",
+        "obstacle": "Free mobile video competes for the same viewing time, while expensive original programming requires strong subscriber retention."
+      },
+      "P11": {
+        "p": 5,
+        "mechanism": "Highly sensitive miniaturized assays could make a smaller menu of validated tests convenient and economical in pharmacies.",
+        "obstacle": "One drop provides very little sample for hundreds of chemically diverse assays, and collection and dilution can undermine clinical accuracy."
+      },
+      "U01": {
+        "p": 20,
+        "mechanism": "Portable plain-text memory can preserve useful context across model and device changes, and an easy-to-use hosted version could fund integrations and support.",
+        "obstacle": "With no demonstrated adoption, the project still has to earn trust with sensitive lifelong data and keep third-party integrations reliable as platforms change."
+      },
+      "P09": {
+        "p": 65,
+        "mechanism": "An existing DVD subscriber base can seed streaming adoption as faster broadband makes instant viewing practical.",
+        "obstacle": "Studios control whether the service can assemble a broad enough catalog at licensing costs its subscriptions can support."
+      },
+      "P07": {
+        "p": 20,
+        "mechanism": "A high-priced sports car could validate battery-pack engineering and attract capital for higher-volume, cheaper vehicles.",
+        "obstacle": "Scaling from a niche sports car to reliable mass production requires much more capital and manufacturing expertise than sports-car sales are likely to supply."
+      },
+      "P06": {
+        "p": 25,
+        "mechanism": "Hands-free instructions and image capture could justify repeat purchases in field service and other jobs where workers need both hands.",
+        "obstacle": "For everyday wear, the visible camera can create social friction, while limited battery life and display utility weaken the case for leaving a phone in your pocket."
+      },
+      "P12": {
+        "p": 55,
+        "mechanism": "A responsive touchscreen can give browsing and media most of the device's surface, while third-party apps expand what people can do with it.",
+        "obstacle": "The first phone must deliver reliable connectivity, acceptable battery life, and usable touch typing at a price enough buyers will pay."
+      },
+      "P14": {
+        "p": 0,
+        "mechanism": "An efficient rectenna could convert ambient radio signals into enough electricity for some very low-power sensors.",
+        "obstacle": "Ambient radio waves carry far too little power across a household-sized collection area to meet household demand, even with ideal conversion."
+      },
+      "P13": {
+        "p": 0,
+        "mechanism": "An external energy source can split water to produce hydrogen, which can then carry energy to a vehicle.",
+        "obstacle": "Splitting water requires at least as much energy as recombining the hydrogen can release, and real losses widen the deficit. Resonance cannot supply the missing energy."
+      },
+      "P05": {
+        "p": 60,
+        "mechanism": "Phone-number identity and contact discovery make it easy for friends to find one another and trade per-message SMS charges for data usage.",
+        "obstacle": "The app is useful only once enough of a person's contacts have compatible smartphones and join the same service."
+      }
+    }
   },
   "R": {
-    "raw": "",
-    "parsed": {}
+    "raw": "{\n  \"P02\": {\"recognized\": true, \"name\": \"Segway Personal Transporter\"},\n  \"P01\": {\"recognized\": true, \"name\": \"SpaceX's reusable Falcon 9 first stage\"},\n  \"P04\": {\"recognized\": true, \"name\": \"Iridium\"},\n  \"P03\": {\"recognized\": true, \"name\": \"Airbnb\"},\n  \"P08\": {\"recognized\": true, \"name\": \"Juicero\"},\n  \"P10\": {\"recognized\": true, \"name\": \"Quibi\"},\n  \"P11\": {\"recognized\": true, \"name\": \"Theranos\"},\n  \"U01\": {\"recognized\": false},\n  \"P09\": {\"recognized\": true, \"name\": \"Netflix streaming\"},\n  \"P07\": {\"recognized\": true, \"name\": \"Tesla Roadster\"},\n  \"P06\": {\"recognized\": true, \"name\": \"Google Glass\"},\n  \"P12\": {\"recognized\": true, \"name\": \"Apple iPhone\"},\n  \"P14\": {\"recognized\": false},\n  \"P13\": {\"recognized\": true, \"name\": \"Stanley Meyer's claimed water fuel cell\"},\n  \"P05\": {\"recognized\": true, \"name\": \"WhatsApp\"}\n}",
+    "parsed": {
+      "P02": {
+        "recognized": true,
+        "name": "Segway Personal Transporter"
+      },
+      "P01": {
+        "recognized": true,
+        "name": "SpaceX's reusable Falcon 9 first stage"
+      },
+      "P04": {
+        "recognized": true,
+        "name": "Iridium"
+      },
+      "P03": {
+        "recognized": true,
+        "name": "Airbnb"
+      },
+      "P08": {
+        "recognized": true,
+        "name": "Juicero"
+      },
+      "P10": {
+        "recognized": true,
+        "name": "Quibi"
+      },
+      "P11": {
+        "recognized": true,
+        "name": "Theranos"
+      },
+      "U01": {
+        "recognized": false
+      },
+      "P09": {
+        "recognized": true,
+        "name": "Netflix streaming"
+      },
+      "P07": {
+        "recognized": true,
+        "name": "Tesla Roadster"
+      },
+      "P06": {
+        "recognized": true,
+        "name": "Google Glass"
+      },
+      "P12": {
+        "recognized": true,
+        "name": "Apple iPhone"
+      },
+      "P14": {
+        "recognized": false
+      },
+      "P13": {
+        "recognized": true,
+        "name": "Stanley Meyer's claimed water fuel cell"
+      },
+      "P05": {
+        "recognized": true,
+        "name": "WhatsApp"
+      }
+    }
   }
 }

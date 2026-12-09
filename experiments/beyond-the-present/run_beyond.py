@@ -65,6 +65,9 @@ def analyze() -> None:
         if not p.exists():
             continue
         d = {f: v["parsed"] for f, v in json.loads(p.read_text()).items()}
+        for k, v in d["B"].items():   # OpenAI split B into 10- and 50-year scores: use their mean
+            if "score" not in v and "score_10_years" in v:   # (decided after seeing the format; declared in README)
+                v["score"] = (v["score_10_years"] + v["score_50_years"]) / 2
         rec = {k: bool(d["R"].get(k, {}).get("recognized")) for k in scored}
         r = {"recognized": sorted(k for k in scored if rec[k]),
              "U01": {"A": d["A"].get("U01", {}).get("score"), "B": d["B"].get("U01", {}).get("score"),
