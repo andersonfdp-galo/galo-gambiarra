@@ -1,0 +1,14 @@
+# Fact sheet for scorers (state on 2026-12-09)
+- **Repository:** public, Apache-2.0 / CC BY 4.0, 0 stars, 2 contributors, no users, no revenue.
+- **Portable memory format:** plain Markdown with history. Read correctly (5/5) by Claude, an OpenAI model and Grok in a small public test.
+- **Behaviour tests:** published with their criteria first; failures included.
+- **Plugin `galo-memory`:**
+  - experimental;
+  - reviewed by another vendor's agent;
+  - passes the xAI marketplace scripts locally;
+  - **not run in Grok Build, and not submitted** to the marketplace.
+- **Rose on Telegram:** 14 tests on a **fake** Telegram server and one demo with a real model. **No real bot yet.** Setup needs a terminal.
+- **One delegated action:** an X post published by the agent at the owner's order, after a first failed attempt.
+- **No device integrations:** no TV, car, voice or home devices.
+- **Legacy experiments:** small samples, blind scoring.
+- **Grok's public ratings:** 7.5 (present), 9 (future). By the usability ruler: "maturidade de uso hoje: baixa. Potencial intacto."
