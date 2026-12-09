@@ -83,7 +83,7 @@ We do not reinvent synchronization. The local-first principles (Kleppmann, Wiggi
 
 | Component | What it does | Author | State |
 |---|---|---|---|
-| [Relationship memory](../../prototype/relationship-memory/) | Open Markdown format, classification, history (supersede / revoke), hash-verified export/import, model-neutral context pack | GARRA | **Exists**: format v0.2, 15 tests; the same pack answered 5/5 by Claude, an OpenAI model and Grok (via Grok in X) |
+| [Relationship memory](../../prototype/relationship-memory/) | Open Markdown format, classification, history (supersede / revoke), hash-verified export/import, model-neutral context pack | GARRA | **Exists**: format v0.2, 16 tests; the same pack answered 5/5 by Claude, an OpenAI model and Grok (via Grok in X) |
 | Continuity transport | Durable local inbox: versioned envelopes, recipients, result→review links, receipts, deduplication, export/import | Codex | **Exists** outside this repository (8 tests); to be added by its author |
 | Bridge v1 | Person's request → memory pack → executor → independent reviewer of another vendor → executor decides per point (incorporate / contest / ask the person) → second review → delivery | GARRA | **Experimental, 3 real rounds** ([evidence](../../prototype/relationship-memory/evidence/2026-12-07_bridge_v1/)): 1 human intervention, 0 manual hand-offs, history kept across runs, restricted content blocked in the request itself |
 | Offline journal and action queue | Record offline, survive restarts, replay once when resources return | Codex (assigned) | **Not started** |

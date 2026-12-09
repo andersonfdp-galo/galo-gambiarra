@@ -7,7 +7,7 @@ python3 galo_memory.py validate examples/sample-memory
 python3 galo_memory.py export   examples/sample-memory -o bundle.json   # restricted withheld
 python3 galo_memory.py import   bundle.json ./my-memory                 # hashes verified
 python3 galo_memory.py pack     bundle.json --for grok --task "Make me a juice"
-python3 -m unittest discover -s tests                                   # 15 tests
+python3 -m unittest discover -s tests                                   # 16 tests
 ```
 
 Python 3.10+, standard library only. Format: [FORMAT.md](FORMAT.md). The sample person, "Rosa", is fictional.
