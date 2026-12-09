@@ -18,11 +18,26 @@ An open-source initiative conceived in response to the [Grok for Builders](https
 |---|---|
 | 1 minute | [The pitch](PITCH.md) (EN/PT) · [visual page](https://andersonfdp-galo.github.io/galo-gambiarra/) |
 | 2 minutes | [A day with GALO](docs/vision/A_DAY_WITH_GALO.md) |
-| 5 minutes | [Executive summary](EXECUTIVE_SUMMARY.md) |
+| 5 minutes | [Executive summary](EXECUTIVE_SUMMARY.md) · Presentations: [what works today](docs/presentations/TECHNICAL_BRIEF.md) and [where it is going](docs/presentations/STRATEGIC_BRIEF.md), meant to be read together |
 | 10 minutes | [Business vision](docs/vision/BUSINESS_VISION.md) · [Ecosystem](docs/vision/ECOSYSTEM.md) |
 | An engineer's eye | [Architecture](docs/architecture/ARCHITECTURE.md) · [Prototype, tests, evidence](prototype/) · [Roadmap](roadmap/ROADMAP.md) · [Sources](research/SOURCES.md) |
 
 Vision, project and prototype are kept apart: every page says what exists, what is being built and what is a hypothesis.
+
+### What GALO is, layer by layer
+**GALO is a personal assistant that stands between a person and every AI.** The memory is one of its organs, not the whole assistant.
+
+| Layer | What it is | State |
+|---|---|---|
+| **The assistant** | Knows the person, takes initiative within what it is allowed, and picks the right intelligence for each need | **Vision.** Built piece by piece below |
+| **Memory** | The person's portable memory, with history, readable by any model | **Exists and tested** ([prototype](prototype/relationship-memory/)): three vendors read it correctly |
+| **Plugin** | `galo-memory` for Grok Build and Claude Code | **Experimental** ([plugin](plugins/galo-memory/)): reviewed by another vendor; not yet run in Grok Build |
+| **Rose on Telegram** | The assistant in an ordinary chat app, for someone who never opens a terminal | **Prototype** ([telegram-rose](prototype/telegram-rose/)): tested on a fake Telegram server; a real bot needs the owner's token |
+| **Bridge (PICO)** | Agents of different vendors hand over work and independent reviews | **Experimental** |
+| **Behaviour** | What a good assistant does with memory: exceptions, asking, events, legacy | **Tested in public** ([experiments](experiments/README.md)), failures included |
+| **Reality Honey** | Knowledge from lived experience, shared only by the person's choice | **Research hypothesis** |
+| **Human Legacy** | Recorded knowledge handed down to the people the person chooses | **Research.** First tests [done](experiments/legacy-without-impersonation/) |
+| **Devices** (phone, TV, car, home) | The assistant shows up through whatever is at hand | **Vision** |
 
 ---
 

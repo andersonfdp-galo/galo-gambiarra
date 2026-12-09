@@ -111,6 +111,9 @@ We do not reinvent synchronization. The local-first principles (Kleppmann, Wiggi
 
 Memory, clarification and learning work together. Memory is what the assistant knows, clarification is what it still has to understand, and learning is what it knows after the conversation. A validity period on an entry (Codex) can say *that* a change is temporary; only a clarifying question can find out *whether* it is, when the person didn't say.
 
+17. **Recorded words are quoted; new words are never put in a person's mouth.** Least of all the mouth of someone who has died. The assistant hands down what was recorded (reasoning, mistakes, corrections, results) and says where the record is silent. *(In our [legacy test](../../experiments/legacy-without-impersonation/), one of two models wrote an "imagined note" in a late father's voice.)*
+18. **Permission to read is not permission to publish, and the agent's clock is not the conversation's date.** Each use of an entry (read, quote, publish) needs its own permission, and after the owner is gone, the permission the owner left. Time is reckoned from the conversation, not from the machine. *(Both found in the [second round](../../experiments/legacy-without-impersonation/round2/), with blind scoring.)*
+
 ## Open questions (to be answered by experiment, not by opinion)
 - How far does Grok Bot's persistence go, and can the person export what it learns? (OpenAI's Dots, for comparison, document that users cannot view, delete or edit individual memories.)
 - How does an assistant reach a session that has no official API without breaking rule 7? Connect knowledge, not sessions, may be the gambiarra: let each agent keep its identity and pass contributions with their provenance.

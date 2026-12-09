@@ -39,6 +39,19 @@ An assistant does not need to win every benchmark to win the second market. It c
 | Transactions asked for by the person | Services and purchases the person requests, with transparent fees |
 | Organizations | Specialized assistants for companies and their teams |
 
+## Free, without paying in personal data
+Google reached billions partly by giving away what was scarce (1 GB of mail when inboxes held a few megabytes). That precedent of distribution matters. We do not copy its business model: **using GALO free must never require handing over personal data.** Three questions, kept apart because one answer does not solve the others:
+
+| Question | Direction | State |
+|---|---|---|
+| How to lower the cost? | First, no paid model call when none is needed (a known routine, a stored preference, a reminder). Then the smallest sufficient model (rule 13), local processing, offline | First measurement below |
+| How to pay for the free tier? | Paid capability tiers, services, licensing, hardware, partnerships | **Open.** Lower cost alone does not pay for it |
+| How to create shared knowledge? | **Reality Honey:** the person decides what to share. Contribution is separate from the service, explicit and revocable, and lessons travel without identities | Research hypothesis |
+
+*The honey belongs to the hive. The hive may choose to share it.*
+
+**First cost measurement (2026-12-09, one sample, list prices reported by the CLI):** the same household request with the same memory cost about **US$ 0.001** with a small model and **US$ 0.014** with a larger one. Both answered correctly; only the larger one also checked back with the person. At 30 requests a day, that is roughly US$ 1 versus US$ 13 per person per month. At a billion people, even the small model is close to US$ 1 billion a month. **The small model lowers the cost. It does not pay for the trip.**
+
 ## An order of magnitude (arithmetic, not a projection)
 1 billion users × 5% paying × US$ 5/month = 50 million subscribers × US$ 5 = **US$ 250 million a month, about US$ 3 billion a year**, from subscriptions alone.
 
