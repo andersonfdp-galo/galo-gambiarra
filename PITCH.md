@@ -2,6 +2,11 @@
 
 *Independent, open-source project. Not affiliated with xAI, X, SpaceX, Tesla or any company named here. [Português abaixo](#o-elo-que-falta).*
 
+## Why make a rocket fly backwards?
+Because the landing is not the point. Reuse is, then cost, then frequency, then a new industry. Every innovation is judged by its first link and justified by its last. **Even an AI that knows how history turned out rated the home-sharing site 4/10 and the landing rocket 5/10 when it judged "as things stand"** ([our test](experiments/beyond-the-present/)). GALO's first link is a light that turns blue. Its last is a daughter asking "how would Dad have solved this?" fifty years from now ([the chain, and where our evidence stops](docs/vision/WHY_BACKWARDS.md)).
+
+**People do not want to manage AI. They want to live.**
+
 ## The missing link
 
 What if Grok didn't need to be the world's smartest AI to become its most valuable personal assistant?
@@ -21,6 +26,11 @@ We call it **GALO GAMBIARRA**: an independent, open-source, GrokBot-first projec
 **What is real today:** an open, portable memory of the relationship that models from three vendors read correctly, **Grok included**, and agents from two vendors that hand work and independent reviews to each other with no human carrying messages ([evidence](prototype/)). **What is vision:** everything about devices, cars and homes. **First Grok run:** the Grok model answered the memory test 5/5 ([evidence](prototype/relationship-memory/evidence/2026-12-07_grok_x/)); the [Grok Bot test](experiments/grokbot-first-test/) (persistence, export, forgetting) is next.
 
 ---
+
+## Pra que um foguete dá ré?
+Porque pousar não é o objetivo. O objetivo é reaproveitar, depois baratear, depois lançar mais, depois criar uma indústria nova. Toda inovação é julgada pelo primeiro elo e justificada pelo último. **Até uma IA que sabe como a história terminou deu 4/10 ao aluguel de quartos e 5/10 ao foguete que pousa quando julgou "como as coisas estão"** ([nosso teste](experiments/beyond-the-present/)). O primeiro elo do GALO é uma luz que fica azul. O último é uma filha perguntando, daqui a cinquenta anos, "como o pai resolveria isso?" ([a cadeia, e onde nossa evidência para](docs/vision/WHY_BACKWARDS.md)).
+
+**As pessoas não querem administrar IA. Querem viver.**
 
 ## O elo que falta
 

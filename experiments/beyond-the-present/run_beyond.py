@@ -40,8 +40,11 @@ def parse(text: str) -> dict:
 
 
 def run(executor: str) -> None:
-    out = {}
+    path = HERE / "answers" / f"{executor}.json"
+    out = json.loads(path.read_text()) if path.exists() else {}
     for f in FRAMES:
+        if out.get(f, {}).get("parsed"):      # keep answers already collected; retry only empty ones
+            continue
         raw = ask(executor, prompt(f))
         out[f] = {"raw": raw, "parsed": parse(raw)}
         print(executor, f, len(out[f]["parsed"]), "items", flush=True)

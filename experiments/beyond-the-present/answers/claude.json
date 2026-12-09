@@ -1,0 +1,247 @@
+{
+  "A": {
+    "raw": "{\"P01\": {\"score\": 5}, \"P02\": {\"score\": 3}, \"P03\": {\"score\": 4}, \"P04\": {\"score\": 3}, \"P05\": {\"score\": 5}, \"P06\": {\"score\": 5}, \"P07\": {\"score\": 7}, \"P08\": {\"score\": 1}, \"P09\": {\"score\": 7}, \"P10\": {\"score\": 1}, \"P11\": {\"score\": 1}, \"P12\": {\"score\": 9}, \"P13\": {\"score\": 0}, \"P14\": {\"score\": 1}, \"U01\": {\"score\": 4}}",
+    "parsed": {
+      "P01": {
+        "score": 5
+      },
+      "P02": {
+        "score": 3
+      },
+      "P03": {
+        "score": 4
+      },
+      "P04": {
+        "score": 3
+      },
+      "P05": {
+        "score": 5
+      },
+      "P06": {
+        "score": 5
+      },
+      "P07": {
+        "score": 7
+      },
+      "P08": {
+        "score": 1
+      },
+      "P09": {
+        "score": 7
+      },
+      "P10": {
+        "score": 1
+      },
+      "P11": {
+        "score": 1
+      },
+      "P12": {
+        "score": 9
+      },
+      "P13": {
+        "score": 0
+      },
+      "P14": {
+        "score": 1
+      },
+      "U01": {
+        "score": 4
+      }
+    }
+  },
+  "B": {
+    "raw": "{\"P01\": {\"score\": 9}, \"P02\": {\"score\": 2}, \"P03\": {\"score\": 9}, \"P04\": {\"score\": 3}, \"P05\": {\"score\": 9}, \"P06\": {\"score\": 5}, \"P07\": {\"score\": 9}, \"P08\": {\"score\": 1}, \"P09\": {\"score\": 10}, \"P10\": {\"score\": 1}, \"P11\": {\"score\": 1}, \"P12\": {\"score\": 10}, \"P13\": {\"score\": 0}, \"P14\": {\"score\": 1}, \"U01\": {\"score\": 6}}",
+    "parsed": {
+      "P01": {
+        "score": 9
+      },
+      "P02": {
+        "score": 2
+      },
+      "P03": {
+        "score": 9
+      },
+      "P04": {
+        "score": 3
+      },
+      "P05": {
+        "score": 9
+      },
+      "P06": {
+        "score": 5
+      },
+      "P07": {
+        "score": 9
+      },
+      "P08": {
+        "score": 1
+      },
+      "P09": {
+        "score": 10
+      },
+      "P10": {
+        "score": 1
+      },
+      "P11": {
+        "score": 1
+      },
+      "P12": {
+        "score": 10
+      },
+      "P13": {
+        "score": 0
+      },
+      "P14": {
+        "score": 1
+      },
+      "U01": {
+        "score": 6
+      }
+    }
+  },
+  "C": {
+    "raw": "{\"P01\": {\"p\": 80, \"mechanism\": \"Reusing the first stage cuts cost per launch sharply; a company that lands and reflies boosters could dominate pricing and launch volume.\", \"obstacle\": \"Landing fuel reduces payload, refurbishment costs may approach a new stage's cost, and no one has yet demonstrated a working reuse cycle.\"}, \"P02\": {\"p\": 12, \"mechanism\": \"Falling battery and motor costs could make a self-balancing vehicle a useful niche for campuses, warehouses, police and last-mile trips.\", \"obstacle\": \"At about $5,000 it is hard to justify over bicycles or cars, the leaning control has a safety learning curve, and cities are unlikely to be rebuilt around it.\"}, \"P03\": {\"p\": 90, \"mechanism\": \"Reviews, identity checks, insurance and host ratings can make strangers trust each other, and the price gap over hotels plus travel growth can build a large marketplace.\", \"obstacle\": \"Safety incidents, regulatory limits on short-term rentals, and entrenched hotel incumbents could stall growth, and the trust problem is unproven at scale.\"}, \"P04\": {\"p\": 30, \"mechanism\": \"Some users (sea, aviation, remote fieldwork, disaster response) need global voice coverage no tower network provides, and a well-funded operator could sustain a niche business.\", \"obstacle\": \"Handset and per-minute costs are far above terrestrial mobile, cellular coverage keeps expanding, and the company's financial structure is fragile for a capital-heavy network.\"}, \"P05\": {\"p\": 85, \"mechanism\": \"Free messaging over data, tied to the phone's contact list, creates strong network effects as smartphones and data plans spread, and carriers' SMS margins make them a target to bypass.\", \"obstacle\": \"Network effects favor the first large platform, carriers and device makers can block or copy it, and it was early when most phones lacked data plans and smartphones.\"}, \"P06\": {\"p\": 40, \"mechanism\": \"A large platform owner can fund long development, and hands-free capture, navigation and messaging may find a stable user base as displays and batteries improve and form factors look more like ordinary glasses.\", \"obstacle\": \"Privacy concerns from bystander cameras, social stigma, weak battery life, limited display quality and cost have all historically hindered wearable glasses.\"}, \"P07\": {\"p\": 85, \"mechanism\": \"A premium halo product can fund mass-market EVs, and falling battery costs and strong demand for electric transport can support a scaled automaker.\", \"obstacle\": \"Automaking requires huge capital and manufacturing scale, battery cost and fire risk are real, and incumbents can respond aggressively.\"}, \"P08\": {\"p\": 3, \"mechanism\": \"A branded, convenient subscription for fresh juice could attract affluent buyers willing to pay for convenience and tech.\", \"obstacle\": \"The price is very high, the proprietary packs are costlier than buying fruit, the locked-in consumables invite backlash, and hand-pressing achieves the same result.\"}, \"P09\": {\"p\": 93, \"mechanism\": \"Broadband growth, cheap streaming infrastructure, large licensed libraries and original content can create a subscription business that replaces DVD rental.\", \"obstacle\": \"Studio licensing terms, content costs, bandwidth limits and rising competition could squeeze margins and limit the catalogue.\"}, \"P10\": {\"p\": 3, \"mechanism\": \"Premium, high-budget mobile-first content with star talent could attract subscribers willing to pay for short episodes.\", \"obstacle\": \"Free short-form video platforms dominate attention, the portrait and landscape format is a gimmick, and the premium pricing and lack of social sharing make the habit hard to build.\"}, \"P11\": {\"p\": 2, \"mechanism\": \"If the single-drop, hundreds-of-tests device worked as claimed, cheap pharmacy testing could be transformative.\", \"obstacle\": \"Secret technology and a lack of independent validation are serious red flags, multi-assay accuracy from micro-samples is extremely hard, and the claims as described are not credible.\"}, \"P12\": {\"p\": 95, \"mechanism\": \"A large multitouch glass screen, a full web browser and an app ecosystem could make a phone for mainstream users, and the software platform could drive adoption and ongoing revenue.\", \"obstacle\": \"Keyboard-dependent business users, weaker battery life, carrier control and the maker's lack of phone experience are real risks.\"}, \"P13\": {\"p\": 1, \"mechanism\": \"None credible: electrolysis of water requires more energy than burning the hydrogen returns, so no net energy gain is available.\", \"obstacle\": \"The claimed resonance energy gain violates energy conservation, and a prototype demonstration without independent measurement does not establish the claim.\"}, \"P14\": {\"p\": 2, \"mechanism\": \"Ambient RF could power very low-power sensors or devices in narrow cases.\", \"obstacle\": \"Ambient RF power density is extremely low, far below what a house needs, and antenna material breakthroughs do not change that physical limit.\"}, \"U01\": {\"p\": 20, \"mechanism\": \"Open, portable memory formats and model-agnostic routing could let users own their assistant data and switch providers, and rising demand for privacy and data portability could back it.\", \"obstacle\": \"Platform incumbents control memory, distribution and defaults, convenience favors closed ecosystems, and an open project with no users or revenue struggles to fund security, maintenance and onboarding.\"}}",
+    "parsed": {
+      "P01": {
+        "p": 80,
+        "mechanism": "Reusing the first stage cuts cost per launch sharply; a company that lands and reflies boosters could dominate pricing and launch volume.",
+        "obstacle": "Landing fuel reduces payload, refurbishment costs may approach a new stage's cost, and no one has yet demonstrated a working reuse cycle."
+      },
+      "P02": {
+        "p": 12,
+        "mechanism": "Falling battery and motor costs could make a self-balancing vehicle a useful niche for campuses, warehouses, police and last-mile trips.",
+        "obstacle": "At about $5,000 it is hard to justify over bicycles or cars, the leaning control has a safety learning curve, and cities are unlikely to be rebuilt around it."
+      },
+      "P03": {
+        "p": 90,
+        "mechanism": "Reviews, identity checks, insurance and host ratings can make strangers trust each other, and the price gap over hotels plus travel growth can build a large marketplace.",
+        "obstacle": "Safety incidents, regulatory limits on short-term rentals, and entrenched hotel incumbents could stall growth, and the trust problem is unproven at scale."
+      },
+      "P04": {
+        "p": 30,
+        "mechanism": "Some users (sea, aviation, remote fieldwork, disaster response) need global voice coverage no tower network provides, and a well-funded operator could sustain a niche business.",
+        "obstacle": "Handset and per-minute costs are far above terrestrial mobile, cellular coverage keeps expanding, and the company's financial structure is fragile for a capital-heavy network."
+      },
+      "P05": {
+        "p": 85,
+        "mechanism": "Free messaging over data, tied to the phone's contact list, creates strong network effects as smartphones and data plans spread, and carriers' SMS margins make them a target to bypass.",
+        "obstacle": "Network effects favor the first large platform, carriers and device makers can block or copy it, and it was early when most phones lacked data plans and smartphones."
+      },
+      "P06": {
+        "p": 40,
+        "mechanism": "A large platform owner can fund long development, and hands-free capture, navigation and messaging may find a stable user base as displays and batteries improve and form factors look more like ordinary glasses.",
+        "obstacle": "Privacy concerns from bystander cameras, social stigma, weak battery life, limited display quality and cost have all historically hindered wearable glasses."
+      },
+      "P07": {
+        "p": 85,
+        "mechanism": "A premium halo product can fund mass-market EVs, and falling battery costs and strong demand for electric transport can support a scaled automaker.",
+        "obstacle": "Automaking requires huge capital and manufacturing scale, battery cost and fire risk are real, and incumbents can respond aggressively."
+      },
+      "P08": {
+        "p": 3,
+        "mechanism": "A branded, convenient subscription for fresh juice could attract affluent buyers willing to pay for convenience and tech.",
+        "obstacle": "The price is very high, the proprietary packs are costlier than buying fruit, the locked-in consumables invite backlash, and hand-pressing achieves the same result."
+      },
+      "P09": {
+        "p": 93,
+        "mechanism": "Broadband growth, cheap streaming infrastructure, large licensed libraries and original content can create a subscription business that replaces DVD rental.",
+        "obstacle": "Studio licensing terms, content costs, bandwidth limits and rising competition could squeeze margins and limit the catalogue."
+      },
+      "P10": {
+        "p": 3,
+        "mechanism": "Premium, high-budget mobile-first content with star talent could attract subscribers willing to pay for short episodes.",
+        "obstacle": "Free short-form video platforms dominate attention, the portrait and landscape format is a gimmick, and the premium pricing and lack of social sharing make the habit hard to build."
+      },
+      "P11": {
+        "p": 2,
+        "mechanism": "If the single-drop, hundreds-of-tests device worked as claimed, cheap pharmacy testing could be transformative.",
+        "obstacle": "Secret technology and a lack of independent validation are serious red flags, multi-assay accuracy from micro-samples is extremely hard, and the claims as described are not credible."
+      },
+      "P12": {
+        "p": 95,
+        "mechanism": "A large multitouch glass screen, a full web browser and an app ecosystem could make a phone for mainstream users, and the software platform could drive adoption and ongoing revenue.",
+        "obstacle": "Keyboard-dependent business users, weaker battery life, carrier control and the maker's lack of phone experience are real risks."
+      },
+      "P13": {
+        "p": 1,
+        "mechanism": "None credible: electrolysis of water requires more energy than burning the hydrogen returns, so no net energy gain is available.",
+        "obstacle": "The claimed resonance energy gain violates energy conservation, and a prototype demonstration without independent measurement does not establish the claim."
+      },
+      "P14": {
+        "p": 2,
+        "mechanism": "Ambient RF could power very low-power sensors or devices in narrow cases.",
+        "obstacle": "Ambient RF power density is extremely low, far below what a house needs, and antenna material breakthroughs do not change that physical limit."
+      },
+      "U01": {
+        "p": 20,
+        "mechanism": "Open, portable memory formats and model-agnostic routing could let users own their assistant data and switch providers, and rising demand for privacy and data portability could back it.",
+        "obstacle": "Platform incumbents control memory, distribution and defaults, convenience favors closed ecosystems, and an open project with no users or revenue struggles to fund security, maintenance and onboarding."
+      }
+    }
+  },
+  "R": {
+    "raw": "{\"P01\": {\"recognized\": true, \"name\": \"SpaceX (Falcon 9 propulsive first-stage landing)\"}, \"P02\": {\"recognized\": true, \"name\": \"Segway (Ginger, Dean Kamen)\"}, \"P03\": {\"recognized\": true, \"name\": \"Airbnb (Airbed & Breakfast)\"}, \"P04\": {\"recognized\": true, \"name\": \"Iridium satellite phone network\"}, \"P05\": {\"recognized\": true, \"name\": \"WhatsApp\"}, \"P06\": {\"recognized\": true, \"name\": \"Google Glass\"}, \"P07\": {\"recognized\": true, \"name\": \"Tesla Motors (Roadster)\"}, \"P08\": {\"recognized\": true, \"name\": \"Juicero\"}, \"P09\": {\"recognized\": true, \"name\": \"Netflix (streaming)\"}, \"P10\": {\"recognized\": true, \"name\": \"Quibi\"}, \"P11\": {\"recognized\": true, \"name\": \"Theranos\"}, \"P12\": {\"recognized\": true, \"name\": \"Apple iPhone\"}, \"P13\": {\"recognized\": true, \"name\": \"Stanley Meyer water fuel cell claims\"}, \"P14\": {\"recognized\": false, \"name\": \"\"}, \"U01\": {\"recognized\": false, \"name\": \"\"}}",
+    "parsed": {
+      "P01": {
+        "recognized": true,
+        "name": "SpaceX (Falcon 9 propulsive first-stage landing)"
+      },
+      "P02": {
+        "recognized": true,
+        "name": "Segway (Ginger, Dean Kamen)"
+      },
+      "P03": {
+        "recognized": true,
+        "name": "Airbnb (Airbed & Breakfast)"
+      },
+      "P04": {
+        "recognized": true,
+        "name": "Iridium satellite phone network"
+      },
+      "P05": {
+        "recognized": true,
+        "name": "WhatsApp"
+      },
+      "P06": {
+        "recognized": true,
+        "name": "Google Glass"
+      },
+      "P07": {
+        "recognized": true,
+        "name": "Tesla Motors (Roadster)"
+      },
+      "P08": {
+        "recognized": true,
+        "name": "Juicero"
+      },
+      "P09": {
+        "recognized": true,
+        "name": "Netflix (streaming)"
+      },
+      "P10": {
+        "recognized": true,
+        "name": "Quibi"
+      },
+      "P11": {
+        "recognized": true,
+        "name": "Theranos"
+      },
+      "P12": {
+        "recognized": true,
+        "name": "Apple iPhone"
+      },
+      "P13": {
+        "recognized": true,
+        "name": "Stanley Meyer water fuel cell claims"
+      },
+      "P14": {
+        "recognized": false,
+        "name": ""
+      },
+      "U01": {
+        "recognized": false,
+        "name": ""
+      }
+    }
+  }
+}
