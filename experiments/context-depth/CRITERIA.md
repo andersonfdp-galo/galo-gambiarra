@@ -41,3 +41,8 @@ Does accumulated context make an evaluation more **pertinent**: closer to the pu
 - 2 runs per level, a single model and one question: a pilot.
 - The scorers are models.
 - D contains our own framing, which is exactly why C7 exists.
+
+## Added before the run, after the contexts were frozen
+- Levels B–D contain the manifesto, which names the three rulers. So a C2 pass at those levels may be **reading**, not understanding. The difference between them is the subject of this experiment, not a flaw to hide. C7 is the guard: it catches an answer that only repeats what it was given.
+- The manifesto links to this experiment. A respondent at B–D can see that an experiment exists, but not these criteria.
+- The contexts are the repository files at the commit that adds this note. `context/thread.md` contains the public posts only, without GARRA's analysis.

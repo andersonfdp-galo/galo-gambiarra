@@ -24,15 +24,38 @@ Hardware becomes obsolete. Models are replaced. Companies change. The relationsh
 
 **Don't teach eight billion people to operate AI. Teach AI to serve eight billion people.**
 
-## How we will know we are getting there: two rulers, never one
-*Correction (2026-12-09, after the owner's review): the first version gave a single ruler. It measured only usability today, so an evaluator applying it correctly could only answer "everything is missing". Judging a rocket by whether this flight landed misses whether each flight gets closer. Two rulers are needed, and they must be read together.*
+## How we will know we are getting there: three rulers, read together
+*Corrections, 2026-12-09:*
+- *The first version gave one ruler. It measured only usability today, so an evaluator who applied it correctly could only answer "everything is missing". The owner caught this.*
+- *A second ruler, trajectory, was added.*
+- *CaciqueIA then noted that a trajectory can succeed and still lead somewhere irrelevant: "the goal can be the error". So a third ruler was added, transformation.*
 
-**Ruler 2, trajectory (the future):**
+| | 1. Present | 2. Trajectory | 3. Transformation |
+|---|---|---|---|
+| Question | What can it do today? | Is each version removing the barriers **by design**? | What changes in the world if it gets there? |
+| Reusable rocket | Did it land? | Is landing being mastered? | How does the economics of space change? |
+| Google, 1996 | Can it index pages? | Can indexing scale? | How does human access to knowledge change? |
+| GALO | Can it complete a task for a person? | Is the know-how a person needs going down, version after version? | How does people's relationship with technology change? |
+
+**Ruler 3 does not reward ambition without mechanism.** For each consequence it asks:
+- the mechanism;
+- the scale and who pays;
+- the externalities and risks: dependence, privacy, power concentrated in whoever holds the memory;
+- **which link could be impossible**.
+
+The consequences to test for GALO, if it gets there:
+- **Technology access:** billions use technologies without learning each one.
+- **Reality Honey:** authorized everyday experience becomes useful knowledge, without turning people into content producers.
+- **Permanence:** a family's context outlives devices, models and companies.
+- **Universal infrastructure:** one personal relationship follows the person across devices, networks and vendors.
+
+None of these is demonstrated. They are what ruler 3 must examine, link by link, as in [Why make a rocket fly backwards?](WHY_BACKWARDS.md).
+
+**Ruler 2, trajectory:**
 - Does each version lower the know-how required?
-- Is the barrier removed **structurally**, by design, or only patched? Examples: a memory in an open format no vendor owns; an assistant that picks the model so the person never has to.
-- Which link of the [chain of consequences](WHY_BACKWARDS.md) is physically or economically impossible, if any?
+- Is the barrier removed **structurally**, or only patched? Examples: a memory in an open format no vendor owns; an assistant that picks the model so the person never has to.
 
-A project can be low on ruler 1 and high on ruler 2. That is what an early-stage innovation looks like.
+A project can be low on ruler 1 and high on ruler 2. That is what early-stage innovation looks like. Ruler 3 then asks whether the destination is worth it.
 
 **Ruler 1, usability today:** the **technical know-how a person must have to benefit from a capability**:
 
@@ -59,4 +82,4 @@ What it said is missing became the plan:
 | Automatic, portable memory | Portable, yes; automatic, no: entries are written by hand | Rose proposes an entry from the chat, and the person says yes or no |
 | Transparent authorization | Authorizations live in chats and a file the agent reads | Authorization as a memory entry the person can see and revoke ([ACTIONS](../architecture/ACTIONS.md)) |
 
-**Score by ruler 1 today:** the person must still have someone technical install it. **Ruler 2 has not been applied yet**; the first-link evidence is in [WHY_BACKWARDS](WHY_BACKWARDS.md). **The goal for the next step:** after one setup by a family member, the person only has to chat.
+**Score by ruler 1 today:** the person must still have someone technical install it. **Rulers 2 and 3 have not been applied yet** (see the [context-depth experiment](../../experiments/context-depth/)); the first-link evidence is in [WHY_BACKWARDS](WHY_BACKWARDS.md). **The goal for the next step:** after one setup by a family member, the person only has to chat.
