@@ -6,7 +6,7 @@ front-matter header, so any person, editor or model can read it without
 this tool. See FORMAT.md.
 
     python3 galo_memory.py validate DIR
-    python3 galo_memory.py export DIR -o bundle.json [--include-restricted]
+    python3 galo_memory.py export DIR -o bundle.json [--include-restricted] [--current]
     python3 galo_memory.py import bundle.json DIR
     python3 galo_memory.py pack SOURCE --for grok|claude|codex|generic [--task TEXT]
 
@@ -28,6 +28,7 @@ STATUSES = ("active", "revoked")
 TYPES = {"preference", "fact", "person", "decision", "lesson", "routine", "project"}
 CLASSES = ("public", "personal", "restricted")  # design rule 1
 REQUIRED = ("id", "type", "classification", "updated", "source")
+RESERVED = set(REQUIRED) | {"supersedes", "status", "links", "tags", "created"}
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -54,6 +55,8 @@ def parse_entry(text: str, origin: str = "<text>") -> dict:
             raise MemoryError_(f"{origin}:{n}: expected 'key: value'")
         key, value = line.split(":", 1)
         key, value = key.strip(), value.strip()
+        if key.lower() in RESERVED and key != key.lower():
+            raise MemoryError_(f"{origin}:{n}: header keys are lowercase (found a case variant of a reserved key)")
         if key in meta:
             raise MemoryError_(f"{origin}:{n}: duplicate key '{key}'")
         if key in ("links", "tags"):
@@ -72,7 +75,7 @@ def check_entry(entry: dict, origin: str) -> list[str]:
     if m.get("id") and not ID_RE.match(m["id"]):
         errs.append(f"{origin}: id must be lowercase letters, digits and hyphens")
     if m.get("type") and m["type"] not in TYPES:
-        errs.append(f"{origin}: type '{m['type']}' not in {sorted(TYPES)}")
+        errs.append(f"{origin}: type not in {sorted(TYPES)}")
     if m.get("classification") and m["classification"] not in CLASSES:
         errs.append(f"{origin}: classification must be one of {CLASSES}")
     for key in ("updated", "created"):
@@ -117,6 +120,9 @@ def load_dir(path: Path) -> tuple[list[dict], list[str]]:
     if not files:
         errs.append(f"{path}: no memory entries (*.md)")
     for f in files:
+        if f.is_symlink() or not f.is_file() or f.resolve().parent != path.resolve():
+            errs.append(f"{f.name}: not a regular file (links are refused: memory stays inside its folder)")
+            continue
         try:
             e = parse_entry(f.read_text(encoding="utf-8"), f.name)
         except MemoryError_ as exc:
@@ -126,10 +132,10 @@ def load_dir(path: Path) -> tuple[list[dict], list[str]]:
         eid = e["meta"].get("id")
         if eid:
             if eid in seen:
-                errs.append(f"{f.name}: id '{eid}' already used by {seen[eid]}")
+                errs.append(f"{f.name}: id already used by {seen[eid]}")
             seen[eid] = f.name
             if f.stem != eid:
-                errs.append(f"{f.name}: file name must be '{eid}.md'")
+                errs.append(f"{f.name}: file name must equal the entry's id plus .md")
         entries.append(e)
     ids = set(seen)
     successors: dict[str, str] = {}
@@ -137,20 +143,20 @@ def load_dir(path: Path) -> tuple[list[dict], list[str]]:
         eid = e["meta"].get("id")
         for link in e["meta"].get("links", []):
             if link not in ids:
-                errs.append(f"{eid}: link to unknown id '{link}'")
+                errs.append(f"{eid}: link to an unknown id")
         old = e["meta"].get("supersedes")
         if old:
             if old not in ids:
-                errs.append(f"{eid}: supersedes unknown id '{old}'")
+                errs.append(f"{eid}: supersedes an unknown id")
             elif old in successors:
-                errs.append(f"{eid}: '{old}' is already superseded by '{successors[old]}' (history must be a line, not a fork)")
+                errs.append(f"{eid}: supersedes an entry that another entry already supersedes (history must be a line, not a fork)")
             else:
                 successors[old] = eid
     for start in successors:  # no cycles in the history chain
         seen_chain, cur = set(), start
         while cur in successors:
             if cur in seen_chain:
-                errs.append(f"supersedes chain has a cycle through '{cur}'")
+                errs.append(f"supersedes chain has a cycle (through entry {cur})")
                 break
             seen_chain.add(cur); cur = successors[cur]
     return entries, errs
@@ -158,28 +164,45 @@ def load_dir(path: Path) -> tuple[list[dict], list[str]]:
 
 # ---------- bundle ----------
 
-def bundle_digest(items: list[dict]) -> str:
+def bundle_digest(items: list[dict], scope: str | None = None) -> str:
+    """Bundles with a scope also cover it; v0/v0.2 bundles without one verify as before."""
     h = hashlib.sha256()
+    if scope:
+        h.update(f"scope:{scope}\n".encode())
     for it in sorted(items, key=lambda i: i["id"]):
         h.update(f"{it['id']}:{it['sha256']}\n".encode())
     return h.hexdigest()
 
 
-def export_bundle(entries: list[dict], include_restricted: bool = False) -> dict:
-    items, withheld = [], 0
-    for e in sorted(entries, key=lambda e: e["meta"]["id"]):
-        if e["meta"]["classification"] == "restricted" and not include_restricted:
-            withheld += 1
-            continue
+def export_bundle(entries: list[dict], include_restricted: bool = False,
+                  current_only: bool = False) -> dict:
+    """scope "history" (default): every entry, superseded and revoked included, to preserve
+    the person's history. scope "current": only what speaks for the person now, to hand
+    context to another assistant; links to entries left behind are dropped from the copies.
+    Neither scope erases anything: erasing is deleting the person's own files."""
+    chosen = current(entries) if current_only else entries
+    withheld = sum(1 for e in chosen if e["meta"]["classification"] == "restricted") if not include_restricted else 0
+    emitted = [e for e in chosen if include_restricted or e["meta"]["classification"] != "restricted"]
+    keep = {e["meta"]["id"] for e in emitted}
+    source = []
+    for e in emitted:  # drop references to entries left behind, so the bundle loads cleanly and names nothing withheld
+        meta = {k: v for k, v in e["meta"].items() if k != "supersedes" or v in keep}
+        if meta.get("links"):
+            meta["links"] = [x for x in meta["links"] if x in keep]
+            if not meta["links"]:
+                del meta["links"]
+        source.append({**e, "meta": meta})
+    items = []
+    for e in sorted(source, key=lambda e: e["meta"]["id"]):
         items.append({"id": e["meta"]["id"], "text": render_entry(e), "sha256": entry_hash(e)})
     return {
         "format": FORMAT,
+        "scope": "current" if current_only else "history",
         "exported": date.today().isoformat(),
         "restricted_withheld": withheld,
-        "contains_restricted": include_restricted and any(
-            e["meta"]["classification"] == "restricted" for e in entries),
+        "contains_restricted": any(e["meta"]["classification"] == "restricted" for e in emitted),
         "entries": items,
-        "digest": bundle_digest(items),
+        "digest": bundle_digest(items, "current" if current_only else "history"),
     }
 
 
@@ -187,7 +210,7 @@ def read_bundle(data: dict) -> list[dict]:
     if data.get("format") not in READABLE:
         raise MemoryError_(f"unsupported format: {data.get('format')!r}")
     items = data.get("entries", [])
-    if bundle_digest(items) != data.get("digest"):
+    if bundle_digest(items, data.get("scope")) != data.get("digest"):
         raise MemoryError_("bundle digest mismatch: the bundle was altered")
     entries = []
     for it in items:
@@ -251,8 +274,10 @@ def make_pack(entries: list[dict], target: str, task: str | None = None) -> str:
     out += ["## Memory", "", "MEMORY-START"]
     for e in safe:
         m = e["meta"]
-        out.append(f"\n### {m['id']} ({m['type']}, updated {m['updated']}, source: {m['source']})")
-        out.append(e["body"].replace("MEMORY-END", "MEMORY_END"))
+        source = m["source"].replace("MEMORY-END", "MEMORY_END").replace("\n", " ")
+        out.append(f"\n### {m['id']} ({m['type']}, updated {m['updated']}, source: {source})")
+        body = e["body"].replace("MEMORY-END", "MEMORY_END")
+        out.append(re.sub(r"(?m)^( {0,3})#", r"\1\\#", body))  # a body line cannot pass for an entry header
     out += ["", "MEMORY-END", ""]
     return "\n".join(out)
 
@@ -276,6 +301,9 @@ def main(argv: list[str] | None = None) -> int:
     x.add_argument("-o", "--output", type=Path, required=True)
     x.add_argument("--include-restricted", action="store_true",
                    help="only for a backup that stays on the person's own device")
+    x.add_argument("--force", action="store_true", help="overwrite an existing output file")
+    x.add_argument("--current", action="store_true",
+                   help="only current entries (context hand-off); default keeps the full history")
     i = sub.add_parser("import"); i.add_argument("bundle", type=Path); i.add_argument("dir", type=Path)
     p = sub.add_parser("pack"); p.add_argument("source", type=Path)
     p.add_argument("--for", dest="target", choices=sorted(TARGET_NOTES), default="generic")
@@ -292,9 +320,15 @@ def main(argv: list[str] | None = None) -> int:
             entries, errs = load_dir(args.dir)
             if errs:
                 raise MemoryError_("; ".join(errs))
-            b = export_bundle(entries, args.include_restricted)
-            args.output.write_text(json.dumps(b, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-            print(f"exported {len(b['entries'])} entries, withheld {b['restricted_withheld']} restricted, digest {b['digest'][:16]}")
+            b = export_bundle(entries, args.include_restricted, args.current)
+            if args.output.is_symlink():
+                raise MemoryError_("output is a link; refusing to write through it")
+            try:
+                with open(args.output, "w" if args.force else "x", encoding="utf-8") as fh:
+                    fh.write(json.dumps(b, ensure_ascii=False, indent=2) + "\n")
+            except FileExistsError:
+                raise MemoryError_(f"{args.output} exists; add --force to overwrite it") from None
+            print(f"exported {len(b['entries'])} entries ({b['scope']}), withheld {b['restricted_withheld']} restricted, digest {b['digest'][:16]}")
             return 0
         if args.cmd == "import":
             names = import_bundle(json.loads(args.bundle.read_text(encoding="utf-8")), args.dir)

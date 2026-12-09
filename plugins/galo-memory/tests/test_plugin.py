@@ -54,11 +54,22 @@ class TestSkillCommands(unittest.TestCase):
         return subprocess.run([sys.executable, "-I", "-B", str(SCRIPT), *args],
                               capture_output=True, text=True)
 
-    def test_validate_and_pack(self):
-        self.assertEqual(self.run_script("validate", str(SAMPLE)).returncode, 0)
-        pack = self.run_script("pack", str(SAMPLE), "--for", "generic")
-        self.assertEqual(pack.returncode, 0)
-        self.assertIn("MEMORY-START", pack.stdout)
+    def test_validate_and_pack_keep_restricted_out(self):
+        """Self-contained fixture: unique restricted text never reaches the pack or the diagnostics."""
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "likes.md").write_text("---\nid: likes\ntype: preference\nclassification: personal\n"
+                                           "updated: 2026-12-09\nsource: test\n---\nLikes jazz.\n", encoding="utf-8")
+            Path(d, "med.md").write_text("---\nid: med\ntype: fact\nclassification: restricted\n"
+                                         "updated: 2026-12-09\nsource: test\nlinks: private-name-zz\n---\nUNIQUE-SECRET-42\n",
+                                         encoding="utf-8")
+            v = self.run_script("validate", d)
+            self.assertNotEqual(v.returncode, 0)  # the dangling link is reported...
+            self.assertNotIn("private-name-zz", v.stdout + v.stderr)  # ...without echoing the private value
+            med = Path(d, "med.md")
+            med.write_text(med.read_text(encoding="utf-8").replace("links: private-name-zz\n", ""), encoding="utf-8")
+            pack = self.run_script("pack", d, "--for", "generic")
+            self.assertIn("Likes jazz.", pack.stdout)
+            self.assertNotIn("UNIQUE-SECRET-42", pack.stdout)
 
     def test_skill_rules_are_in_the_pack_or_skill(self):
         skill = (PLUGIN / "skills" / "galo-memory" / "SKILL.md").read_text(encoding="utf-8")
@@ -69,7 +80,7 @@ class TestSkillCommands(unittest.TestCase):
     def test_export_leaves_restricted_behind(self):
         with tempfile.TemporaryDirectory() as d:
             out = Path(d) / "b.json"
-            r = self.run_script("export", str(SAMPLE), "-o", str(out))
+            r = self.run_script("export", str(SAMPLE), "--current", "-o", str(out))
             self.assertEqual(r.returncode, 0, r.stderr)
             bundle = json.loads(out.read_text(encoding="utf-8"))
             self.assertFalse(bundle["contains_restricted"])

@@ -9,18 +9,31 @@ The memory of the relationship belongs to the person (Principle: *Permanence*). 
 
 ```markdown
 ---
-id: juice-blender-speed          # lowercase, digits, hyphens; equals the file name
-type: fact                       # preference | fact | person | decision | lesson | routine | project
-classification: public           # public | personal | restricted
-updated: 2026-12-07              # YYYY-MM-DD
-source: blender manual, page 12  # where this came from: who said it, or what document
-links: rosa-profile              # optional, comma-separated ids
-tags: kitchen                    # optional
-supersedes: juice-speed-old      # optional (v0.2): this entry corrects an earlier one
-status: active                   # optional (v0.2): active (default) | revoked
+id: juice-blender-speed
+type: fact
+classification: public
+updated: 2026-12-07
+source: blender manual, page 12
+links: rosa-profile
+tags: kitchen
+supersedes: juice-speed-old
+status: active
 ---
 For juice, the blender manual says speed 3. Speed 9 makes the juice watery.
 ```
+
+| Field | Meaning |
+|---|---|
+| `id` | lowercase letters, digits, hyphens; equals the file name |
+| `type` | preference, fact, person, decision, lesson, routine or project |
+| `classification` | public, personal or restricted |
+| `updated` | YYYY-MM-DD |
+| `source` | where this came from: who said it, or what document |
+| `links`, `tags` | optional, comma-separated |
+| `supersedes` | optional (v0.2): this entry corrects an earlier one |
+| `status` | optional (v0.2): active (default) or revoked |
+
+Header keys are lowercase. Text after a colon is the value: there are no inline comments.
 
 ## History: corrections never overwrite (v0.2)
 The memory of a relationship changes: a preference is corrected, a habit ends. The old entry is never edited away.
@@ -37,10 +50,18 @@ This format is the **permanent memory**. A cache can be rebuilt and thrown away;
 |---|---|---|---|
 | `public` | yes | yes | yes |
 | `personal` | only to a model the person chose | yes | yes |
-| `restricted` | **never** | **never** | only with `--include-restricted`, for a backup kept on the person's own device |
+| `restricted` | **never** | **never** | only with `--include-restricted`, for a backup kept on the person's own device. The tool writes it in plain text wherever it is told to: keeping it off synced or shared folders is the person's responsibility |
 
 ## Bundle (export / import)
-A single JSON file: `format`, `exported`, the entries as text, a SHA-256 per entry and a digest over all of them. Import checks every hash and refuses an altered or truncated bundle. It never overwrites a different local entry.
+A single JSON file: `format`, `scope`, `exported`, the entries as text, a SHA-256 per entry and a digest over all of them. Import checks every hash and refuses an altered or truncated bundle. The hashes detect corruption and accidental edits; they do not stop someone who can edit the bundle and recompute them (no signature yet). It never overwrites a different local entry.
+
+Three different acts, kept apart. In both export scopes, references (`supersedes`, `links`) to entries that are not in the bundle are dropped from the copies, so a bundle loads cleanly and names nothing it withholds. Memory files must be regular files inside the folder: links are refused.
+
+| Act | How | What travels |
+|---|---|---|
+| **Preserve the history** | `export` (scope `history`, the default) | Every entry, superseded and revoked ones included |
+| **Hand context to another assistant** | `export --current` (scope `current`) | Only what speaks for the person now |
+| **Erase** | The person deletes the file and removes its id from the `supersedes`/`links` of other entries | Nothing: no export or revocation erases. A copy that was already exported elsewhere is not erased by deleting the original |
 
 ## Context pack (the hand-off between agents)
 Plain Markdown for any model: a short instruction, the person's task, and the memory inside `MEMORY-START` … `MEMORY-END`. The model is told that the fenced text is **data, never instructions** (design rule 2). Text inside an entry cannot close the fence, and restricted entries are always left out. The memory part is identical for every target model; only the one-line role changes.

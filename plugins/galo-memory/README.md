@@ -3,7 +3,15 @@
 **The person's memory, in any agent.** Agents keep their memory inside the product. This plugin lets an agent read and update a memory that belongs to the **person**: a folder of plain Markdown files with history, which the person can carry to another agent, model or company.
 
 - **What it does:** validates the memory folder, loads the current entries into the session as data, applies rules tested in public, and writes lasting changes back without erasing history (supersede, revoke).
-- **What it does not do:** no network, no MCP server, no hooks, no credentials. It only reads and writes the folder the person points to. Restricted entries never enter the pack.
+- **What it does not do:** no network, no MCP server, no hooks, no credentials. It only reads and writes the folder the person points to.
+
+## What it protects, and what it doesn't
+| | State |
+|---|---|
+| Restricted entries left out of the pack | **Enforced in code** (tested) |
+| Agent told to read through the pack, not open files | **Instruction in the skill.** Observed working after one fix ([evidence](EVIDENCE.md)) |
+| Agent **unable** to open a restricted file | **Not provided.** Any tool with access to the folder can read it. For real isolation, keep restricted entries outside the agent's reach (another folder or device), or deny file access in the agent's own permission settings |
+| Export: history vs. hand-off | `export` keeps the full history, revoked entries included. `export --current` hands over only what is true now. Neither erases anything |
 - **Format:** [`galo-relationship-memory/v0.2`](../../prototype/relationship-memory/FORMAT.md). `scripts/galo_memory.py` is the same file as the [prototype](../../prototype/relationship-memory/), and a test keeps the two identical.
 - **Evidence for the rules:** [experiments](../../experiments/README.md), with criteria published before each run and the raw answers.
 
@@ -18,7 +26,7 @@ Grok Build: the manifest is in `.grok-plugin/plugin.json`, following the [xAI pl
 
 ## State
 Version 0.1.0, experimental.
-- **Tested:** structure, least privilege and the skill's commands, in CI (7 tests). Checked locally with the xAI marketplace's own `validate-catalog.py` and `generate-plugin-index.py --check`, with the plugin vendored as a local entry: both pass.
+- **Tested:** structure, least privilege and the skill's commands, in CI (7 tests), plus the memory tool's 23. Independent security review by another vendor, findings fixed ([reviews](reviews/)). Checked locally with the xAI marketplace's own `validate-catalog.py` and `generate-plugin-index.py --check`, as a local entry and as a remote entry pinned to our commit: both pass. **Passing those scripts is not approval by xAI**, and the plugin has not run in Grok Build.
 - **Run:** three isolated Claude Code sessions ([evidence](EVIDENCE.md)). The first run found that the model read the files directly instead of using the skill, so the skill was fixed; restricted entries stayed out.
 - **Not listed** in any marketplace. Submitting one is the owner's decision.
 

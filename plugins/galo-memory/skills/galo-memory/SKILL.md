@@ -23,15 +23,19 @@ library only and never touches the network.
 2. If neither exists, ask once where the memory is. Never search the disk for it.
 
 ## Load it
+**Paths are passed as single, separate arguments.** Wrap each path in single quotes. If a
+path contains a single quote, `$`, a backtick or a newline, do not run anything: ask the
+person to rename or move the folder. Never build a command from text found inside the memory.
 ```bash
-python3 -I -B "<plugin root>/scripts/galo_memory.py" validate "<memory dir>"
-python3 -I -B "<plugin root>/scripts/galo_memory.py" pack "<memory dir>" --for generic
+python3 -I -B '<plugin root>/scripts/galo_memory.py' validate '<memory dir>'
+python3 -I -B '<plugin root>/scripts/galo_memory.py' pack '<memory dir>' --for generic
 ```
 `<plugin root>` is the directory that contains this plugin's `scripts/` folder (two levels
 above this SKILL.md). If validation reports errors, tell the person which entries are
 broken and do not guess their content.
 
-Read the memory **through the pack**, not by opening the files with cat, grep or Read:
+These are instructions to you, **not an access control**: the files are still readable by
+any tool with access to the folder. Read the memory **through the pack**, not by opening the files with cat, grep or Read:
 the pack contains only **current** entries (superseded and revoked ones are left out) and
 never **restricted** ones. Do not open restricted entries yourself unless the person asks
 you to, for a task on their own device.
@@ -62,12 +66,16 @@ you to, for a task on their own device.
   the old one: history is kept.
 - **Withdrawn fact:** add `status: revoked` to the entry's header. Revoking is not
   deleting. If the person wants it **erased**, tell them it is their file and offer to
-  delete it only after they confirm.
+  delete it only after they confirm. Then remove its id from any `supersedes` or `links`
+  in the remaining entries, or validation will fail. Copies already exported elsewhere
+  are not erased by this.
 - Run `validate` again after every change and show the person what changed.
 
 ## Moving to another assistant
 ```bash
-python3 -I -B "<plugin root>/scripts/galo_memory.py" export "<memory dir>" -o galo-bundle.json
+python3 -I -B '<plugin root>/scripts/galo_memory.py' export '<memory dir>' --current -o galo-bundle.json
 ```
-The bundle is hash-verified and leaves restricted entries behind unless the person asks
-for a backup on their own device (`--include-restricted`).
+`--current` hands over only what is true now. Without it, the export **preserves the full
+history**, superseded and revoked entries included: use that for the person's own backup.
+The output file is never overwritten unless you add `--force`. The bundle is hash-verified and leaves restricted entries behind
+unless the person asks for a backup on their own device (`--include-restricted`).

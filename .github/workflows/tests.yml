@@ -20,3 +20,5 @@ jobs:
           python galo_memory.py validate examples/sample-memory
       - name: galo-memory plugin
         run: python -m unittest discover -s plugins/galo-memory/tests -v
+      - name: Rose on Telegram (fake server)
+        run: python -m unittest discover -s prototype/telegram-rose/tests -v

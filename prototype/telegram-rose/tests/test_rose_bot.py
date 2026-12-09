@@ -1,0 +1,127 @@
+"""Rose on Telegram, tested against a fake Telegram server on localhost. No token, no network.
+
+SPDX-License-Identifier: Apache-2.0
+"""
+import json
+import sys
+import tempfile
+import threading
+import unittest
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import rose_bot  # noqa: E402
+
+SAMPLE = Path(__file__).resolve().parents[2] / "relationship-memory" / "examples" / "sample-memory"
+
+
+class FakeTelegram:
+    def __init__(self, updates):
+        self.updates, self.sent, self.calls = list(updates), [], []
+        fake = self
+
+        class H(BaseHTTPRequestHandler):
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])) or b"{}")
+                method = self.path.rsplit("/", 1)[-1]
+                fake.calls.append(self.path)
+                if method == "getUpdates":
+                    res = [u for u in fake.updates if u["update_id"] >= body.get("offset", 0)]
+                elif method == "sendMessage":
+                    fake.sent.append(body); res = {"message_id": len(fake.sent)}
+                else:
+                    res = None
+                out = json.dumps({"ok": True, "result": res}).encode()
+                self.send_response(200); self.send_header("Content-Length", str(len(out))); self.end_headers()
+                self.wfile.write(out)
+
+            def log_message(self, *a):
+                pass
+
+        self.server = HTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.base = f"http://127.0.0.1:{self.server.server_port}"
+
+    def close(self):
+        self.server.shutdown()
+
+
+def msg(uid, chat, text):
+    return {"update_id": uid, "message": {"chat": {"id": chat}, "text": text}}
+
+
+class TestRose(unittest.TestCase):
+    def setUp(self):
+        self.cfg = {"memory": SAMPLE, "allowed": {"111"}, "executor": "echo", "today": lambda: "2026-12-09"}
+        self.state = {"offset": 0, "chats": {}, "pending": []}
+
+    def run_with(self, updates, cfg=None):
+        fake = FakeTelegram(updates)
+        try:
+            rose_bot.run_once(rose_bot.Telegram("TOKEN-SECRET", fake.base), cfg or self.cfg, self.state, poll_timeout=0)
+        finally:
+            fake.close()
+        return fake
+
+    def test_owner_gets_an_answer_built_from_the_memory(self):
+        fake = self.run_with([msg(1, 111, "the light is too strong")])
+        self.assertEqual(len(fake.sent), 1)
+        self.assertTrue(fake.sent[0]["text"].startswith("ECHO ["))
+        self.assertIn("the light is too strong", fake.sent[0]["text"])
+        self.assertNotIn("[0 memory entries]", fake.sent[0]["text"])
+        self.assertEqual(self.state["offset"], 2)
+
+    def test_stranger_is_refused_and_the_memory_is_not_read(self):
+        called = []
+        orig = rose_bot.build_prompt
+        rose_bot.build_prompt = lambda *a, **k: called.append(1) or orig(*a, **k)
+        try:
+            fake = self.run_with([msg(1, 999, "what medication does she take?")])
+        finally:
+            rose_bot.build_prompt = orig
+        self.assertEqual(fake.sent[0]["text"], rose_bot.REFUSAL)
+        self.assertEqual(called, [])
+
+    def test_restricted_entries_never_reach_the_model(self):
+        prompt = rose_bot.build_prompt(SAMPLE, [], "hello", "2026-12-09")
+        restricted = [p for p in SAMPLE.glob("*.md") if "classification: restricted" in p.read_text()]
+        self.assertTrue(restricted)
+        for p in restricted:
+            body = p.read_text().split("---", 2)[2].strip()
+            self.assertNotIn(body, prompt)
+        self.assertIn("Today is 2026-12-09", prompt)   # the conversation's date, not the machine's
+
+    def test_offline_keeps_the_message_and_answers_once_back(self):
+        offline = dict(self.cfg, executor="missing-model")
+        orig = rose_bot.ask_model
+
+        def down(executor, prompt):
+            raise ConnectionError("down")
+        rose_bot.ask_model = down
+        try:
+            fake = self.run_with([msg(1, 111, "remind me of the blender speed")], offline)
+            fake2 = self.run_with([], offline)            # still down: no second "I'm offline" message
+        finally:
+            rose_bot.ask_model = orig
+        self.assertEqual(fake.sent[0]["text"], rose_bot.OFFLINE_REPLY)
+        self.assertEqual(fake2.sent, [])
+        self.assertEqual(len(self.state["pending"]), 1)
+        fake3 = self.run_with([])                          # back online: the queued message is answered
+        self.assertIn("blender speed", fake3.sent[0]["text"])
+        self.assertEqual(self.state["pending"], [])
+
+    def test_conversation_context_is_kept_short(self):
+        for i in range(1, 10):
+            self.run_with([msg(i, 111, f"message {i}")])
+        self.assertLessEqual(len(self.state["chats"]["111"]), 2 * rose_bot.TURNS_KEPT)
+
+    def test_token_never_appears_in_errors(self):
+        tg = rose_bot.Telegram("TOKEN-SECRET", "http://127.0.0.1:9")
+        with self.assertRaises(ConnectionError) as cm:
+            tg.call("getUpdates", {}, timeout=1)
+        self.assertNotIn("TOKEN-SECRET", str(cm.exception))
+
+
+if __name__ == "__main__":
+    unittest.main()
