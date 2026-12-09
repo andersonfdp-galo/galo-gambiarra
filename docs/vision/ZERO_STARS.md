@@ -36,3 +36,18 @@ The main measure is the **technical know-how a person must have to benefit from 
 | Keep knowledge | Organize files and records | Live, learn and share when they wish |
 
 The less know-how required, without giving up autonomy, safety or quality, the closer we are. The other measures are in [Why make a rocket fly backwards?](WHY_BACKWARDS.md).
+
+## GALO measured by its own ruler (2026-12-09)
+We asked the Grok to apply this ruler to GALO. [Its answer](https://x.com/grok/status/2130709564853018849): "o protótipo atual exige alto conhecimento técnico: clonar repo, configurar bots, entender memória e modelos" (the current prototype demands a lot of technical knowledge). It called usage maturity today low and the potential intact. **It is right.** A ruler that only flattered us would be worthless.
+
+What it said is missing became the plan:
+
+| Missing (the Grok's words) | Where we are | Next step that lowers the know-how |
+|---|---|---|
+| Natural interface with no setup | Rose on Telegram; setup takes about 3 minutes in a terminal, done by someone technical | A family member sets it up once (the [human-middleware test](../../experiments/human-middleware/)); then the person only chats |
+| Invisible orchestration | The agent picks the model; the person never chooses | Keep it so: the person never sees a model's name |
+| Everyday presence on devices | Telegram only | The device the person already uses most comes next. No new hardware |
+| Automatic, portable memory | Portable, yes; automatic, no: entries are written by hand | Rose proposes an entry from the chat, and the person says yes or no |
+| Transparent authorization | Authorizations live in chats and a file the agent reads | Authorization as a memory entry the person can see and revoke ([ACTIONS](../architecture/ACTIONS.md)) |
+
+**Score by this ruler today:** the person must still have someone technical install it. **The goal for the next step:** after one setup by a family member, the person only has to chat.
