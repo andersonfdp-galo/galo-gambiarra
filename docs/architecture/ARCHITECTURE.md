@@ -60,11 +60,11 @@ The authority over the memory belongs to the person; processing may happen on an
 | Cache | Speed things up | Yes, it can be rebuilt |
 | **Permanent memory** | Keep the knowledge and the relationship | **Never** without the person's decision |
 | Event journal | What happened and what was asked, in order, including offline | No |
-| Action queue | Requests that wait for a resource (network, a device, a model) | Only once done, cancelled or expired |
+| Commitments (action queue) | Responsibilities the assistant took on that outlive the conversation: waiting for a date, an event, a condition, a reply or a resource (network, a device, a model) | Only once done, revoked or expired, and the outcome stays in the journal |
 | Synchronized replicas | Continuity between devices | Yes, if another replica is up to date |
 | Backups | Recovery after loss | Per the person's retention choice |
 
-Corrections and withdrawals are new memory entries linked to the old ones, never silent overwrites (format v0.2, [prototype](../../prototype/relationship-memory/FORMAT.md)).
+Corrections and withdrawals are new memory entries linked to the old ones, never silent overwrites (since format v0.2, [prototype](../../prototype/relationship-memory/FORMAT.md)).
 
 ## Offline and online
 | Situation | Behavior |
@@ -74,6 +74,16 @@ Corrections and withdrawals are new memory entries linked to the old ones, never
 | Many devices | Each keeps its replica; conflicts stay visible instead of the newest silently winning |
 
 Not every queued action ages the same way. A new favourite song can wait a week; an alarm whose time has passed, an urgent message or a purchase at a price that changed cannot simply be replayed. Telling them apart is part of the assistant's intelligence, not just a queue.
+
+**A commitment, not a timer.** "Rose, I changed the oil today at 82,000 km" is not a reminder to set; it is a responsibility to carry until the next change. The same mechanism follows a bill, a reply the person is waiting for, a house repair or a project that lasts years: one capability, not one agent per example (CaciqueIA, 2026-12-09). Each commitment records:
+- **what** was entrusted and why (context, in the person's words);
+- **when it wakes up:** a date, an event, a condition, an outside reply, or a combination;
+- **on whose authority**, and what it may do without asking;
+- **when it is done**, and what to do if it can't be;
+- **its state and history:** revised, paused, revoked by the person, resumed after an interruption;
+- **the outcome**, written to the journal.
+
+It survives the end of the conversation and a change of model, device or software. **Always available is not always computing:** dates, counters and simple checks are watched by plain code; a model is called only to interpret, investigate or decide (rules 5 and 13). That is how a commitment can cost almost nothing while it waits.
 
 **Capability may depend on hardware, connection or plan. Permanence may not.** A person may pay for more compute, more agents or more integrations; nobody should have to pay to keep being recognised by their own assistant or to get their memory back. Connectivity, Starlink included, should widen what the assistant can do, not decide whether it exists.
 
@@ -86,7 +96,7 @@ We do not reinvent synchronization. The local-first principles (Kleppmann, Wiggi
 | [Relationship memory](../../prototype/relationship-memory/) | Open Markdown format, classification, history (supersede / revoke), hash-verified export/import, model-neutral context pack | GARRA | **Exists**: format v0.4 (validity windows, named exceptions, owner's time zone), 37 tests; the same pack answered 5/5 by Claude, an OpenAI model and Grok (via Grok in X) |
 | Continuity transport | Durable local inbox: versioned envelopes, recipients, result→review links, receipts, deduplication, export/import | Codex | **Exists** outside this repository (8 tests); to be added by its author |
 | Bridge v1 | Person's request → memory pack → executor → independent reviewer of another vendor → executor decides per point (incorporate / contest / ask the person) → second review → delivery | GARRA | **Experimental, 3 real rounds** ([evidence](../../prototype/relationship-memory/evidence/2026-12-07_bridge_v1/)): 1 human intervention, 0 manual hand-offs, history kept across runs, restricted content blocked in the request itself |
-| Offline journal and action queue | Record offline, survive restarts, replay once when resources return | Codex (assigned) | **Not started** |
+| Offline journal and commitments (action queue) | Record offline, survive restarts; carry each commitment until done, revised, revoked or expired; replay once when resources return | Codex (assigned) | **Not started.** Scope widened on 2026-12-09 from "queue" to "commitments" (see above) |
 | Grok Bot adapter | Grok Bot as interface and executor | — | **Not started**: needs the owner's Grok Bot access. A ready-to-run first test is in [experiments](../../experiments/grokbot-first-test/) |
 
 ## Design rules
@@ -115,6 +125,8 @@ Memory, clarification and learning work together. Memory is what the assistant k
 18. **Permission to read is not permission to publish, and the agent's clock is not the conversation's date.** Each use of an entry (read, quote, publish) needs its own permission, and after the owner is gone, the permission the owner left. Time is reckoned from the conversation, not from the machine. *(Both found in the [second round](../../experiments/legacy-without-impersonation/round2/), with blind scoring.)*
 
 19. **If the person has to do the last step, it is an adviser, not an assistant.** A missing capability is a development task, not a permanent duty of the human. The assistant is not the model it uses: Claude, GPT, Grok, Gemini, Alexa, an API or a script are means, chosen by the purpose. Preparing is not executing; an order is done when its result is verified. Authorizations are records the executing layer can check, so a covered action is not confirmed again and an uncovered one asks once. *(Raised by the project owner on 2026-12-09: "why do I have to post it myself?" See [GALO Actions](ACTIONS.md).)*
+
+20. **Loyal to the person, not to whoever pays for the assistant.** The assistant must stay free to say "don't buy", "don't travel that day" or "keep the car you have", even against the commercial interest of its own provider. Any commission or partnership is disclosed. Loyalty is not a premium feature. *(Proposed by CaciqueIA on 2026-12-09, after we confirmed that since 2025-12-16 Meta uses people's chats with its AI to choose the ads they see ([Reuters](https://www.inc.com/reuters/meta-will-soon-personalize-ads-based-on-what-users-type-into-its-ai-tools/91247113), [Meta](https://about.fb.com/br/news/2025/10/melhorando-suas-recomendacoes-em-nossos-aplicativos-com-ia-na-meta/amp/)). See also the [business vision](../vision/BUSINESS_VISION.md): revenue from serving the person better, not from selling what the assistant knows.)*
 
 ## Open questions (to be answered by experiment, not by opinion)
 - How far does Grok Bot's persistence go, and can the person export what it learns? (OpenAI's Dots, for comparison, document that users cannot view, delete or edit individual memories.)
