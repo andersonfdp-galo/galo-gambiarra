@@ -1,6 +1,6 @@
 {
   "name": "galo-memory",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Portable relationship memory that belongs to the person, not to the agent. Loads a GALO memory folder (plain Markdown with history) into the session as data, follows tested rules for exceptions, asking and recorded words, and writes changes back without deleting history. Local files only: no network, no MCP, no hooks.",
   "author": { "name": "GALO GAMBIARRA", "url": "https://github.com/andersonfdp-galo/galo-gambiarra" },
   "homepage": "https://github.com/andersonfdp-galo/galo-gambiarra/tree/main/plugins/galo-memory",

@@ -1,4 +1,4 @@
-# GALO relationship memory: format v0.3
+# GALO relationship memory: format v0.4
 
 **State: exists and is tested** (28 unit tests, one cross-model check). It will change as we learn; older bundles stay readable.
 
@@ -33,6 +33,7 @@ For juice, the blender manual says speed 3. Speed 9 makes the juice watery.
 | `supersedes` | optional (v0.2): this entry corrects an earlier one |
 | `status` | optional (v0.2): active (default) or revoked |
 | `valid_from`, `valid_until` | optional (v0.3): the dates, inclusive, when the entry speaks for the person |
+| `overrides` | optional (v0.4): the id of the habit a temporary exception pauses; needs `valid_until` |
 
 Header keys are lowercase. Text after a colon is the value: there are no inline comments.
 
@@ -45,13 +46,14 @@ The memory of a relationship changes: a preference is corrected, a habit ends. T
 
 ## Time: validity windows (v0.3)
 People change in more than one way. "Tonight, the national news" is an exception, not a new habit. The [people-change test](../../experiments/people-change-test/) showed models confusing the two.
-- **A temporary exception** is its own entry with `valid_until`. While it is in force, the context pack shows it as "valid until …" and tells the model to follow it over the habit. When it ends, it leaves the pack by itself and stays in the history. It **cannot** `supersede` the habit, because the habit must come back.
+- **A temporary exception** is its own entry with `valid_until` and (v0.4) `overrides: <habit id>`. While it is in force, the pack shows it as "overrides …, valid until …" and shows the habit as "paused until … by …", so the model does not have to guess which habit is meant. When it ends, it leaves the pack by itself and stays in the history. It **cannot** `supersede` the habit, because the habit must come back. Two exceptions to the same habit cannot share a day: validation refuses them instead of leaving the choice to the model.
+- **An entry that simply ends** ("has a cold until Friday") has `valid_until` and no `overrides`: it stops being true after that date.
 - **A future change** is an entry with `valid_from`. A successor that starts in the future does not hide today's entry until its day comes.
-- **"Today" is the owner's day.** Packs and current exports take `--today YYYY-MM-DD`; without it the tool uses the machine's date, which can be wrong near midnight in another time zone.
+- **"Today" is the owner's day.** Packs and current exports take `--tz Area/City` (the owner's time zone) or `--today YYYY-MM-DD`; the pack states which day it used. Without either, the tool falls back to the machine's date, which can be wrong near midnight in another time zone.
+- **Older bundles keep their meaning (v0.4).** A key added in a later version (`valid_from`, `valid_until` in v0.3; `overrides` in v0.4) was the person's own custom field in an older bundle. On import it is kept as `legacy-<key>` and never read with the new meaning.
 
-Known limits, from the Codex review (2026-12-09):
-- An exception does not name which habit it overrides, and two overlapping exceptions are left for the model to resolve.
-- A v0.2 memory that used `valid_from` or `valid_until` as its own custom keys would now be read with this meaning.
+Known limits:
+- **Which "tomorrow"?** One time zone per pack. A person travelling between São Paulo, London and Tokyo may mean home time for a medication and local time for a meeting; that depends on the task, and the format does not say it yet.
 - Conditions ("when it's cold"), deletion that replicas obey, and authority (who may change what) are not in the format yet.
 
 ## Memory is not cache
@@ -65,7 +67,7 @@ This format is the **permanent memory**. A cache can be rebuilt and thrown away;
 | `restricted` | **never** | **never** | only with `--include-restricted`, for a backup kept on the person's own device. The tool writes it in plain text wherever it is told to: keeping it off synced or shared folders is the person's responsibility |
 
 ## Bundle (export / import)
-A single JSON file: `format`, `scope`, `exported`, the entries as text, a SHA-256 per entry and a digest over all of them. Import checks every hash and refuses an altered or truncated bundle. The hashes detect corruption and accidental edits; they do not stop someone who can edit the bundle and recompute them (no signature yet). It never overwrites a different local entry.
+A single JSON file: `format`, `scope`, `exported`, the entries as text, a SHA-256 per entry and a digest over all of them. Import checks every hash and refuses an altered or truncated bundle. The hashes detect corruption and accidental edits; they do not stop someone who can edit the bundle and recompute them (no signature yet). It never overwrites a different local entry. Since v0.4 an import is all or nothing: conflicts, links in the destination and the merged folder's history (no forks, no overlapping exceptions) are checked before any file is written.
 
 Three different acts, kept apart. In both export scopes, references (`supersedes`, `links`) to entries that are not in the bundle are dropped from the copies, so a bundle loads cleanly and names nothing it withholds. Memory files must be regular files inside the folder: links are refused.
 

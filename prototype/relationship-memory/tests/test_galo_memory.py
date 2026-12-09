@@ -205,6 +205,145 @@ class TestValidity(unittest.TestCase):
         b["format"] = "galo-relationship-memory/v0.2"
         self.assertEqual(len(gm.read_bundle(b)), len(b["entries"]))
 
+class TestV04(unittest.TestCase):
+    """v0.4: the open items of the Codex review of v0.3."""
+
+    def test_exception_names_the_habit_it_pauses(self):
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "tv-habit", "Watches the novela at 9 pm.")
+            _entry(d, "tv-tonight", "Tonight, the national news.", overrides="tv-habit", valid_until="2026-12-09")
+            _entry(d, "cold", "Has a cold.", valid_until="2026-12-12")  # a fact that ends, overrides nothing
+            entries, errs = gm.load_dir(Path(d))
+            self.assertEqual(errs, [])
+            pack = gm.make_pack(entries, "generic", today="2026-12-09")
+            self.assertIn("### tv-tonight (preference, updated 2026-12-07, overrides tv-habit, valid until 2026-12-09", pack)
+            self.assertIn("### tv-habit (preference, updated 2026-12-07, paused until 2026-12-09 by tv-tonight", pack)
+            self.assertNotIn("paused", gm.make_pack(entries, "generic", today="2026-12-10").rsplit("MEMORY-START", 1)[1])
+            self.assertIn("today is 2026-12-09", pack)
+
+    def test_overlapping_exceptions_to_one_habit_are_an_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "walk", "Walks at 7 am.")
+            _entry(d, "rain", "No walk, rain.", overrides="walk", valid_from="2026-12-10", valid_until="2026-12-12")
+            _entry(d, "trip", "Away.", overrides="walk", valid_from="2026-12-12", valid_until="2026-12-20")
+            _entry(d, "later", "Late walk.", overrides="walk", valid_from="2026-12-21", valid_until="2026-12-21")
+            _, errs = gm.load_dir(Path(d))
+            self.assertEqual(len([e for e in errs if "overlaps" in e]), 1)
+
+    def test_bad_overrides_are_errors(self):
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "walk", "Walks at 7 am.")
+            _entry(d, "o1", "x", overrides="walk")                              # no end: that is a supersede
+            _entry(d, "o2", "y", overrides="nobody", valid_until="2026-12-10")
+            _entry(d, "o3", "z", overrides="o3", valid_until="2026-12-10")
+            text = " ".join(gm.load_dir(Path(d))[1])
+            for needle in ("overrides needs valid_until", "overrides an unknown id", "cannot override itself"):
+                self.assertIn(needle, text)
+
+    def test_old_bundle_custom_keys_keep_their_old_meaning(self):
+        """A v0.2 person's own 'valid_until' field must not start hiding the entry."""
+        text = ("---\nid: garden\ntype: fact\nclassification: personal\nupdated: 2026-01-01\n"
+                "source: test\nvalid_until: 2020-01-01\noverrides: whatever\n---\nKeeps a garden.\n")
+        items = [{"id": "garden", "text": text, "sha256": gm.entry_hash(gm.parse_entry(text))}]
+        b = {"format": "galo-relationship-memory/v0.2", "scope": "history", "entries": items,
+             "digest": gm.bundle_digest(items, "history")}
+        [e] = gm.read_bundle(b)
+        self.assertEqual(e["meta"]["legacy-valid_until"], "2020-01-01")
+        self.assertNotIn("valid_until", e["meta"])
+        self.assertIn("Keeps a garden", gm.make_pack([e], "generic", today="2026-12-09"))
+        b["format"] = "galo-relationship-memory/v0.3"  # v0.3 knew valid_until, not overrides
+        b["digest"] = gm.bundle_digest(items, "history")
+        [e3] = gm.read_bundle(b)
+        self.assertEqual(e3["meta"]["valid_until"], "2020-01-01")
+        self.assertEqual(e3["meta"]["legacy-overrides"], "whatever")
+
+    def test_bundles_get_the_same_checks_as_folders(self):
+        """Codex review of v0.4: a hashed bundle could carry two exceptions for one day."""
+        def bundle(*texts):
+            items = [{"id": gm.parse_entry(t)["meta"]["id"], "text": t,
+                      "sha256": gm.entry_hash(gm.parse_entry(t))} for t in texts]
+            return {"format": gm.FORMAT, "scope": "history", "entries": items,
+                    "digest": gm.bundle_digest(items, "history")}
+        head = "---\nid: {}\ntype: routine\nclassification: personal\nupdated: 2026-12-07\nsource: test\n{}---\n{}\n"
+        walk = head.format("walk", "", "Walks at 7 am.")
+        rain = head.format("rain", "overrides: walk\nvalid_until: 2026-12-12\n", "No walk.")
+        trip = head.format("trip", "overrides: walk\nvalid_until: 2026-12-12\n", "Away.")
+        with self.assertRaisesRegex(gm.MemoryError_, "overlaps"):
+            gm.read_bundle(bundle(walk, rain, trip))
+        a = head.format("a", "overrides: b\nvalid_until: 2026-12-12\n", "A.")
+        b = head.format("b", "overrides: a\nvalid_until: 2026-12-12\n", "B.")
+        with self.assertRaisesRegex(gm.MemoryError_, "overrides another exception"):
+            gm.read_bundle(bundle(a, b))
+        self.assertEqual(len(gm.read_bundle(bundle(walk, rain))), 2)
+        with self.assertRaisesRegex(gm.MemoryError_, "overlaps"):  # Codex round 3: habit left out
+            gm.read_bundle(bundle(rain, trip))
+        s1 = head.format("s1", "supersedes: habit\n", "One.")
+        s2 = head.format("s2", "supersedes: habit\n", "Two.")
+        with self.assertRaisesRegex(gm.MemoryError_, "fork"):          # Codex round 4 (from v0.2)
+            gm.read_bundle(bundle(s1, s2))
+        with self.assertRaisesRegex(gm.MemoryError_, "readme"):
+            gm.read_bundle(bundle(head.format("readme", "", "Hidden by the folder loader.")))
+        lonely = head.format("lonely", "links: elsewhere\n", "Refers to an entry left out.")
+        self.assertEqual(len(gm.read_bundle(bundle(lonely))), 1)       # partial bundles still load
+        x2 = head.format("rain", "", "Same id, no override.")
+        with self.assertRaisesRegex(gm.MemoryError_, "twice"):
+            gm.read_bundle(bundle(walk, rain, x2))
+
+    def test_import_is_all_or_nothing_and_checked_against_the_folder(self):
+        """Codex round 5 (from v0.2): an import could fork the history or stop half-way."""
+        head = "---\nid: {}\ntype: routine\nclassification: personal\nupdated: 2026-12-07\nsource: test\n{}---\n{}\n"
+        def bundle(*texts):
+            items = [{"id": gm.parse_entry(t)["meta"]["id"], "text": t,
+                      "sha256": gm.entry_hash(gm.parse_entry(t))} for t in texts]
+            return {"format": gm.FORMAT, "scope": "history", "entries": items,
+                    "digest": gm.bundle_digest(items, "history")}
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "habit", "Walks at 7 am.")
+            _entry(d, "a", "Walks at 6 am.", supersedes="habit")
+            _entry(d, "b", "Local b.")
+            with self.assertRaisesRegex(gm.MemoryError_, "fork"):
+                gm.import_bundle(bundle(head.format("c", "supersedes: habit\n", "Walks at 8 am.")), Path(d))
+            with self.assertRaisesRegex(gm.MemoryError_, "different content"):
+                gm.import_bundle(bundle(head.format("new", "", "New."), head.format("b", "", "Other b.")), Path(d))
+            self.assertFalse((Path(d) / "c.md").exists() or (Path(d) / "new.md").exists())
+            self.assertEqual(gm.load_dir(Path(d))[1], [])
+            outside = Path(d).parent / f"{Path(d).name}-outside.md"
+            os.symlink(outside, Path(d) / "trap.md")                      # Codex round 6 (from v0.2)
+            with self.assertRaisesRegex(gm.MemoryError_, "link"):
+                gm.import_bundle(bundle(head.format("trap", "", "x")), Path(d))
+            self.assertFalse(outside.exists())
+            os.remove(Path(d) / "trap.md")
+            b_same = bundle(head.format("fresh", "", "Fresh."))
+            gm.import_bundle(b_same, Path(d))
+            os.chmod(Path(d) / "fresh.md", 0o444)                          # identical file: not rewritten
+            self.assertEqual(gm.import_bundle(b_same, Path(d)), ["fresh.md"])
+
+    def test_legacy_rename_never_overwrites_a_custom_field(self):
+        text = ("---\nid: tv\ntype: fact\nclassification: personal\nupdated: 2026-01-01\nsource: test\n"
+                "valid_until: warranty\nlegacy-valid_until: backup\n---\nHas a TV.\n")
+        items = [{"id": "tv", "text": text, "sha256": gm.entry_hash(gm.parse_entry(text))}]
+        [e] = gm.read_bundle({"format": "galo-relationship-memory/v0.2", "scope": "history", "entries": items,
+                              "digest": gm.bundle_digest(items, "history")})
+        self.assertEqual((e["meta"]["legacy-valid_until"], e["meta"]["legacy2-valid_until"]), ("backup", "warranty"))
+
+    def test_owner_time_zone_decides_the_day(self):
+        from datetime import datetime, timezone
+        instant = datetime(2026, 12, 9, 11, 0, tzinfo=timezone.utc)
+        self.assertEqual(gm.owner_today("Pacific/Kiritimati", instant), "2026-12-10")
+        self.assertEqual(gm.owner_today("Pacific/Pago_Pago", instant), "2026-12-09")
+        self.assertEqual(gm.owner_today("America/Sao_Paulo", datetime(2026, 12, 10, 2, 30, tzinfo=timezone.utc)),
+                         "2026-12-09")
+        with self.assertRaises(gm.MemoryError_):
+            gm.owner_today("Mars/Olympus")
+
+    def test_cli_tz_and_today(self):
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "walk", "Walks at 7 am.")
+            self.assertEqual(gm.main(["pack", d, "--tz", "America/Sao_Paulo"]), 0)
+            self.assertEqual(gm.main(["pack", d, "--today", "2026-02-30"]), 1)
+            self.assertEqual(gm.main(["pack", d, "--today", ""]), 1)
+
+
 class TestPack(unittest.TestCase):
 
     def test_pack_states_exception_and_clarification_rules(self):
