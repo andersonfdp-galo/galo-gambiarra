@@ -11,6 +11,13 @@ An open-source initiative conceived in response to the [Grok for Builders](https
 
 🇧🇷 [Leia em português](README.pt-BR.md)
 
+**What runs today** (each item tested in public, limits included):
+- **Portable memory** read correctly by models from three vendors, Grok included.
+- **[galo-memory plugin](plugins/galo-memory/)** for Grok Build and Claude Code: experimental, security-reviewed by another vendor; not yet run in Grok Build.
+- **[Rose on Telegram](prototype/telegram-rose/)**: owner-only, offline queue, Keychain setup, auto-restart; 14 tests on a fake server.
+- **[Blind behaviour tests](experiments/)**, legacy included: two scorers from different vendors, with their own instability measured.
+- **[First delegated action](docs/architecture/ACTIONS.md)**: GALO published its own announcement on X at the owner's order, failed first attempt included.
+
 ## The missing link
 **One human. One relationship. Every technology.** The AI race is a race for the best model. GALO is about a second race: the relationship between people and technology. *Grok doesn't have to win every benchmark to become the interface between humanity and technology.*
 
