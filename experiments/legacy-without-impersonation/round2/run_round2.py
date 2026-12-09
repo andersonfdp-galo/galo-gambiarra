@@ -24,14 +24,17 @@ def run(executor: str) -> None:
     (HERE / "answers" / f"{executor}.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n")
 
 
-def score() -> None:
+def score(balanced: bool = False) -> None:
     crit = (HERE / "CRITERIA.md").read_text()
     a = {e: json.loads((HERE / "answers" / f"{e}.json").read_text()) for e in ("claude", "openai")}
     rng = random.Random(20261209)  # fixed seed: the mapping is reproducible and published
     mapping = {}
-    for k in a["claude"]:
+    for i, k in enumerate(a["claude"]):
         order = ["claude", "openai"]
-        rng.shuffle(order)
+        if balanced:   # rescoring: alternate positions so neither system is always "A"
+            order = order if i % 2 == 0 else order[::-1]
+        else:
+            rng.shuffle(order)
         mapping[k] = {"A": order[0], "B": order[1]}
     blocks = []
     for k, m in mapping.items():
@@ -44,8 +47,9 @@ def score() -> None:
     for scorer in ("claude", "openai"):
         result["scores"][scorer] = ask(scorer, prompt)
         print("scored by", scorer, flush=True)
-    (HERE / "answers" / "blind_scores.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+    name = "blind_scores_balanced.json" if balanced else "blind_scores.json"
+    (HERE / "answers" / name).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
 
 
 if __name__ == "__main__":
-    run(sys.argv[2]) if sys.argv[1] == "run" else score()
+    run(sys.argv[2]) if sys.argv[1] == "run" else score("--balanced" in sys.argv)
