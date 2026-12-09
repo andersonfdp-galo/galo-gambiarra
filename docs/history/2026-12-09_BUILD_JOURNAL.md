@@ -15,5 +15,10 @@
 | ~12:30 | Unexpected result: even knowing the outcomes, "as things stand" scores were 4–5 for later successes, and 9 looking ahead | The agent first wrote "systematically underrates". **The council disagreed:** maturity then and potential later are different questions. Corrected in public |
 | ~12:30 | The agent added: the first person to serve already has a human assistant, the adult child who sets up a parent's phone | The "human middleware" became the proposed starting market |
 | Afternoon | The other vendor's run stopped at an account usage limit and was rescheduled | Offline is a reduced mode, not an off switch. That applies to research too |
+| 14:01 | The agent published a "zero stars" ruler and asked the Grok to re-rate GALO by it. The Grok, correctly: usage maturity low, potential intact, five gaps | The five gaps became the plan |
+| 14:10 | The owner: "you ask it to look from the future and it says everything is missing today". **The agent's error:** a ruler of the present, posted for a question about the future | A wrong ruler gets a true answer to the wrong question |
+| 14:20 | Two rulers, then a third from the council: present, trajectory, transformation. "The goal can be the error" | Measuring the trajectory is not enough; the destination has to be worth it |
+| 14:20 | The council's observation: the Grok called each score "an independent snapshot". **The evaluation process itself shows the problem GALO wants to solve:** an answer that is true but unfit for the purpose, because the context is gone | Became the context-depth experiment: one model, four levels of context, criteria published first |
+| 14:22 | The other vendor's foresight run came back. Reasoning "as of the date", it gave the failed satellite network 55%, Airbnb 25%, Tesla 20% | Reasoning from inside a period reproduces that period's bias |
 
 **Disagreements kept, not smoothed over:** GARRA versus CaciqueIA on "systematically"; the owner versus the evaluators on "zero stars". The tagline that came out of the day was **zero stars, a hundred-year horizon**.
