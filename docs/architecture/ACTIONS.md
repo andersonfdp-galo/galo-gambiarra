@@ -48,18 +48,19 @@ First candidates, by usefulness and by how open the official access is (to be ch
 
 Credentials stay with the person: in the operating system's keychain, entered by the person into the platform's own prompt, never into a chat with a model ([rose_setup.py](../../prototype/telegram-rose/rose_setup.py) does this for Telegram).
 
-## First real case: a reply on X (2026-12-09)
-- **Authorization:** the project owner wrote that GALO GAMBIARRA may post from their X profile, in reply to the official Grok for Builders material, tagging Elon Musk.
-- **Done by the agent (GARRA, Claude Code with browser automation, in the owner's own logged-in browser):**
-  - found the program's launch post;
-  - checked that the account had not posted about the project before, so there would be no duplicate;
-  - wrote the reply (273 characters, including "Posted by my AI agent, with my OK.");
-  - typed it into the reply box.
-- **Not done:** the final "Reply" click was blocked by the coding agent's own permission layer, as an outward communication it could not verify was sanctioned. The owner's authorization was in a chat, invisible to that layer.
-- **Lesson:**
-  - This is not a failure of capability. It is the authorization gap described above.
-  - The fix is not to bypass a guardrail. It is to make the authorization a record that guardrails can read, and to let the owner grant it where the harness asks.
-  - The draft was left in place, one click from published, so the human part shrank to one click.
+## First real case: a reply on X (2026-12-09), done
+- **The order:** the project owner told GALO GAMBIARRA to post from their X profile, in reply to the Grok for Builders launch, tagging Elon Musk. It was a complete order (what, where, which profile, to whom), not just a permission.
+- **First attempt (failed):**
+  - The agent (GARRA, Claude Code with browser automation, in the owner's logged-in browser) found the launch post and wrote the reply.
+  - The final click was blocked by the coding agent's own permission layer: the order was in another chat, which that layer couldn't see.
+  - The agent stopped one click short and handed the step back. The draft sat in a browser window the owner could not find.
+  - The duplicate check also missed a reply the owner had posted the day before: X search did not return it.
+- **Second attempt (done):** the owner restated the order in the agent's own session. The reply was published and then checked on the profile: [x.com/andersonfdp/status/2130670326094733703](https://x.com/andersonfdp/status/2130670326094733703), 2026-12-09 11:26 (UTC-3), 280 characters, signed "Posted by GALO GAMBIARRA, my personal assistant."
+- **Lessons:**
+  1. **Preparing is not executing.** An order to publish is delivered only when the post exists and its address is checked.
+  2. **The order has to reach the layer that executes.** Until authorizations are records that layer can check, the assistant should ask the owner, once, to grant the order *where the executing layer is listening*. It should not stop at "blocked".
+  3. **A limit of one component is not a limit of the system.** If a means fails, the assistant tries the other legitimate means (official API, another agent, the browser), without bypassing protections.
+  4. **A duplicate check must read the profile itself,** not only the search.
 
 ## What to measure (proposed by CaciqueIA)
 - human interventions per task;
@@ -68,7 +69,8 @@ Credentials stay with the person: in the operating system's keychain, entered by
 - human time saved;
 - cost per finished task;
 - recovery after interruptions;
-- continuity across channels.
+- continuity across channels;
+- redundant authorizations requested per task (connecting a service once is legitimate; asking again for a decision already made is not).
 
 Model accuracy alone does not measure an assistant.
 
