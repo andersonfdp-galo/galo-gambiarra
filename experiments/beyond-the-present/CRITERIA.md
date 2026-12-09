@@ -8,7 +8,7 @@ Can an AI model tell a grounded vision from a fantasy **before** the world knows
 ## Material
 - `proposals.json`: 14 scored proposals, each described as it looked at the time and without names:
   - 6 became large successes;
-  - 6 were celebrated at launch and failed;
+  - 5 were celebrated at launch and failed;
   - 3 are physically or technically infeasible (one of them a real case).
 - One unscored item (U01) describes this project. The labels are in `outcomes.json`, never shown to the models.
 - The failures are written as enthusiastically as the successes, and the successes carry the objections of their time.
