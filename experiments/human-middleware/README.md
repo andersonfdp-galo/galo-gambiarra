@@ -21,3 +21,12 @@
 3. The pause week does not leave P worse off than before Rose.
 
 **Failure is published too.**
+
+## First observed case: the project itself (2026-12-09)
+The council noted that during the build, the owner was the human middleware between the agents. GARRA (Claude Code), CaciqueIA (ChatGPT) and the Grok on X did not talk to each other. The owner carried every review and result by hand, about ten times in one day, and repeated an order the executing agent could not see.
+
+This is not a result: there was no design, no criteria and a single person. It is a reason to measure it:
+- **Handoffs per day** the owner makes between agents.
+- **Orders repeated** because the executor lacked context.
+
+The goal is to cut both without taking direction away from the owner. Context-depth also warns that **more context can blur facts**, so a handoff should carry pertinent context, not the whole memory.

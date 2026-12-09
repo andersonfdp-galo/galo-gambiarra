@@ -21,4 +21,8 @@
 | 14:20 | The council's observation: the Grok called each score "an independent snapshot". **The evaluation process itself shows the problem GALO wants to solve:** an answer that is true but unfit for the purpose, because the context is gone | Became the context-depth experiment: one model, four levels of context, criteria published first |
 | 14:22 | The other vendor's foresight run came back. Reasoning "as of the date", it gave the failed satellite network 55%, Airbnb 25%, Tesla 20% | Reasoning from inside a period reproduces that period's bias |
 
+| 16:42 | The council reviewed the whole day by its timestamps: from the first council package (09:22) to the public post (11:26) took 2 h 04 min; to the context-depth result, about 7 h | Speed of learning belongs inside the trajectory ruler, not in a fourth one |
+| 16:42 | The council: **the owner is still the human middleware of the assistant being built.** All day the owner carried knowledge between agents by copying and pasting | The first case for the human-middleware design is the project itself. Removing that duty, while keeping the owner's direction, is the next real leap |
+| 16:50 | The council found a timestamp that contradicted the timeline. Cause: chat-export times are UTC and were labelled as local time | Times read from tools need their time zone; corrected with an errata |
+
 **Disagreements kept, not smoothed over:** GARRA versus CaciqueIA on "systematically"; the owner versus the evaluators on "zero stars". The tagline that came out of the day was **zero stars, a hundred-year horizon**.
