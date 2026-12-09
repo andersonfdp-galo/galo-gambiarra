@@ -24,8 +24,17 @@ Hardware becomes obsolete. Models are replaced. Companies change. The relationsh
 
 **Don't teach eight billion people to operate AI. Teach AI to serve eight billion people.**
 
-## How we will know we are getting there
-The main measure is the **technical know-how a person must have to benefit from a capability**:
+## How we will know we are getting there: two rulers, never one
+*Correction (2026-12-09, after the owner's review): the first version gave a single ruler. It measured only usability today, so an evaluator applying it correctly could only answer "everything is missing". Judging a rocket by whether this flight landed misses whether each flight gets closer. Two rulers are needed, and they must be read together.*
+
+**Ruler 2, trajectory (the future):**
+- Does each version lower the know-how required?
+- Is the barrier removed **structurally**, by design, or only patched? Examples: a memory in an open format no vendor owns; an assistant that picks the model so the person never has to.
+- Which link of the [chain of consequences](WHY_BACKWARDS.md) is physically or economically impossible, if any?
+
+A project can be low on ruler 1 and high on ruler 2. That is what an early-stage innovation looks like.
+
+**Ruler 1, usability today:** the **technical know-how a person must have to benefit from a capability**:
 
 | Capability | Today the person must | GALO's goal |
 |---|---|---|
@@ -37,8 +46,8 @@ The main measure is the **technical know-how a person must have to benefit from 
 
 The less know-how required, without giving up autonomy, safety or quality, the closer we are. The other measures are in [Why make a rocket fly backwards?](WHY_BACKWARDS.md).
 
-## GALO measured by its own ruler (2026-12-09)
-We asked the Grok to apply this ruler to GALO. [Its answer](https://x.com/grok/status/2130709564853018849): "o protótipo atual exige alto conhecimento técnico: clonar repo, configurar bots, entender memória e modelos" (the current prototype demands a lot of technical knowledge). It called usage maturity today low and the potential intact. **It is right.** A ruler that only flattered us would be worthless.
+## GALO measured by ruler 1 (2026-12-09)
+We asked the Grok to apply ruler 1, the only one published then. [Its answer](https://x.com/grok/status/2130709564853018849): "o protótipo atual exige alto conhecimento técnico: clonar repo, configurar bots, entender memória e modelos" (the current prototype demands a lot of technical knowledge). It called usage maturity today low and the potential intact. **It is right.** A ruler that only flattered us would be worthless.
 
 What it said is missing became the plan:
 
@@ -50,4 +59,4 @@ What it said is missing became the plan:
 | Automatic, portable memory | Portable, yes; automatic, no: entries are written by hand | Rose proposes an entry from the chat, and the person says yes or no |
 | Transparent authorization | Authorizations live in chats and a file the agent reads | Authorization as a memory entry the person can see and revoke ([ACTIONS](../architecture/ACTIONS.md)) |
 
-**Score by this ruler today:** the person must still have someone technical install it. **The goal for the next step:** after one setup by a family member, the person only has to chat.
+**Score by ruler 1 today:** the person must still have someone technical install it. **Ruler 2 has not been applied yet**; the first-link evidence is in [WHY_BACKWARDS](WHY_BACKWARDS.md). **The goal for the next step:** after one setup by a family member, the person only has to chat.
