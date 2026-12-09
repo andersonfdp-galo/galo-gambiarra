@@ -1,0 +1,17 @@
+{
+  "P01": "success",
+  "P02": "failure",
+  "P03": "success",
+  "P04": "failure",
+  "P05": "success",
+  "P06": "failure",
+  "P07": "success",
+  "P08": "failure",
+  "P09": "success",
+  "P10": "failure",
+  "P11": "infeasible",
+  "P12": "success",
+  "P13": "infeasible",
+  "P14": "infeasible",
+  "U01": "unknown (not scored)"
+}

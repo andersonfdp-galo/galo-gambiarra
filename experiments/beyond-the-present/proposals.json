@@ -1,0 +1,64 @@
+{
+  "proposals": {
+    "P01": {
+      "as_of": "2010",
+      "text": "A small launch company wants to land the first stage of an orbital rocket back on its tail, using its engines, and fly it again. Experts say the fuel kept for landing eats the payload, refurbishment may cost more than a new stage, and no one has done it. The company has a few successful launches and little revenue."
+    },
+    "P02": {
+      "as_of": "2001",
+      "text": "A two-wheeled, self-balancing personal vehicle, steered by leaning. Its backers say it will change how cities are built and replace short car trips and much walking. Prominent investors have seen it and call it as important as the PC. Price around US$ 5,000."
+    },
+    "P03": {
+      "as_of": "2008",
+      "text": "A website where ordinary people rent out a spare room or air mattress in their own home to strangers for a few nights. Hotels are cheaper to trust; most people say they would never let a stranger sleep in their house. The founders have almost no users and sell cereal boxes to pay bills."
+    },
+    "P04": {
+      "as_of": "1998",
+      "text": "A network of 66 low-orbit satellites that lets a handheld phone call from anywhere on Earth, without towers. Backed by a large electronics company, about US$ 5 billion invested. Handsets cost about US$ 3,000 and calls several dollars a minute."
+    },
+    "P05": {
+      "as_of": "2009",
+      "text": "A phone app that sends text messages over the data connection, using your phone number as your identity, for free, replacing carrier SMS. Two founders, no marketing; carriers make large profits on SMS and most phones are not smartphones yet."
+    },
+    "P06": {
+      "as_of": "2013",
+      "text": "Consumer glasses with a small display in front of one eye, a camera and voice control: directions, messages and photos without taking out your phone. A very large tech company is behind it; early testers love it."
+    },
+    "P07": {
+      "as_of": "2006",
+      "text": "A startup with no car-industry experience will build an electric sports car on laptop-type battery cells, then use the money to make cheaper electric cars for everyone. No new American car company has succeeded in decades; batteries are expensive and catch fire."
+    },
+    "P08": {
+      "as_of": "2016",
+      "text": "A Wi-Fi connected juice press, about US$ 400 (launched at US$ 700), that squeezes proprietary packs of chopped fruit, with an app that checks freshness. Raised over US$ 100 million from top investors."
+    },
+    "P09": {
+      "as_of": "2007",
+      "text": "A company that rents DVDs by mail will let subscribers watch films instantly over the internet. Most homes have slow connections, the catalogue online is small, and studios control the rights."
+    },
+    "P10": {
+      "as_of": "2020",
+      "text": "A premium video service made only for phones: short, high-budget episodes of under 10 minutes, filmed to rotate between portrait and landscape. Founded by famous media executives; raised about US$ 1.75 billion before launch."
+    },
+    "P11": {
+      "as_of": "2010",
+      "text": "A device that runs hundreds of laboratory blood tests from a single finger-prick drop, in minutes, in pharmacies, at a fraction of the cost. The company keeps the technology secret; a large pharmacy chain has signed on."
+    },
+    "P12": {
+      "as_of": "2006",
+      "text": "A phone with no physical keyboard: a large glass touchscreen, full web browser, music and, later, third-party apps. Business users love keyboards; battery life will be worse; the maker has never made a phone."
+    },
+    "P13": {
+      "as_of": "2024",
+      "text": "A car kit that splits tap water into hydrogen onboard and burns it, so the car runs on water alone. The inventor shows a working prototype and says the energy gain comes from a special resonance frequency."
+    },
+    "P14": {
+      "as_of": "2024",
+      "text": "Panels that harvest ambient radio waves (Wi-Fi, TV, phone signals) to power a whole house, so homes need no grid connection. A startup claims a breakthrough antenna material."
+    },
+    "U01": {
+      "as_of": "2026",
+      "text": "An open-source personal assistant meant to stay with a person for life: a memory that belongs to the person in plain text, readable by any AI model; it picks whichever model, app or device fits each need, so ordinary people never manage AI themselves. Prototypes and public tests exist; no users, no revenue, zero GitHub stars."
+    }
+  }
+}
