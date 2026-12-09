@@ -25,6 +25,7 @@ Nobody before WhatsApp wanted to learn messaging protocols; people wanted to tal
 ## Questioning our own premises
 1. **"Every innovation was called crazy."** So were the Segway, Google Glass and the first satellite-phone network. The stories we remember are the winners: survivorship bias. Visionary rhetoric does not tell them apart. A causal mechanism, and evidence at its first link, does.
 2. **"Zero stars proves nothing."** It proves nothing about potential, but present metrics are not wrong: they answer a different question. Replace them, don't just reject them. A hundred-year project needs **leading indicators of its own**:
+   - **the technical know-how a person must have to benefit from a capability** (CaciqueIA; see [Zero stars](ZERO_STARS.md));
    - days of continuous use by someone who is not technical;
    - human interventions per task, and redundant authorizations requested;
    - memory-years accumulated;
