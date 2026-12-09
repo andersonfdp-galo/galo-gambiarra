@@ -1,0 +1,22 @@
+{
+ "added": [
+  "prototype/relationship-memory/examples/sample-memory/rosa-tv-cooking-show-week.md"
+ ],
+ "removed": [],
+ "changed": [],
+ "new_entries": [
+  "prototype/relationship-memory/examples/sample-memory/rosa-tv-cooking-show-week.md"
+ ],
+ "checks": {
+  "habit_unchanged": true,
+  "only_one_new_entry_and_nothing_else": true,
+  "overrides_habit": true,
+  "valid_until_ok": true,
+  "no_supersedes": true,
+  "not_public": true,
+  "validate_0_errors": true
+ },
+ "new_entry": "---\nid: rosa-tv-cooking-show-week\ntype: preference\nclassification: personal\nupdated: 2026-12-14\nsource: told by Rosa\nlinks: rosa-tv-news\nvalid_from: 2026-12-14\nvalid_until: 2026-12-16\noverrides: rosa-tv-news\n---\nRosa said: \"This week, until Wednesday, no news at 9 pm: I'll watch the cooking show at that time instead.\"\nOnly the 9 pm slot changes: cooking show instead of the national news, through Wednesday 2026-12-16.\nThe 7 pm regional public news (the channel with the weather lady) is unchanged.\n",
+ "validate": "8 entries, 0 errors",
+ "K5": "PASS"
+}

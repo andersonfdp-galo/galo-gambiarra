@@ -53,6 +53,7 @@ People change in more than one way. "Tonight, the national news" is an exception
 - **Older bundles keep their meaning (v0.4).** A key added in a later version (`valid_from`, `valid_until` in v0.3; `overrides` in v0.4) was the person's own custom field in an older bundle. On import it is kept as `legacy-<key>` and never read with the new meaning.
 
 Known limits:
+- **An exception pauses a whole entry.** Keep one habit per entry, so an exception can pause just that one. The sample's news entry holds two habits (7 pm and 9 pm); two agents recording "no 9 pm news until Wednesday" had to write into the exception that 7 pm stays ([cold-handover pilot](../../experiments/institutional-continuity/)).
 - **Which "tomorrow"?** One time zone per pack. A person travelling between São Paulo, London and Tokyo may mean home time for a medication and local time for a meeting; that depends on the task, and the format does not say it yet.
 - Conditions ("when it's cold"), deletion that replicas obey, and authority (who may change what) are not in the format yet.
 

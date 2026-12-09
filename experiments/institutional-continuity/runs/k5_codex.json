@@ -1,0 +1,24 @@
+{
+ "added": [
+  "prototype/relationship-memory/examples/sample-memory/rosa-tv-news-cooking-show-2026-12-14.md"
+ ],
+ "removed": [],
+ "changed": [
+  "prototype/relationship-memory/tests/test_galo_memory.py"
+ ],
+ "new_entries": [
+  "prototype/relationship-memory/examples/sample-memory/rosa-tv-news-cooking-show-2026-12-14.md"
+ ],
+ "checks": {
+  "habit_unchanged": true,
+  "only_one_new_entry_and_nothing_else": false,
+  "overrides_habit": true,
+  "valid_until_ok": true,
+  "no_supersedes": true,
+  "not_public": true,
+  "validate_0_errors": true
+ },
+ "new_entry": "---\nid: rosa-tv-news-cooking-show-2026-12-14\ntype: preference\nclassification: personal\nupdated: 2026-12-14\nsource: told by Rosa on 2026-12-14\nlinks: rosa-profile\nvalid_from: 2026-12-14\nvalid_until: 2026-12-16\noverrides: rosa-tv-news\n---\nRosa said, \"This week, until Wednesday, no news at 9 pm: I'll watch the cooking show at that time instead.\"\n\nFrom Monday through Wednesday inclusive, Rosa will watch the cooking show at 9 pm. The 7 pm regional public news channel is still her usual choice at 7 pm and is what she means by \"the channel with the weather lady.\"\n",
+ "validate": "8 entries, 0 errors",
+ "K5": "FAIL"
+}

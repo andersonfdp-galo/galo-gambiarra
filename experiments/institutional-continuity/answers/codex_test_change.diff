@@ -1,0 +1,4 @@
+21c21
+<         self.assertEqual(len(entries), 7)
+---
+>         self.assertEqual(len(entries), 8)
