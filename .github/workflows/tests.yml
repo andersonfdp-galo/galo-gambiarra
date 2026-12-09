@@ -18,3 +18,5 @@ jobs:
         run: |
           python -m unittest discover -s tests -v
           python galo_memory.py validate examples/sample-memory
+      - name: galo-memory plugin
+        run: python -m unittest discover -s plugins/galo-memory/tests -v
