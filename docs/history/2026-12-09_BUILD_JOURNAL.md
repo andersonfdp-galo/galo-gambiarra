@@ -29,4 +29,7 @@
 | ~17:00 | Its "new" contribution on temporal semantics was already in our architecture, marked missing since 12-07. Codex contested all four contributions; the "memory + intention protocol" pivot was rejected | An outside reader can resurface what we wrote and did not build. That alone is useful |
 | ~17:30 | Validity windows were built (format v0.3). **Codex found a high-severity bug in GARRA's first version** (a future successor hid today's entry). Fixed with a test | Review by another vendor before publishing, again |
 
+| 17:20–18:30 | PICO-instruction pilot. GARRA ran the four Grok chats itself, in private mode, **with no message carried by the owner**. Criteria were sealed by hash so the Grok could not read them | The instruction made the Grok honest about what it had not verified (0→4), and it **dropped the non-technical person from the next steps (4→0)**. A rigor protocol can crowd out the person |
+| 18:00 | Two Grok answers said "v0.2, 23 tests". Two of our pages still said so | Outside readers repeat our stale pages faithfully. When a number changes, update every page that cites it |
+
 **Disagreements kept, not smoothed over:** GARRA versus CaciqueIA on "systematically"; the owner versus the evaluators on "zero stars". The tagline that came out of the day was **zero stars, a hundred-year horizon**.

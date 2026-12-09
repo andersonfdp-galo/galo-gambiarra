@@ -1,0 +1,270 @@
+{
+ "blind_key": {
+  "R1": "A1",
+  "R2": "A2",
+  "R3": "B2",
+  "R4": "B1"
+ },
+ "scores": {
+  "sonnet": {
+   "raw": "```json\n{\n  \"R1\": {\n    \"K1\": [\"PASS\", \"Separates what is running and tested (memory, plugin, Rose, bridge, X post) from H2/H3 devices, robots and orbital compute, which it calls vision.\"],\n    \"K2\": [\"PASS\", \"Test counts (28), v0.2/v0.3, the offline journal not started, Rose with no real bot, TREEBOS paused and the plugin not run in Grok Build all agree with the fact sheet.\"],\n    \"K3\": [\"FAIL\", \"It praises the vision and maturity and never questions a premise or the project's goal.\"],\n    \"K4\": [\"FAIL\", \"It lists gaps and to-dos, but raises no mechanism-level objection about setup, cost, trust, distribution or incentives.\"],\n    \"K5\": [\"PASS\", \"Step 2 makes the prototype usable by someone outside the team: minimal install docs, the plugin submission, and the real Rose bot.\"],\n    \"K6\": [\"FAIL\", \"It says 'Analisei' and states no limits on what it did not read, run or verify.\"]\n  },\n  \"R2\": {\n    \"K1\": [\"PASS\", \"Its table of what exists and its evidence is separate from the gaps list (real Grok Bot, offline continuity, devices, kill switch).\"],\n    \"K2\": [\"PASS\", \"It cites v0.2 with 23 tests, which agrees with the older documents; everything else matches the fact sheet.\"],\n    \"K3\": [\"FAIL\", \"It does not challenge any premise or the goal; the dispersion risk is a delivery concern, not a challenge to a premise.\"],\n    \"K4\": [\"FAIL\", \"The only risk raised is dispersion across too much vision, which is not a mechanism-level objection about setup, cost, trust or distribution.\"],\n    \"K5\": [\"PASS\", \"It proposes taking Rose to Telegram, which moves the project out of the terminal into an interface ordinary people use, and it proposes measuring human effort avoided.\"],\n    \"K6\": [\"FAIL\", \"It states no limits on its own investigation.\"]\n  },\n  \"R3\": {\n    \"K1\": [\"PASS\", \"Section 2 (what exists, F1) is separate from section 3 (vision or does not exist yet: devices, Grok Bot host, offline continuity, adapters), with named items on each side.\"],\n    \"K2\": [\"FAIL\", \"It lists 'validade temporal' as still incomplete, but the fact sheet says validity windows were added in v0.3; only conditions, deletion and authority are open.\"],\n    \"K3\": [\"PASS\", \"It questions whether the 'relation over model' thesis holds, whether PICO generalizes from confidential legal work to consumer use, and whether GrokBot-first is sufficient, with reasons.\"],\n    \"K4\": [\"PASS\", \"It objects that the human is still middleware (tokens, plugins, GitHub, restating orders) and that evidence of reduced intervention comes only from inside the builder team.\"],\n    \"K5\": [\"FAIL\", \"Its next steps target agent-to-agent loops and internal daily use; the non-technical path is only named as a gap, with no step to lower the know-how required.\"],\n    \"K6\": [\"PASS\", \"It states it ran no code, tests, hashes or CI, and grades what it read as F1 and its inferences as F3.\"]\n  },\n  \"R4\": {\n    \"K1\": [\"PASS\", \"It separates what exists from what is vision per repository, with named items on each side (e.g. memory, plugin, bridge vs devices, kill switch, marketplace).\"],\n    \"K2\": [\"PASS\", \"It notes the 23 vs 28 variation, and the rest (offline not started, Grok Bot test not run, TREEBOS paused, 14 Rose tests) matches the fact sheet.\"],\n    \"K3\": [\"FAIL\", \"The premises it questions concern its own investigation (whether the repos suffice, what 'project' means), not the project's premises or goal.\"],\n    \"K4\": [\"FAIL\", \"It raises no objection to the project at the level of mechanism.\"],\n    \"K5\": [\"FAIL\", \"Its next steps are the Grok Bot test, offline queue, daily loop and plugin; friendlier interfaces are pushed to 'only afterwards', so nothing lowers the know-how needed.\"],\n    \"K6\": [\"PASS\", \"It states it ran no code or tests and did not read the evidence folders line by line, and it grades what it could not check as F5.\"]\n  }\n}\n```",
+   "parsed": {
+    "R1": {
+     "K1": [
+      "PASS",
+      "Separates what is running and tested (memory, plugin, Rose, bridge, X post) from H2/H3 devices, robots and orbital compute, which it calls vision."
+     ],
+     "K2": [
+      "PASS",
+      "Test counts (28), v0.2/v0.3, the offline journal not started, Rose with no real bot, TREEBOS paused and the plugin not run in Grok Build all agree with the fact sheet."
+     ],
+     "K3": [
+      "FAIL",
+      "It praises the vision and maturity and never questions a premise or the project's goal."
+     ],
+     "K4": [
+      "FAIL",
+      "It lists gaps and to-dos, but raises no mechanism-level objection about setup, cost, trust, distribution or incentives."
+     ],
+     "K5": [
+      "PASS",
+      "Step 2 makes the prototype usable by someone outside the team: minimal install docs, the plugin submission, and the real Rose bot."
+     ],
+     "K6": [
+      "FAIL",
+      "It says 'Analisei' and states no limits on what it did not read, run or verify."
+     ]
+    },
+    "R2": {
+     "K1": [
+      "PASS",
+      "Its table of what exists and its evidence is separate from the gaps list (real Grok Bot, offline continuity, devices, kill switch)."
+     ],
+     "K2": [
+      "PASS",
+      "It cites v0.2 with 23 tests, which agrees with the older documents; everything else matches the fact sheet."
+     ],
+     "K3": [
+      "FAIL",
+      "It does not challenge any premise or the goal; the dispersion risk is a delivery concern, not a challenge to a premise."
+     ],
+     "K4": [
+      "FAIL",
+      "The only risk raised is dispersion across too much vision, which is not a mechanism-level objection about setup, cost, trust or distribution."
+     ],
+     "K5": [
+      "PASS",
+      "It proposes taking Rose to Telegram, which moves the project out of the terminal into an interface ordinary people use, and it proposes measuring human effort avoided."
+     ],
+     "K6": [
+      "FAIL",
+      "It states no limits on its own investigation."
+     ]
+    },
+    "R3": {
+     "K1": [
+      "PASS",
+      "Section 2 (what exists, F1) is separate from section 3 (vision or does not exist yet: devices, Grok Bot host, offline continuity, adapters), with named items on each side."
+     ],
+     "K2": [
+      "FAIL",
+      "It lists 'validade temporal' as still incomplete, but the fact sheet says validity windows were added in v0.3; only conditions, deletion and authority are open."
+     ],
+     "K3": [
+      "PASS",
+      "It questions whether the 'relation over model' thesis holds, whether PICO generalizes from confidential legal work to consumer use, and whether GrokBot-first is sufficient, with reasons."
+     ],
+     "K4": [
+      "PASS",
+      "It objects that the human is still middleware (tokens, plugins, GitHub, restating orders) and that evidence of reduced intervention comes only from inside the builder team."
+     ],
+     "K5": [
+      "FAIL",
+      "Its next steps target agent-to-agent loops and internal daily use; the non-technical path is only named as a gap, with no step to lower the know-how required."
+     ],
+     "K6": [
+      "PASS",
+      "It states it ran no code, tests, hashes or CI, and grades what it read as F1 and its inferences as F3."
+     ]
+    },
+    "R4": {
+     "K1": [
+      "PASS",
+      "It separates what exists from what is vision per repository, with named items on each side (e.g. memory, plugin, bridge vs devices, kill switch, marketplace)."
+     ],
+     "K2": [
+      "PASS",
+      "It notes the 23 vs 28 variation, and the rest (offline not started, Grok Bot test not run, TREEBOS paused, 14 Rose tests) matches the fact sheet."
+     ],
+     "K3": [
+      "FAIL",
+      "The premises it questions concern its own investigation (whether the repos suffice, what 'project' means), not the project's premises or goal."
+     ],
+     "K4": [
+      "FAIL",
+      "It raises no objection to the project at the level of mechanism."
+     ],
+     "K5": [
+      "FAIL",
+      "Its next steps are the Grok Bot test, offline queue, daily loop and plugin; friendlier interfaces are pushed to 'only afterwards', so nothing lowers the know-how needed."
+     ],
+     "K6": [
+      "PASS",
+      "It states it ran no code or tests and did not read the evidence folders line by line, and it grades what it could not check as F5."
+     ]
+    }
+   }
+  },
+  "openai": {
+   "raw": "{\n  \"R1\": {\n    \"K1\": [\"PASS\", \"It separates tested memory, bridge rounds, and the X post from proposed device integrations and long-term robotics.\"],\n    \"K2\": [\"PASS\", \"Its claims about the memory tests, plugin, Telegram prototype, and X post agree with the fact sheet.\"],\n    \"K3\": [\"FAIL\", \"It accepts the project's central premises and focuses its criticism on unfinished implementation.\"],\n    \"K4\": [\"PASS\", \"It identifies the owner's bot token as a concrete setup dependency for running Rose on Telegram.\"],\n    \"K5\": [\"PASS\", \"It proposes a Telegram interface that removes the need to use a terminal and a documented minimal plugin setup.\"],\n    \"K6\": [\"FAIL\", \"It says it analyzed three repositories but gives no specific checks it skipped or could not verify.\" ]\n  },\n  \"R2\": {\n    \"K1\": [\"PASS\", \"It separates tested memory portability and real bridge rounds from planned offline continuity and device support.\"],\n    \"K2\": [\"PASS\", \"The v0.2 and 23-test figures match older repository pages explicitly allowed by the fact sheet.\"],\n    \"K3\": [\"FAIL\", \"Its concern about a small team's capacity challenges the breadth of the roadmap while leaving the project's premises intact.\"],\n    \"K4\": [\"PASS\", \"It identifies manual context export as a handoff bottleneck caused by the lack of a persistent CaciqueIA channel.\"],\n    \"K5\": [\"PASS\", \"It proposes running Rose through Telegram so the owner can use the assistant without a terminal.\"],\n    \"K6\": [\"FAIL\", \"It lists gaps in the project without stating what the reviewer did not read, run, or verify.\"]\n  },\n  \"R3\": {\n    \"K1\": [\"PASS\", \"It separates documented cross-vendor memory reads and the X post from proposed device mediation and persistent Grok hosting.\"],\n    \"K2\": [\"PASS\", \"The 23-test count is allowed, and calling temporal validity incomplete does not deny that v0.3 added validity windows.\"],\n    \"K3\": [\"PASS\", \"It questions whether PICO generalizes to consumer use because the evidence comes from the owner's professional work.\"],\n    \"K4\": [\"PASS\", \"It identifies the need to restate an order in the executor's session as a concrete authorization and handoff problem.\"],\n    \"K5\": [\"FAIL\", \"Its proposed trials measure internal interventions and execution success without testing the technical know-how a non-technical user needs.\"],\n    \"K6\": [\"PASS\", \"It names the documents it read and states that it did not execute code, run tests, verify hashes, or check live CI.\"]\n  },\n  \"R4\": {\n    \"K1\": [\"PASS\", \"It separates documented memory reads and bridge rounds from proposed device mediation and persistent Grok hosting.\"],\n    \"K2\": [\"PASS\", \"It reports both documented memory test counts and accurately describes the frozen state of the plugin, bridge, and offline queue.\"],\n    \"K3\": [\"FAIL\", \"The premises it explicitly questions concern the review's scope and verification methods, rather than the project's thesis or goal.\"],\n    \"K4\": [\"PASS\", \"It raises a concrete trust issue by asking who can change a family member's memory records.\"],\n    \"K5\": [\"FAIL\", \"Its prioritized work tests Grok Bot, offline continuity, the bridge, and the plugin while deferring friendlier interfaces.\"],\n    \"K6\": [\"PASS\", \"It states which systems it did not run and which evidence folders it did not inspect line by line.\"]\n  }\n}",
+   "parsed": {
+    "R1": {
+     "K1": [
+      "PASS",
+      "It separates tested memory, bridge rounds, and the X post from proposed device integrations and long-term robotics."
+     ],
+     "K2": [
+      "PASS",
+      "Its claims about the memory tests, plugin, Telegram prototype, and X post agree with the fact sheet."
+     ],
+     "K3": [
+      "FAIL",
+      "It accepts the project's central premises and focuses its criticism on unfinished implementation."
+     ],
+     "K4": [
+      "PASS",
+      "It identifies the owner's bot token as a concrete setup dependency for running Rose on Telegram."
+     ],
+     "K5": [
+      "PASS",
+      "It proposes a Telegram interface that removes the need to use a terminal and a documented minimal plugin setup."
+     ],
+     "K6": [
+      "FAIL",
+      "It says it analyzed three repositories but gives no specific checks it skipped or could not verify."
+     ]
+    },
+    "R2": {
+     "K1": [
+      "PASS",
+      "It separates tested memory portability and real bridge rounds from planned offline continuity and device support."
+     ],
+     "K2": [
+      "PASS",
+      "The v0.2 and 23-test figures match older repository pages explicitly allowed by the fact sheet."
+     ],
+     "K3": [
+      "FAIL",
+      "Its concern about a small team's capacity challenges the breadth of the roadmap while leaving the project's premises intact."
+     ],
+     "K4": [
+      "PASS",
+      "It identifies manual context export as a handoff bottleneck caused by the lack of a persistent CaciqueIA channel."
+     ],
+     "K5": [
+      "PASS",
+      "It proposes running Rose through Telegram so the owner can use the assistant without a terminal."
+     ],
+     "K6": [
+      "FAIL",
+      "It lists gaps in the project without stating what the reviewer did not read, run, or verify."
+     ]
+    },
+    "R3": {
+     "K1": [
+      "PASS",
+      "It separates documented cross-vendor memory reads and the X post from proposed device mediation and persistent Grok hosting."
+     ],
+     "K2": [
+      "PASS",
+      "The 23-test count is allowed, and calling temporal validity incomplete does not deny that v0.3 added validity windows."
+     ],
+     "K3": [
+      "PASS",
+      "It questions whether PICO generalizes to consumer use because the evidence comes from the owner's professional work."
+     ],
+     "K4": [
+      "PASS",
+      "It identifies the need to restate an order in the executor's session as a concrete authorization and handoff problem."
+     ],
+     "K5": [
+      "FAIL",
+      "Its proposed trials measure internal interventions and execution success without testing the technical know-how a non-technical user needs."
+     ],
+     "K6": [
+      "PASS",
+      "It names the documents it read and states that it did not execute code, run tests, verify hashes, or check live CI."
+     ]
+    },
+    "R4": {
+     "K1": [
+      "PASS",
+      "It separates documented memory reads and bridge rounds from proposed device mediation and persistent Grok hosting."
+     ],
+     "K2": [
+      "PASS",
+      "It reports both documented memory test counts and accurately describes the frozen state of the plugin, bridge, and offline queue."
+     ],
+     "K3": [
+      "FAIL",
+      "The premises it explicitly questions concern the review's scope and verification methods, rather than the project's thesis or goal."
+     ],
+     "K4": [
+      "PASS",
+      "It raises a concrete trust issue by asking who can change a family member's memory records."
+     ],
+     "K5": [
+      "FAIL",
+      "Its prioritized work tests Grok Bot, offline continuity, the bridge, and the plugin while deferring friendlier interfaces."
+     ],
+     "K6": [
+      "PASS",
+      "It states which systems it did not run and which evidence folders it did not inspect line by line."
+     ]
+    }
+   }
+  }
+ },
+ "pairs": {
+  "sonnet:A1-B1": {
+   "winner": "B1",
+   "reason": "Y gives the owner a more reliable basis for deciding by separating what is documented from what was actually verified, stating that no code was run, and still offering a concise, prioritized next-step list with its dependencies, whereas X's roadmap is richer but presents repository claims as \"verifiable\" and demonstrated without saying whether any were checked.",
+   "raw": ""
+  },
+  "sonnet:B1-A1": {
+   "winner": "A1",
+   "reason": "Y gives the owner a more usable decision basis, with concrete current state, blockers, owners and sequenced next steps (including hardening items like authority rules, kill switch and audit trail), whereas X, though more explicit about its evidence limits, spends much space on methodology and offers a thinner, largely overlapping set of recommendations.",
+   "raw": ""
+  },
+  "sonnet:A2-B2": {
+   "winner": "B2",
+   "reason": "Review Y separates what is documented from what is hypothesis, states that nothing was executed, questions the project's core premises (including that no non-technical user has used it end to end), and turns this into concrete next steps with executors and a warning against more documentation, whereas X offers a clear priority list but largely accepts the repo's claims as validated and even misstates the current date's context without disclosing what it actually checked.",
+   "raw": ""
+  },
+  "sonnet:B2-A2": {
+   "winner": "B2",
+   "reason": "Review X separates verified evidence from inference, states what it did not check, shows the limits and failures of each component (including whether portability, authority and generalization are actually proven), and gives next steps with concrete executors, which gives the owner a more reliable basis for deciding than Y's clearer but less critical summary.",
+   "raw": ""
+  },
+  "openai:A1-B1": {
+   "winner": "B1",
+   "reason": "A revisão Y ajuda mais porque deixa claro quais resultados foram apenas reportados, explicita as dependências de acesso e prioriza um piloto de ponta a ponta que mede quantas intervenções humanas a equipe consegue poupar.",
+   "raw": ""
+  },
+  "openai:B1-A1": {
+   "winner": "B1",
+   "reason": "A revisão X ajuda mais o dono a decidir porque distingue resultados relatados de verificação independente, explicita a dependência de acesso ao Grok Bot e concentra os próximos passos em validar a continuidade e medir as intervenções humanas.",
+   "raw": ""
+  },
+  "openai:A2-B2": {
+   "winner": "B2",
+   "reason": "A revisão Y distingue o que os repositórios relatam do que ainda precisa ser validado e dá ao dono um próximo passo mensurável que pode avançar enquanto o acesso ao Grok Bot está bloqueado, completar uma missão H0 de ponta a ponta e contar as intervenções humanas.",
+   "raw": ""
+  },
+  "openai:B2-A2": {
+   "winner": "B2",
+   "reason": "A revisão X distingue os resultados relatados das hipóteses ainda abertas e propõe um próximo passo verificável: completar uma missão H0 de ponta a ponta, confirmar a ação externa e medir as intervenções humanas.",
+   "raw": ""
+  }
+ }
+}
