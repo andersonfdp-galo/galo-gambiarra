@@ -19,6 +19,7 @@ LEVELS = {
 }
 RUNS = 2
 SEED = 20261209
+FROZEN = "26f9e4f"   # contexts are read from this commit, so later doc edits cannot leak in
 
 
 def claude(model, prompt):
@@ -37,7 +38,10 @@ def codex(prompt):
 
 
 def context(level):
-    return "\n\n".join(f"===== FILE: {f} =====\n{(ROOT / f).read_text()}" for f in LEVELS[level])
+    def show(f):
+        return subprocess.run(["git", "-C", str(ROOT), "show", f"{FROZEN}:{f}"], check=True,
+                              capture_output=True, text=True).stdout
+    return "\n\n".join(f"===== FILE: {f} =====\n{show(f)}" for f in LEVELS[level])
 
 
 def answer():
