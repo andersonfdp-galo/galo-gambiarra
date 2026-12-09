@@ -12,7 +12,7 @@
 | Agent told to read through the pack, not open files | **Instruction in the skill.** Observed working after one fix ([evidence](EVIDENCE.md)) |
 | Agent **unable** to open a restricted file | **Not provided.** Any tool with access to the folder can read it. For real isolation, keep restricted entries outside the agent's reach (another folder or device), or deny file access in the agent's own permission settings |
 | Export: history vs. hand-off | `export` keeps the full history, revoked entries included. `export --current` hands over only what is true now. Neither erases anything |
-- **Format:** [`galo-relationship-memory/v0.2`](../../prototype/relationship-memory/FORMAT.md). `scripts/galo_memory.py` is the same file as the [prototype](../../prototype/relationship-memory/), and a test keeps the two identical.
+- **Format:** [`galo-relationship-memory/v0.3`](../../prototype/relationship-memory/FORMAT.md). `scripts/galo_memory.py` is the same file as the [prototype](../../prototype/relationship-memory/), and a test keeps the two identical. Version 0.2.0 adds validity windows (`valid_from`, `valid_until`). The prepared marketplace submission is pinned to commit `de1ffbe` (version 0.1.0, format v0.2), the version that passed the independent review and the marketplace scripts.
 - **Evidence for the rules:** [experiments](../../experiments/README.md), with criteria published before each run and the raw answers.
 
 ## Try it
