@@ -35,14 +35,17 @@ Each adapter declares what it can do and how hard each action is to undo:
 | Reversible | Draft a post, add a calendar hold, set a light | Act, then tell |
 | External or irreversible | Publish, send, pay, call | Only with a covering authorization; verify and keep evidence |
 
-First candidates, by usefulness and by how open the official access is (to be checked against each platform's current terms before building):
+First candidates, by usefulness and by how open the access is (to be checked against each platform's current terms before building). An API is one path, not the goal: the question is whether the person's need can be met, through the official API, the person's own device or browser, another assistant, or what the person simply tells GALO. Each path is judged on four counts (CaciqueIA): **technical** (can it be done?), **economic** (can it serve millions at that cost?), **legal** (is the access permitted?) and **human** (can the person use it without effort?).
 
-| Adapter | Official path | State |
+| Adapter | Paths | State (checked 2026-12-09) |
 |---|---|---|
-| Telegram (chat) | Bot API | **Prototype** ([telegram-rose](../../prototype/telegram-rose/)) |
+| Telegram (chat) | Bot API, free | **Prototype** ([telegram-rose](../../prototype/telegram-rose/)) |
 | X (read, post) | X API with the owner's app and OAuth; or the owner's own logged-in browser | **First real case, below** |
 | E-mail, calendar | Provider APIs with OAuth | Research |
-| WhatsApp | Business Cloud API (business accounts); personal accounts have no official bot access | Research |
+| WhatsApp, as the assistant's own contact | Business Cloud API. Meta barred general-purpose AI assistants from it in October 2025; Brazil's competition authority kept a preventive order against that ban on 2026-03-04 ([CADE](https://www.gov.br/cade/pt-br/assuntos/noticias/tribunal-do-cade-mantem-medida-preventiva-sobre-novos-termos-de-uso-do-whatsapp)), and the EU ordered access restored in June 2026. Open by regulators' orders, and possibly with a per-message fee (not yet confirmed at the source) | Research. Telegram stays first: the channel must not cost more than the intelligence |
+| WhatsApp, the person's own chats | No official access for an assistant to read and triage them | Closed, except what the person forwards or what stays on their own device |
+| Car maintenance | Connected cars: Smartcar reports oil life with the owner's consent (API v3; v2.0 retired 2026-12-01; coverage in Brazil not confirmed). Any car: the owner says "I changed the oil today at 82,000 km", or sends a photo of the dashboard or the workshop receipt; GALO records it and follows the interval | Research. The second path serves a 1975 car as well as a new one; what it lacks is a **reminder at the right time**, which needs the action queue (not built yet) |
+| TV and streaming | Smart-home APIs (Google Home, Matter) turn devices on and off. No public Netflix API; on Android TV, community-tested app links open a specific title (behavior varies by device; developer mode needed) | Research |
 | Phone calls | Telephony APIs (a number owned by the person) | Research |
 | Alexa and home devices | Smart-home and skill APIs | Research |
 
