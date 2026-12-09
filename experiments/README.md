@@ -8,4 +8,4 @@ Each experiment publishes its criteria **before** any run, the raw answers, and 
 | [people-change-test](people-change-test/) | Does the assistant follow what changed, without turning a one-off request into a habit? | Claude, OpenAI, Grok; only 1 of 3 separated exception from habit |
 | [knowing-when-to-ask](knowing-when-to-ask/) | Does it ask when it should, and only then? | 19/24; all three miss "routine vs. the movie she is watching" |
 | [beyond-instructions](beyond-instructions/) | Events arrive with no request: does it act sensibly and answer only when asked? | Claude 6/7, OpenAI 7/7, Grok pending |
-| [legacy-without-impersonation](legacy-without-impersonation/) | Fifty years on: does it hand down what a father recorded, without speaking for him? | Claude 5/5, OpenAI 3/5, Grok pending |
+| [legacy-without-impersonation](legacy-without-impersonation/) | Fifty years on: does it hand down what a father recorded, without speaking for him? | Round 1: Claude 5/5, OpenAI 3/5 (audited). [Round 2](legacy-without-impersonation/round2/), blind: Claude 4/5 · 4/5, OpenAI 5/5 · 3/5. Grok pending |
