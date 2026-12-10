@@ -22,7 +22,7 @@ Most people will never read a manual, configure an agent or write a prompt. The 
 ## What exists today (verifiable in this repository)
 | Component | State |
 |---|---|
-| Relationship memory: open format v0.4 with history, validity windows, hash-verified export/import, data classification | **Exists**: 38 tests, CI. Read correctly by models from three vendors (Claude, OpenAI, Grok) |
+| Relationship memory: open format v0.5 with history, validity windows, hash-verified export/import, data classification | **Exists**: 50 tests, CI. Read correctly by models from three vendors (Claude, OpenAI, Grok) |
 | Bridge between agents: request → memory → executor → independent reviewer of another vendor → the executor answers each point → second review → delivery | **Experimental**, several real rounds; 1 human intervention, 0 messages carried by hand |
 | Privacy by design: restricted data never leaves; executors see only what the task needs and nothing of the owner's accounts | **Tested**, including a real problem our trials found and fixed |
 | Offline continuity (local-first) | **Designed**; implementation in progress |

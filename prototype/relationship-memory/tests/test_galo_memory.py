@@ -90,9 +90,9 @@ class TestBundle(unittest.TestCase):
                 gm.import_bundle(b, Path(d))
 
 
-def _entry(d, eid, body, **extra):
+def _entry(d, eid, body, classification="personal", **extra):
     meta = "".join(f"{k}: {v}\n" for k, v in extra.items())
-    (Path(d) / f"{eid}.md").write_text(f"---\nid: {eid}\ntype: preference\nclassification: personal\n"
+    (Path(d) / f"{eid}.md").write_text(f"---\nid: {eid}\ntype: preference\nclassification: {classification}\n"
                                       f"updated: 2026-12-07\nsource: test\n{meta}---\n{body}\n", encoding="utf-8")
 
 
@@ -474,12 +474,187 @@ COUNT_CITED = {
     "prototype/relationship-memory/FORMAT.md": r"(\d+) unit tests",
     "prototype/relationship-memory/README.md": r"(?:# |\| )(\d+)(?: tests|/\d+ pass)",
     "prototype/README.md": r"(\d+) tests pass",
-    "EXECUTIVE_SUMMARY.md": r"v0\.4[^\n]*?(\d+) tests",
-    "roadmap/ROADMAP.md": r"v0\.4[^\n]*?(\d+) tests",
-    "docs/architecture/ARCHITECTURE.md": r"v0\.4[^\n]*?(\d+) tests",
+    "EXECUTIVE_SUMMARY.md": r"v0\.5[^\n]*?(\d+) tests",
+    "roadmap/ROADMAP.md": r"v0\.5[^\n]*?(\d+) tests",
+    "docs/architecture/ARCHITECTURE.md": r"v0\.5[^\n]*?(\d+) tests",
     "plugins/galo-memory/README.md": r"memory tool's (\d+)",
     "docs/index.html": r"(\d+) tests, CI; read correctly",
 }
+
+
+class TestV05Holds(unittest.TestCase):
+    """v0.5: a pause with no end date that only the person releases (OMP issue #102, comments of 2026-12-10)."""
+
+    def test_open_hold_pauses_the_habit_until_the_person_releases_it(self):
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "walk", "Walks at 7 am.")
+            _entry(d, "knee", "No walks until the doctor clears it.", overrides="walk",
+                   hold="awaiting-approval", valid_from="2026-12-10")
+            entries, errs = gm.load_dir(Path(d))
+            self.assertEqual(errs, [])
+            for today in ("2026-12-10", "2027-06-01"):  # no date ends it
+                pack = gm.make_pack(entries, "generic", today=today)
+                self.assertIn("### knee (preference, updated 2026-12-07, overrides walk, on hold until the person approves", pack)
+                self.assertIn("### walk (preference, updated 2026-12-07, paused by knee until the person approves", pack)
+            self.assertNotIn("paused", gm.make_pack(entries, "generic", today="2026-12-09").rsplit("MEMORY-START", 1)[1])
+
+    def test_release_by_the_person_brings_the_habit_back(self):
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "walk", "Walks at 7 am.")
+            # released: the person removed the hold and set the last day of the pause
+            _entry(d, "knee", "No walks until the doctor clears it.", overrides="walk",
+                   valid_from="2026-12-10", valid_until="2026-12-15")
+            entries, errs = gm.load_dir(Path(d))
+            self.assertEqual(errs, [])
+            after = gm.make_pack(entries, "generic", today="2026-12-16").rsplit("MEMORY-START", 1)[1]
+            self.assertIn("### walk (preference", after)
+            self.assertNotIn("paused", after)
+            self.assertNotIn("### knee", after)
+
+    def test_a_hold_blocks_later_exceptions_but_not_earlier_ones(self):
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "walk", "Walks at 7 am.")
+            _entry(d, "rain", "No walk, rain.", overrides="walk", valid_from="2026-12-01", valid_until="2026-12-02")
+            _entry(d, "knee", "No walks until cleared.", overrides="walk", hold="awaiting-approval", valid_from="2026-12-10")
+            _entry(d, "trip", "Away.", overrides="walk", valid_from="2027-01-05", valid_until="2027-01-09")
+            _, errs = gm.load_dir(Path(d))
+            self.assertEqual([e.split(":")[0] for e in errs if "overlaps" in e], ["trip"])
+
+    def test_bad_holds_are_errors(self):
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "walk", "Walks at 7 am.")
+            _entry(d, "h1", "x", hold="awaiting-approval")                                   # pauses nothing
+            _entry(d, "h2", "y", overrides="walk", hold="forever", valid_from="2026-12-01")    # unknown kind
+            _entry(d, "h3", "z", overrides="walk", hold="awaiting-approval", valid_until="2026-12-20")
+            text = " ".join(gm.load_dir(Path(d))[1])
+            for needle in ("hold needs overrides", "hold must be one of", "a hold has no valid_until"):
+                self.assertIn(needle, text)
+
+    def test_released_or_replaced_holds_stop_blocking(self):
+        """Codex review of v0.5: a revoked hold, or one replaced from a date, no longer blocks later days."""
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "walk", "Walks at 7 am.")
+            _entry(d, "knee", "No walks until cleared.", overrides="walk", hold="awaiting-approval",
+                   valid_from="2026-12-10", status="revoked")
+            _entry(d, "trip", "Away.", overrides="walk", valid_from="2027-01-05", valid_until="2027-01-09")
+            _entry(d, "back", "No walks, back pain.", overrides="walk", hold="awaiting-approval", valid_from="2027-02-01")
+            _entry(d, "back-2", "No walks, physio until cleared.", overrides="walk", hold="awaiting-approval",
+                   valid_from="2027-03-01", supersedes="back")
+            _entry(d, "habit-2", "Walks at 6 am.")
+            _entry(d, "wrong", "x", overrides="habit-2", hold="awaiting-approval", supersedes="walk")
+            _, errs = gm.load_dir(Path(d))
+            self.assertEqual([e for e in errs if "overlaps" in e], [])
+            self.assertEqual([e.split(":")[0] for e in errs], ["wrong"])  # back-2 replacing back is fine
+            self.assertIn("only supersede another exception to the same habit", errs[0])
+
+    def test_a_hold_cannot_replace_its_habit_and_blank_hold_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "walk", "Walks at 7 am.")
+            _entry(d, "h", "x", overrides="walk", hold="awaiting-approval", supersedes="walk")
+            _entry(d, "b", "y", overrides="walk", hold="", valid_until="2026-12-20")
+            text = " ".join(gm.load_dir(Path(d))[1])
+            self.assertIn("cannot supersede its habit", text)
+            self.assertIn("hold must be one of", text)
+
+    def test_privacy_filters_keep_holds_consistent(self):
+        """A public hold on a restricted habit exports cleanly; a restricted hold still pauses a public habit."""
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "meds", "Takes a pill at 8 am.", classification="restricted")
+            _entry(d, "pause-meds", "Pill paused until the doctor says.", overrides="meds", hold="awaiting-approval")
+            entries, errs = gm.load_dir(Path(d))
+            self.assertEqual(errs, [])
+            for current_only in (False, True):
+                b = gm.export_bundle(entries, current_only=current_only, today="2026-12-10")
+                [e] = gm.read_bundle(b)
+                self.assertNotIn("hold", e["meta"])
+                self.assertNotIn("overrides", e["meta"])
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "walk", "Walks at 7 am.")
+            _entry(d, "surgery", "No walks until the surgeon clears it.", overrides="walk",
+                   hold="awaiting-approval", classification="restricted")
+            entries, errs = gm.load_dir(Path(d))
+            self.assertEqual(errs, [])
+            pack = gm.make_pack(entries, "generic", today="2026-12-10")
+            body = pack.rsplit("MEMORY-START", 1)[1]
+            self.assertNotIn("### walk", body)        # the paused habit is left out, not shown as active
+            self.assertNotIn("surgeon", pack)
+            self.assertNotIn("surgery", pack)
+            b = gm.export_bundle(entries, current_only=True, today="2026-12-10")
+            self.assertEqual(b["entries"], [])
+
+    def test_withheld_successor_keeps_the_cutoff(self):
+        """Codex round 2: a public hold replaced in February by a restricted entry, and a public March exception."""
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "walk", "Walks at 7 am.")
+            _entry(d, "hold-1", "No walks until cleared.", overrides="walk", hold="awaiting-approval", valid_from="2027-01-01")
+            _entry(d, "cleared", "Private medical note.", valid_from="2027-02-01",
+                   supersedes="hold-1", classification="restricted")
+            _entry(d, "trip", "Away.", overrides="walk", valid_from="2027-03-01", valid_until="2027-03-05")
+            entries, errs = gm.load_dir(Path(d))
+            self.assertEqual(errs, [])
+            b = gm.export_bundle(entries)
+            got = {e["meta"]["id"]: e["meta"] for e in gm.read_bundle(b)}
+            self.assertEqual(got["hold-1"]["valid_until"], "2027-01-31")
+            self.assertNotIn("hold", got["hold-1"])
+            self.assertNotIn("cleared", got)
+
+    def test_successor_from_the_first_day_does_not_crash(self):
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "walk", "Walks at 7 am.")
+            _entry(d, "a", "x", overrides="walk", valid_from="0001-01-01", valid_until="0001-01-05")
+            _entry(d, "b", "y", overrides="walk", valid_from="0001-01-01", valid_until="0001-01-02", supersedes="a")
+            _, errs = gm.load_dir(Path(d))
+            self.assertFalse(any("overlaps" in e for e in errs))
+
+    def test_release_of_a_replacement_hold_and_chains_with_withheld_successors(self):
+        """Codex round 3: releasing a hold that replaced another stays valid; exports of chains always load."""
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "walk", "Walks at 7 am.")
+            _entry(d, "a", "No walks.", overrides="walk", hold="awaiting-approval", valid_from="2027-01-01")
+            _entry(d, "b", "No walks, physio.", overrides="walk", valid_from="2027-02-01", valid_until="2027-02-10",
+                   supersedes="a")                                   # b was a hold, released by giving it an end
+            _entry(d, "trip", "Away.", overrides="walk", valid_from="2027-03-01", valid_until="2027-03-05")
+            entries, errs = gm.load_dir(Path(d))
+            self.assertEqual(errs, [])
+        for undated in (True, False):
+            with tempfile.TemporaryDirectory() as d:
+                _entry(d, "walk", "Walks at 7 am.")
+                _entry(d, "a", "No walks.", overrides="walk", hold="awaiting-approval", valid_from="2027-01-01")
+                _entry(d, "b", "No walks, physio.", overrides="walk", hold="awaiting-approval",
+                       valid_from="2027-02-01", supersedes="a")
+                extra = {} if undated else {"valid_from": "2027-01-15"}  # before b starts: b's window is empty
+                _entry(d, "c", "Private note.", supersedes="b", classification="restricted", **extra)
+                _entry(d, "trip", "Away.", overrides="walk", valid_from="2027-03-01", valid_until="2027-03-05")
+                entries, errs = gm.load_dir(Path(d))
+                self.assertEqual(errs, [])
+                got = {e["meta"]["id"]: e["meta"] for e in gm.read_bundle(gm.export_bundle(entries))}
+                self.assertNotIn("c", got)
+                self.assertNotIn("b", got)
+                self.assertEqual(got["a"]["valid_until"], "2027-01-31")  # a ended when b started
+                self.assertIn("trip", got)
+
+    def test_cutoff_survives_when_habit_and_successor_are_both_withheld(self):
+        """Codex round 4: a public hold whose habit and successor are restricted still ends when the successor starts."""
+        with tempfile.TemporaryDirectory() as d:
+            _entry(d, "meds", "Takes a pill at 8 am.", classification="restricted")
+            _entry(d, "pause", "Pill paused until the doctor says.", overrides="meds", hold="awaiting-approval",
+                   valid_from="2027-01-01")
+            _entry(d, "note", "Private.", supersedes="pause", valid_from="2027-02-01", classification="restricted")
+            entries, errs = gm.load_dir(Path(d))
+            self.assertEqual(errs, [])
+            [e] = gm.read_bundle(gm.export_bundle(entries))
+            self.assertEqual(e["meta"]["valid_until"], "2027-01-31")
+            self.assertNotIn("overrides", e["meta"])
+
+    def test_a_v04_bundle_keeps_its_own_hold_field(self):
+        text = ("---\nid: garden\ntype: fact\nclassification: personal\nupdated: 2026-01-01\n"
+                "source: test\nhold: awaiting-approval\n---\nKeeps a garden.\n")
+        items = [{"id": "garden", "text": text, "sha256": gm.entry_hash(gm.parse_entry(text))}]
+        b = {"format": "galo-relationship-memory/v0.4", "scope": "history", "entries": items,
+             "digest": gm.bundle_digest(items, "history")}
+        [e] = gm.read_bundle(b)
+        self.assertEqual(e["meta"]["legacy-hold"], "awaiting-approval")
+        self.assertNotIn("hold", e["meta"])
 
 
 @unittest.skipUnless((REPO / "EXECUTIVE_SUMMARY.md").is_file(), "outside the full repository")

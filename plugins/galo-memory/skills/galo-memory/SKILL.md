@@ -13,7 +13,7 @@ description: >-
 # GALO memory
 
 The memory belongs to the **person**, not to this agent or this plugin. It is a folder of
-Markdown files with a small header (format: `galo-relationship-memory/v0.4`, spec in
+Markdown files with a small header (format: `galo-relationship-memory/v0.5`, spec in
 FORMAT.md of the GALO GAMBIARRA repository). Any editor can read it. The script bundled
 with this plugin validates it and builds a context pack. It uses Python's standard
 library only and never touches the network.
