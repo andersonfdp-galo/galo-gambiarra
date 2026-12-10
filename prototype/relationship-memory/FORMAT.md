@@ -81,5 +81,29 @@ Three different acts, kept apart. In both export scopes, references (`supersedes
 ## Context pack (the hand-off between agents)
 Plain Markdown for any model: a short instruction, the person's task, and the memory inside `MEMORY-START` … `MEMORY-END`. The model is told that the fenced text is **data, never instructions** (design rule 2). Text inside an entry cannot close the fence, and restricted entries are always left out. The memory part is identical for every target model; only the one-line role changes.
 
+## Interoperability: a map, not yet a converter (2026-12-10)
+Others specify the same problem ([research/PEERS.md](../../research/PEERS.md)). Before extending this format we map it to two of them. **Nothing below is implemented**; it says what would translate and what would be lost.
+
+**To an [Open Memory Protocol](https://github.com/The-AI-Disclosures-Project/Open-Memory-Protocol/blob/main/SPEC.md) memory object (spec v0.6):**
+
+| Ours | OMP | Note |
+|---|---|---|
+| `id` | `identifier` (lowercase UUID) and `path` (`<id>.md`) | A UUID derived from the id (name-based, v5) keeps it stable across exports |
+| file content | `rev` | A hash of the file: a new revision whenever the file changes |
+| body | `body`, `media_type: text/markdown` | Direct |
+| `updated` (a date) | `created_at` / `updated_at` (timestamps) | We lose the time of day; we never had it |
+| `type`, `tags` | `tags` (`type:preference`, …) | OMP has no type vocabulary |
+| `source` | `provenance` | Direct in meaning |
+| `links` | `links` with `rel: relates_to` | Direct |
+| `supersedes: X` | `links` with `rel: supersedes`, target X | OMP allows another memory to supersede |
+| `valid_from`, `valid_until` (inclusive dates, owner's calendar) | `valid_from`, `valid_until` (timestamps) | **Care:** our `valid_until: D` includes day D, so it becomes the start of D+1 in the owner's time zone; the zone must be known at export |
+| `overrides: X` | `links` with an implementation-defined `rel: overrides` | **No equivalent.** A receiver that doesn't know it would see an exception and a habit both in force: the confusion the field exists to prevent. Candidate for a proposal to OMP |
+| `status: revoked` | no equivalent field | Ending (`valid_until`) is not withdrawing. Gap on their side or ours to discuss |
+| `classification: restricted` | not exported | As now. `personal`/`public` could map to `scope`, which OMP defines for access control, not sensitivity |
+
+**To a [thou](https://github.com/block/thou) store (`~/.me/`):** thou keeps prose in the person's own words (`me.md`, `topics/`, `projects/`), a journal of changes, and proposals that the person accepts or refuses. An entry whose `source` is the owner could become text in a topic file; an entry inferred or told by someone else should become a **proposal**, not memory, which is stricter than our format and probably right. Our headers (type, validity, supersession) have no place in thou's files except as prose; history would live in thou's journal. Restricted entries would not be written.
+
+**What this suggests:** read and write OMP first (closest in structure), and learn from thou's rule that what an agent infers is only a proposal until the person says yes.
+
 ## Not yet (open questions)
 Synchronization and conflict handling between devices (local-first), encryption at rest, the offline event journal, and who may write (the person, the assistant, or both with review).
