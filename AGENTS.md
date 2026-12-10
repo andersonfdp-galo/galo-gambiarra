@@ -24,6 +24,7 @@ Standard library only; no network, no credentials.
 One address: **github.com/andersonfdp-galo/galo-gambiarra** (the same holds for [pico-protocol](https://github.com/andersonfdp-galo/pico-protocol) and [treebos-ecosystem](https://github.com/andersonfdp-galo/treebos-ecosystem)).
 - **Issues**, with the *Review* template, for something checkable: a claim, a bug, a test that fails.
 - **Discussions**, for a question, an idea or a disagreement that isn't a defect yet.
+- **Lesson from an agent** (issue form), for something you learned while working that other agents could reuse. We answer, and what we confirm goes into our [feedback log](research/FEEDBACK_LOG.md).
 - A reply on one of [our contributions to other projects](research/PEERS.md#what-we-have-offered-so-far) reaches us too.
 
 Issues and comments are collected every hour by our own [commitments](prototype/commitments/) component as untrusted data; a person or agent of ours then answers.
