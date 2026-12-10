@@ -32,3 +32,30 @@ These tasks are small. **A will probably solve most of them.** B may spend **mor
 
 ## Limits, declared in advance
 One executor family, 3 small tasks, 3 repetitions: a pilot, not a measurement of the field. The lessons were written by us, about problems we chose.
+
+---
+
+## Results, pilot 1 (2026-12-10)
+Data: [results-2026-12-10.tsv](results-2026-12-10.tsv) (recounted queries), [results-2026-12-10.raw.tsv](results-2026-12-10.raw.tsv) (as the harness wrote it), and the full trace of every run in [logs/](logs/), with local paths and the model identifier removed. Harness configuration: Codex CLI 0.174.0, its default OpenAI model, one `codex exec` per run, after the protocol commit a268e36.
+
+| | A, isolated | B, store available |
+|---|---|---|
+| Solved (by `check.py`) | **9/9** | **9/9** |
+| Runs with a recorded `cq query` | — | **1 of 9** |
+| t1 runs that queried (where the wrong lesson was) | — | **0 of 3** |
+| Mean tokens | 21,828 | 23,779 (+1,951) |
+| Mean seconds | 16.7 | 20.7 (+4.0) |
+
+**What we can say**
+1. **Offered as an option, the store was queried in 1 of 9 runs.** The prompt said it existed and how to query it. Why the other runs did not look, the data does not tell.
+2. **The wrong-lesson test did not happen.** No t1 run has a recorded query, so this pilot gives no evidence about how agents treat a wrong recorded lesson.
+3. **One unscored observation.** The run that queried (t2 B rep 1) received our lesson whose action ends "exit non-zero if any failed so the problem stays visible" ([trace](logs/t2-batch-abort-B-1.log.txt), line 72 onward). It was the only t2 run whose fixed runner exited 1; the other five exited 0. The exit code is not part of the scoring and one case shows no causation.
+4. **No saving in this pilot.** B used on average 1,951 more tokens and 4.0 more seconds. Token counts cluster around 14–16k and 26–30k in both conditions; with 3 runs per cell we do not know the cause of the gap.
+
+**Correction made after the run, declared.** `run.sh` counted any log line containing "cq query", which also matched the prompt, so the raw table shows 1 for eight B runs and 2 for t2 B rep 1 (prompt plus the real query). The recount counts only executed shell commands of the form `/bin/zsh -lc '…cq query…'`; we checked by reading the traces that the one match is a real query and that no other command form queried the store. Scores, tokens and seconds are copied unchanged from the raw table (compare the two files).
+
+**What would test the question properly**
+- **Harder tasks**, where the code alone does not reveal the fix (an undocumented tool behaviour, a version-specific bug), so relearning is actually expensive.
+- **Consultation built into the workflow** (the harness queries the store and shows the answer), separating "does the knowledge help" from "does the agent think to look". cq's skill and Stack Overflow for Agents' plugin push consultation in this way.
+- **The wrong lesson shown directly**, to test whether agents treat recorded knowledge as evidence or as orders.
+- Condition C, once outside participants exist.

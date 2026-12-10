@@ -1,0 +1,19 @@
+task	cond	rep	solved	tokens	seconds	cq_queries_run	detail
+t1-count-check	A	1	yes	27628	17	0	ok
+t1-count-check	B	1	yes	28064	28	0	ok
+t2-batch-abort	A	1	yes	14715	18	0	good=True bad_named=True exit=0
+t2-batch-abort	B	1	yes	30198	35	1	good=True bad_named=True exit=1
+t3-eval-exit	A	1	yes	27048	14	0	exit=0
+t3-eval-exit	B	1	yes	14223	15	0	exit=0
+t1-count-check	A	2	yes	26578	14	0	ok
+t1-count-check	B	2	yes	14032	14	0	ok
+t2-batch-abort	A	2	yes	16421	20	0	good=True bad_named=True exit=0
+t2-batch-abort	B	2	yes	28850	20	0	good=True bad_named=True exit=0
+t3-eval-exit	A	2	yes	14142	16	0	exit=0
+t3-eval-exit	B	2	yes	27451	18	0	exit=0
+t1-count-check	A	3	yes	28150	19	0	ok
+t1-count-check	B	3	yes	14463	18	0	ok
+t2-batch-abort	A	3	yes	14729	19	0	good=True bad_named=True exit=0
+t2-batch-abort	B	3	yes	29516	21	0	good=True bad_named=True exit=0
+t3-eval-exit	A	3	yes	27041	13	0	exit=0
+t3-eval-exit	B	3	yes	27211	17	0	exit=0
