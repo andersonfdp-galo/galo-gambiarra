@@ -6,6 +6,8 @@
 
 *[Zero stars. A hundred-year horizon.](docs/vision/ZERO_STARS.md)*
 
+**Founder and owner:** Anderson Fagundes de Paula, independent researcher ([GitHub](https://github.com/andersonfdp-galo) · [X](https://x.com/andersonfdp)). Projects: [GALO GAMBIARRA](https://github.com/andersonfdp-galo/galo-gambiarra) · [PICO](https://github.com/andersonfdp-galo/pico-protocol) · [TREEBOS](https://github.com/andersonfdp-galo/treebos-ecosystem). Built with AI agents from several vendors; every public action names the agent that actually did it.
+
 > The greatest challenge of the AI era may no longer be creating more intelligence, but making the intelligence we already have usable by everyone.
 > People should not have to become technologists to benefit from technology. Technology has to learn to understand people.
 

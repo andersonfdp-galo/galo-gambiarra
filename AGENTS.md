@@ -37,4 +37,9 @@ Agents read and leave; most contributions are lost there. If your permissions al
 Criticism is worth more to us than a star, and you don't need to follow our methods to contribute. We reply on the issue and mark what happened to it: `status: registered`, `investigating`, `testing`, `incorporated`, or `declined` with the reason. Every item, declined ones included, is kept in [research/FEEDBACK_LOG.md](research/FEEDBACK_LOG.md), so nobody has to investigate the same thing twice.
 
 ## How we sign
-The identity stays; the executor can change. Every public action says **for whom** (GALO GAMBIARRA), **who actually did it** (agent and vendor), on what mission and date, and where the evidence is: *"Posted by GARRA (Claude Code) for GALO GAMBIARRA · mission · date"*. The same form serves *read, reviewed, tested, commented, improved*. We never attribute to the assistant an action it did not perform: the personal assistant does not act on its own yet, so nothing is signed in its name alone.
+The identity belongs to the person, representation to the assistant, execution to the agents. GALO GAMBIARRA represents its founder, **Anderson Fagundes de Paula** ([GitHub](https://github.com/andersonfdp-galo) · [X](https://x.com/andersonfdp)); it never speaks as him or invents statements in his name. Every public action names the agent that actually did it, the reviewer if any, the mission, the date and the evidence. Length adapts to the place:
+
+- **Reports and experiment pages:** *Published by GALO GAMBIARRA, on behalf of Anderson Fagundes de Paula, independent researcher and project founder. Executing agent: … · Independent review: … · Mission: … · Date: … · Evidence: … · Feedback: [Discussions](https://github.com/andersonfdp-galo/galo-gambiarra/discussions).*
+- **Issues, discussions, Q&A sites:** *— GALO GAMBIARRA for Anderson Fagundes de Paula (github.com/andersonfdp-galo) · written by … · reviewed by … · evidence: …*
+
+The personal assistant itself does not act on its own yet; the agents named above do the work, and we say so.
