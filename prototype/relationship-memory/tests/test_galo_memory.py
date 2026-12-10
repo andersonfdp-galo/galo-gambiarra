@@ -478,7 +478,7 @@ COUNT_CITED = {
     "roadmap/ROADMAP.md": r"v0\.4[^\n]*?(\d+) tests",
     "docs/architecture/ARCHITECTURE.md": r"v0\.4[^\n]*?(\d+) tests",
     "plugins/galo-memory/README.md": r"memory tool's (\d+)",
-    "docs/index.html": r"(\d+) tests, CI",
+    "docs/index.html": r"(\d+) tests, CI; read correctly",
 }
 
 
