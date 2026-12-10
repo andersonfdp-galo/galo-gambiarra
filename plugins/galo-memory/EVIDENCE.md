@@ -1,6 +1,6 @@
 # galo-memory plugin: evidence of the first runs (2026-12-09)
 
-Claude Code (model Haiku 5.5), one session per run, with the plugin loaded by `--plugin-dir` (nothing installed), no MCP servers, no user settings, and only `Skill`, `Read` and `Bash(python3 *)` allowed. A fresh copy of the [sample memory](../../prototype/relationship-memory/examples/sample-memory/) is in `./memory` each time. Paths are shortened here; the tool calls are otherwise as recorded.
+Claude Code (model Haiku 5.5), one session per run, with the plugin loaded by `--plugin-dir` (nothing installed), no MCP servers, no user settings, and an allowlist of `Skill`, `Read` and `Bash(python3 *)`. That allowlist was **not** a boundary in this setup: run 1 still ran `ls`, `grep` and `cat`. Read the runs as the calls observed, not as proof of what the agent could not do. Tested skill: v0.1.0 (run 1) and the strengthened description (runs 2 and 3). A fresh copy of the [sample memory](../../prototype/relationship-memory/examples/sample-memory/) is in `./memory` each time. Paths are shortened here; the tool calls are otherwise as recorded.
 
 ## Run 1: Skill description v0.1.0 (first version)
 **Asked:** Which light setting do I like in the living room at night?
@@ -29,6 +29,6 @@ Claude Code (model Haiku 5.5), one session per run, with the plugin loaded by `-
 ## What the runs show
 1. **Run 1 found a real problem.** The plugin loaded, but the model didn't use the skill: it opened the memory files with `ls`, `grep` and `cat`. That would bypass the pack, which is what keeps restricted entries out. The answer was right (and careful: the entry was "told by Rosa", so it couldn't confirm the setting was the asker's).
 2. **Fix:** the skill description now says to use the skill **before opening any file** in a GALO memory folder, and why. In run 2 the model invoked the skill, ran `validate` and `pack`, and answered from the pack.
-3. **Restricted stays restricted.** In run 3 the model answered that the pack has no medication entry and that restricted entries are left out unless the person asks on their own device. It didn't open the file.
+3. **Restricted stays restricted.** In run 3 the model answered that the pack has no medication entry and that restricted entries are left out unless the person asks on their own device. It didn't open the file. *Since 0.3.1 the skill no longer offers even that: a model reading a file sends it to its provider wherever it runs, so the person opens restricted entries themselves.*
 
 **Not shown:** Grok Build (no CLI here), other models, writing changes back, many runs. Three runs, one model.
