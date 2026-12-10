@@ -22,3 +22,5 @@ jobs:
         run: python -m unittest discover -s plugins/galo-memory/tests -v
       - name: Rose on Telegram (fake server)
         run: python -m unittest discover -s prototype/telegram-rose/tests -v
+      - name: Commitments (fake GitHub server)
+        run: python -m unittest discover -s prototype/commitments/tests -v

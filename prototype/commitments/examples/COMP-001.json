@@ -1,0 +1,24 @@
+{
+  "id": "COMP-001",
+  "what": "Acompanhar contribuições nos repositórios públicos.",
+  "why": "Dar retorno às contribuições no projeto COLMEIA.",
+  "authority": {
+    "granted_by": "Cacique Anderson",
+    "scope": "Ler a API pública e gravar INBOX, avisos e tarefas locais."
+  },
+  "trigger": {
+    "kind": "github_issues",
+    "repos": [
+      "andersonfdp-galo/galo-gambiarra",
+      "andersonfdp-galo/pico-protocol",
+      "andersonfdp-galo/treebos-ecosystem"
+    ],
+    "since": "2026-12-10T00:00:00-03:00"
+  },
+  "end": {
+    "kind": "manual"
+  },
+  "state": "active",
+  "history": [],
+  "progress": {}
+}

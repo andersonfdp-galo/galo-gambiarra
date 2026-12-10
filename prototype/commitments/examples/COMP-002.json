@@ -1,0 +1,20 @@
+{
+  "id": "COMP-002",
+  "what": "Lembrar o prazo da Mozilla (meta interna 15/12).",
+  "why": "Acompanhar o prazo do PROJETO_OPORTUNIDADES.",
+  "authority": {
+    "granted_by": "Cacique Anderson",
+    "scope": "Gravar um lembrete local."
+  },
+  "trigger": {
+    "kind": "date",
+    "date": "2026-12-13",
+    "timezone": "America/Sao_Paulo"
+  },
+  "end": {
+    "kind": "on_delivery"
+  },
+  "state": "active",
+  "history": [],
+  "progress": {}
+}
