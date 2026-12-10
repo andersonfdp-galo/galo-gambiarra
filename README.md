@@ -17,6 +17,7 @@ An open-source initiative conceived in response to the [Grok for Builders](https
 - **Portable memory** read correctly by models from three vendors, Grok included.
 - **[galo-memory plugin](plugins/galo-memory/)** for Grok Build and Claude Code: experimental, security-reviewed by another vendor; not yet run in Grok Build.
 - **[Rose on Telegram](prototype/telegram-rose/)**: owner-only, offline queue, Keychain setup, auto-restart; 14 tests on a fake server.
+- **[Commitments](prototype/commitments/)**: responsibilities that outlive the conversation (date reminders, a watcher for GitHub issues). Running unattended every hour on the owner's Mac since 2026-12-10; 13 tests on a fake GitHub server.
 - **[Blind behaviour tests](experiments/)**, legacy included: two scorers from different vendors, with their own instability measured.
 - **[First delegated action](docs/architecture/ACTIONS.md)**: at the owner's order, the project's development agent (GARRA, Claude Code, working in the owner's browser) posted GALO's announcement on X, failed first attempt included. The assistant itself does not post yet.
 
@@ -113,9 +114,10 @@ No horizon depends on the next one. H0 works without anyone's approval. See [roa
 **Developed in the open from day one. The pieces below are tested; the assistant they add up to is still a vision.** The [prototype](prototype/README.md) folder holds only what runs and has been tested:
 - the [relationship memory](prototype/relationship-memory/), format v0.4, read correctly by models from three vendors. **Grok included:** the Grok model, through Grok in X, answered the memory test 5/5 on 2026-12-07, like Claude and an OpenAI model ([evidence](prototype/relationship-memory/evidence/2026-12-07_grok_x/));
 - the [galo-memory plugin](plugins/galo-memory/), experimental, not yet run in Grok Build;
-- [Rose on Telegram](prototype/telegram-rose/), tested on a fake Telegram server; no real bot yet.
+- [Rose on Telegram](prototype/telegram-rose/), tested on a fake Telegram server; no real bot yet;
+- [commitments](prototype/commitments/), built by Codex and reviewed by GARRA, running every hour without anyone starting it.
 
-Agents of two vendors already pass the person's request, their memory, an independent review and the executor's corrections between them, with no human carrying messages ([architecture](docs/architecture/ARCHITECTURE.md#components-and-their-state-2026-12-07)). **Designed, not built:** offline continuity and commitments, responsibilities that outlive the conversation ([architecture](docs/architecture/ARCHITECTURE.md#offline-and-online)). **Next:** the [Grok Bot test](experiments/grokbot-first-test/) (persistence, export, forgetting), ready and not yet run.
+Agents of two vendors already pass the person's request, their memory, an independent review and the executor's corrections between them, with no human carrying messages ([architecture](docs/architecture/ARCHITECTURE.md#components-and-their-state-2026-12-07)). **Built, first version:** [commitments](prototype/commitments/), responsibilities that outlive the conversation, with date and GitHub triggers. **Designed, not built:** offline continuity ([architecture](docs/architecture/ARCHITECTURE.md#offline-and-online)). **Next:** the [Grok Bot test](experiments/grokbot-first-test/) (persistence, export, forgetting), ready and not yet run.
 
 ## How we build: PICO
 

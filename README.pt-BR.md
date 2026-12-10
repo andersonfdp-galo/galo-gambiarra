@@ -17,6 +17,7 @@ Iniciativa de código aberto concebida a partir do programa [Grok for Builders](
 - **Memória portátil** lida corretamente por modelos de três fornecedores, incluindo o Grok.
 - **[Plugin galo-memory](plugins/galo-memory/)** para o Grok Build e o Claude Code: experimental, com revisão de segurança feita por outro fornecedor; ainda não rodou no Grok Build.
 - **[Rose no Telegram](prototype/telegram-rose/)**: só o titular fala com ela, fila offline, configuração pelo Keychain, reinício automático; 14 testes num servidor simulado.
+- **[Compromissos](prototype/commitments/)**: responsabilidades que sobrevivem à conversa (lembretes por data, vigia de issues no GitHub). Rodando sozinho de hora em hora no Mac do titular desde 10/12/2026; 13 testes num servidor simulado do GitHub.
 - **[Testes de comportamento às cegas](experiments/)**, legado incluído: dois avaliadores de fornecedores diferentes, com a instabilidade deles também medida.
 - **[Primeira ação delegada](docs/architecture/ACTIONS.md)**: por ordem do titular, o agente de desenvolvimento do projeto (GARRA, Claude Code, no navegador do titular) publicou no X o anúncio do GALO, com a primeira tentativa fracassada registrada. O assistente em si ainda não publica.
 
@@ -103,7 +104,7 @@ Nenhum horizonte depende do seguinte. O H0 funciona sem aprovação de ninguém.
 - o [plugin galo-memory](plugins/galo-memory/), experimental, ainda não rodou no Grok Build;
 - a [Rose no Telegram](prototype/telegram-rose/), testada num servidor simulado do Telegram; ainda não há bot real.
 
-Agentes de dois fornecedores já passam entre si o pedido da pessoa, sua memória, uma revisão independente e as correções do executor, sem ninguém carregar mensagens ([arquitetura](docs/architecture/ARCHITECTURE.md#components-and-their-state-2026-12-07)). **Desenhado, não construído:** a continuidade offline e os compromissos, responsabilidades que sobrevivem à conversa ([arquitetura](docs/architecture/ARCHITECTURE.md#offline-and-online)). **Próximo:** o [teste no Grok Bot](experiments/grokbot-first-test/) (persistência, exportação, esquecimento), pronto e ainda não executado.
+Agentes de dois fornecedores já passam entre si o pedido da pessoa, sua memória, uma revisão independente e as correções do executor, sem ninguém carregar mensagens ([arquitetura](docs/architecture/ARCHITECTURE.md#components-and-their-state-2026-12-07)). **Construído, primeira versão:** os [compromissos](prototype/commitments/), responsabilidades que sobrevivem à conversa, com gatilhos de data e do GitHub. **Desenhado, não construído:** a continuidade offline ([arquitetura](docs/architecture/ARCHITECTURE.md#offline-and-online)). **Próximo:** o [teste no Grok Bot](experiments/grokbot-first-test/) (persistência, exportação, esquecimento), pronto e ainda não executado.
 
 ## Como construímos: PICO
 Este projeto é construído por um humano e três agentes de IA com o [PICO](https://github.com/andersonfdp-galo/pico-protocol), nosso método aberto para equipes de humanos e IAs. A regra dele: *segurança não pode provocar inação; autonomia não pode resultar em inutilidade.* Ver [PICO.md](PICO.md).

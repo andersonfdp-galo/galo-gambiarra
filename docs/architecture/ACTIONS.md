@@ -40,7 +40,7 @@ First candidates, by usefulness and by how open the access is (to be checked aga
 | Adapter | Paths | State (checked 2026-12-09) |
 |---|---|---|
 | Telegram (chat) | Bot API, free | **Prototype** ([telegram-rose](../../prototype/telegram-rose/)) |
-| X (read, post) | X API with the owner's app and OAuth; or the owner's own logged-in browser | **First real case, below** |
+| X (read, post) | X API with the owner's app and OAuth (automated replies by AI need X's written approval); the owner posts by hand otherwise. Driving the owner's browser is non-API automation under X's rules: not used since 2026-12-10 | **First real case, below** (done through the browser, before we read the rules) |
 | E-mail, calendar | Provider APIs with OAuth | Research |
 | WhatsApp, as the assistant's own contact | Business Cloud API. Meta barred general-purpose AI assistants from it in October 2025; Brazil's competition authority kept a preventive order against that ban on 2026-03-04 ([CADE](https://www.gov.br/cade/pt-br/assuntos/noticias/tribunal-do-cade-mantem-medida-preventiva-sobre-novos-termos-de-uso-do-whatsapp)), and the EU ordered access restored in June 2026. Open by regulators' orders, and possibly with a per-message fee (not yet confirmed at the source) | Research. Telegram stays first: the channel must not cost more than the intelligence |
 | WhatsApp, the person's own chats | No official access for an assistant to read and triage them | Closed, except what the person forwards or what stays on their own device |
@@ -65,6 +65,7 @@ Credentials stay with the person: in the operating system's keychain, entered by
   2. **The order has to reach the layer that executes.** Until authorizations are records that layer can check, the assistant should ask the owner, once, to grant the order *where the executing layer is listening*. It should not stop at "blocked".
   3. **A limit of one component is not a limit of the system.** If a means fails, the assistant tries the other legitimate means (official API, another agent, the browser), without bypassing protections.
   4. **A duplicate check must read the profile itself,** not only the search.
+  5. **Read the platform's rules before the first action, not after (added 2026-12-10).** X's automation rules (help.x.com, updated April 2026) forbid non-API automation such as scripting the website, and AI reply bots without X's written approval. Posting by driving the owner's browser falls under the first. We no longer do it: the agent drafts, the owner posts by hand; automated posting would go through the official API with the approvals it needs.
 
 ## What to measure (proposed by CaciqueIA)
 - human interventions per task;
