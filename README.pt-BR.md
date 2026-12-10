@@ -29,7 +29,7 @@ Iniciativa de código aberto concebida a partir do programa [Grok for Builders](
 | 2 minutos | [Um dia com o GALO](docs/vision/A_DAY_WITH_GALO.md) |
 | 5 minutos | [Resumo executivo](EXECUTIVE_SUMMARY.md) · Apresentações: [o que funciona hoje](docs/presentations/TECHNICAL_BRIEF.md) e [para onde vai](docs/presentations/STRATEGIC_BRIEF.md), para ler juntas |
 | 10 minutos | [Visão de negócio](docs/vision/BUSINESS_VISION.md) · [Ecossistema](docs/vision/ECOSYSTEM.md) |
-| Olhar de engenheiro | [Arquitetura](docs/architecture/ARCHITECTURE.md) · [Protótipo, testes, evidências](prototype/) · [Roadmap](roadmap/ROADMAP.md) · [Fontes](research/SOURCES.md) |
+| Olhar de engenheiro | [Arquitetura](docs/architecture/ARCHITECTURE.md) · [Protótipo, testes, evidências](prototype/) · [Roadmap](roadmap/ROADMAP.md) · [Fontes](research/SOURCES.md) · [Outros nos mesmos problemas](research/PEERS.md) |
 
 Esses documentos estão em inglês. Visão, projeto e protótipo ficam separados: cada página diz o que existe, o que está em construção e o que é hipótese.
 
