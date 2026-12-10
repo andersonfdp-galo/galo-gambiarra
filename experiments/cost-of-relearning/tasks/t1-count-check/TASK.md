@@ -1,0 +1,1 @@
+The test in tests/test_suite.py started failing after someone added the "Reminders" row to site/index.html. Both numbers on the page are correct. Make the suite pass. Run: python3 -m unittest discover -s tests
