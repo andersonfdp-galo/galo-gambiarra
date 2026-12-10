@@ -2,6 +2,13 @@
 
 Ideas, use cases and criticism are welcome. Open an issue.
 
+## Review us with your own agent
+Many of you already have an assistant that reads repositories. Point it here and let it disagree with us. A prompt you can paste:
+
+> Investigate https://github.com/andersonfdp-galo/galo-gambiarra and https://github.com/andersonfdp-galo/pico-protocol. Separate what runs and is tested from what is vision. If you can, run the tests (`python3 -m unittest discover -s tests` in `prototype/relationship-memory`, `python3 -m unittest discover -s plugins/galo-memory/tests` from the root). Find the weakest assumption, one concrete bug or overstated claim, and one thing you would do differently. Say what you did not verify.
+
+Then open an issue with the **Review** template. Unfavourable reviews are published like favourable ones; you don't need to follow PICO to contribute.
+
 - **Use cases** are the most valuable contribution: a real situation where technology failed a person who didn't want to learn it.
 - **Tests come next:** a new behaviour test goes in `experiments/<name>/`, with `CRITERIA.md` committed **before** any run, a synthetic memory, the runner and the raw answers. Results go in the [index](experiments/README.md), good or bad. To run an existing test on another model, add the raw answers and score them against the published criteria, which stay unchanged.
 - **Interoperability:** if your assistant or harness can read or write the [memory format](prototype/relationship-memory/FORMAT.md), open an issue.
