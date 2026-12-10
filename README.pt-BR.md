@@ -4,15 +4,49 @@
 
 **GrokBot primeiro. Centrado no humano. Independente de modelo por arquitetura.**
 
+*[Zero estrelas. Um horizonte de cem anos.](docs/vision/ZERO_STARS.md)* (em inglês)
+
 > O maior desafio da era da IA talvez já não seja criar mais inteligência, mas tornar utilizável por todos a inteligência que já existe.
 > As pessoas não precisam virar tecnólogas para se beneficiar da tecnologia. A tecnologia é que precisa aprender a compreender as pessoas.
 
 Iniciativa de código aberto concebida a partir do programa [Grok for Builders](https://grok.com/builders). É independente: **sem afiliação, endosso ou parceria com xAI, X, SpaceX, Tesla ou Neuralink.**
 
+🇺🇸 [Read in English](README.md)
+
+**O que roda hoje** (cada item testado em público, limites incluídos):
+- **Memória portátil** lida corretamente por modelos de três fornecedores, incluindo o Grok.
+- **[Plugin galo-memory](plugins/galo-memory/)** para o Grok Build e o Claude Code: experimental, com revisão de segurança feita por outro fornecedor; ainda não rodou no Grok Build.
+- **[Rose no Telegram](prototype/telegram-rose/)**: só o titular fala com ela, fila offline, configuração pelo Keychain, reinício automático; 14 testes num servidor simulado.
+- **[Testes de comportamento às cegas](experiments/)**, legado incluído: dois avaliadores de fornecedores diferentes, com a instabilidade deles também medida.
+- **[Primeira ação delegada](docs/architecture/ACTIONS.md)**: por ordem do titular, o agente de desenvolvimento do projeto (GARRA, Claude Code, no navegador do titular) publicou no X o anúncio do GALO, com a primeira tentativa fracassada registrada. O assistente em si ainda não publica.
+
 ## O elo que falta
 **Um humano. Um relacionamento. Todas as tecnologias.** A corrida da IA é a corrida pelo melhor modelo. O GALO trata de uma segunda corrida: a do relacionamento entre as pessoas e a tecnologia. *O Grok não precisa vencer todos os benchmarks para se tornar a interface entre a humanidade e a tecnologia.*
 
-Em 1 minuto: [o pitch](PITCH.md#o-elo-que-falta) · [página visual](https://andersonfdp-galo.github.io/galo-gambiarra/). Em 5 minutos: [resumo executivo](EXECUTIVE_SUMMARY.md) (em inglês). Para engenheiros: [arquitetura](docs/architecture/ARCHITECTURE.md) e [protótipo](prototype/).
+| Se você tem… | Leia |
+|---|---|
+| 1 minuto | [O pitch](PITCH.md#o-elo-que-falta) (PT/EN) · [página visual](https://andersonfdp-galo.github.io/galo-gambiarra/) |
+| 2 minutos | [Um dia com o GALO](docs/vision/A_DAY_WITH_GALO.md) |
+| 5 minutos | [Resumo executivo](EXECUTIVE_SUMMARY.md) · Apresentações: [o que funciona hoje](docs/presentations/TECHNICAL_BRIEF.md) e [para onde vai](docs/presentations/STRATEGIC_BRIEF.md), para ler juntas |
+| 10 minutos | [Visão de negócio](docs/vision/BUSINESS_VISION.md) · [Ecossistema](docs/vision/ECOSYSTEM.md) |
+| Olhar de engenheiro | [Arquitetura](docs/architecture/ARCHITECTURE.md) · [Protótipo, testes, evidências](prototype/) · [Roadmap](roadmap/ROADMAP.md) · [Fontes](research/SOURCES.md) |
+
+Esses documentos estão em inglês. Visão, projeto e protótipo ficam separados: cada página diz o que existe, o que está em construção e o que é hipótese.
+
+### O que é o GALO, camada por camada
+**O GALO é um assistente pessoal que fica entre a pessoa e todas as IAs.** A memória é um dos seus órgãos, não o assistente inteiro.
+
+| Camada | O que é | Estado |
+|---|---|---|
+| **O assistente** | Conhece a pessoa, toma iniciativa dentro do que lhe foi permitido e escolhe a inteligência certa para cada necessidade | **Visão.** Construído peça por peça abaixo |
+| **Memória** | A memória portátil da pessoa, com histórico, legível por qualquer modelo | **Existe e foi testada** ([protótipo](prototype/relationship-memory/)): três fornecedores a leem corretamente |
+| **Plugin** | `galo-memory` para o Grok Build e o Claude Code | **Experimental** ([plugin](plugins/galo-memory/)): revisado por outro fornecedor; ainda não rodou no Grok Build |
+| **Rose no Telegram** | O assistente num aplicativo de conversa comum, para quem nunca abre um terminal | **Protótipo** ([telegram-rose](prototype/telegram-rose/)): testado num servidor simulado do Telegram; um bot real depende do token do titular |
+| **Ponte (PICO)** | Agentes de fornecedores diferentes passam trabalho e revisões independentes uns aos outros | **Experimental** |
+| **Comportamento** | O que um bom assistente faz com a memória: exceções, saber perguntar, eventos, legado | **Testado em público** ([experimentos](experiments/README.md)), falhas incluídas |
+| **Reality Honey** | Conhecimento da experiência vivida, compartilhado só por escolha da pessoa | **Hipótese de pesquisa** |
+| **Legado Humano** | Conhecimento registrado e transmitido às pessoas que a pessoa escolher | **Pesquisa.** Primeiros testes [feitos](experiments/legacy-without-impersonation/) |
+| **Dispositivos** (celular, TV, carro, casa) | O assistente aparece pelo que estiver à mão | **Visão** |
 
 ## O problema
 - Minha mulher queria a velocidade 9 do liquidificador para um suco; o manual diz velocidade 3, senão fica aguado.
@@ -41,6 +75,18 @@ O assistente representa a **intenção humana** perante a tecnologia. Não é um
 - **Esforço humano evitado** como métrica principal, sem abandonar a gestão de tokens, tempo, energia e custo.
 - **Honestidade sobre o estado:** tudo aqui diz se **existe**, se está **em desenvolvimento** ou se é **hipótese nossa**.
 
+## Arquitetura em resumo
+| Camada | Papel |
+|---|---|
+| **Relacionamento** | A memória e as preferências do humano: portáteis e dele |
+| **Intenção** | Transforma a linguagem humana imprecisa num objetivo verificável; a engenharia de prompt fica invisível |
+| **Orquestração** | GrokBot primeiro; outras IAs quando forem melhores |
+| **Ação** | Aplicativos, dispositivos, veículos, robôs |
+| **GAMBIARRA** (transversal) | Encontra, adapta ou constrói a solução que falta, e a testa |
+| **PICO** (transversal) | Cooperação, revisão independente e aprendizado duradouro ([pico-protocol](https://github.com/andersonfdp-galo/pico-protocol)) |
+
+Detalhes em [docs/architecture](docs/architecture/ARCHITECTURE.md).
+
 ## Horizontes
 | Horizonte | Com | Demonstra |
 |---|---|---|
@@ -49,10 +95,26 @@ O assistente representa a **intenção humana** perante a tecnologia. Não é um
 | **H2, cotidiano** | Casa, TV, eletrodomésticos, mobilidade | Intenção humana → ação no dispositivo |
 | **H3, futuro** | Robôs, computação orbital, interfaces neurais | A ponte permanente: modelos e corpos mudam, a relação fica |
 
-Nenhum horizonte depende do seguinte. O H0 funciona sem aprovação de ninguém.
+Nenhum horizonte depende do seguinte. O H0 funciona sem aprovação de ninguém. Ver o [roadmap](roadmap/ROADMAP.md) e os [casos de uso](use-cases/README.md).
 
 ## Estado
-**Concepção e desenho, com desenvolvimento aberto desde o primeiro dia.** A pasta `prototype/` só recebe o que roda e foi testado. O que existe: a [memória do relacionamento](prototype/relationship-memory/) em formato aberto e com histórico, lida corretamente por modelos de três fornecedores (incluindo o Grok), e uma ponte em que o pedido da pessoa, sua memória, a revisão independente de outro fornecedor e as correções do executor circulam entre agentes sem ninguém carregar mensagens. **Primeira execução no Grok (07/12/2026):** o modelo Grok, pelo Grok no X, acertou 5 de 5 no mesmo teste de memória, como Claude e um modelo da OpenAI ([evidência](prototype/relationship-memory/evidence/2026-12-07_grok_x/)). O [teste no Grok Bot](experiments/grokbot-first-test/) (persistência, exportação, esquecimento) é o próximo.
+**Desenvolvido em aberto desde o primeiro dia. As peças abaixo estão testadas; o assistente que elas compõem ainda é visão.** A pasta [`prototype/`](prototype/README.md) só recebe o que roda e foi testado:
+- a [memória do relacionamento](prototype/relationship-memory/), formato v0.4, lida corretamente por modelos de três fornecedores. **Grok incluído:** o modelo Grok, pelo Grok no X, acertou 5 de 5 no teste de memória em 07/12/2026, como Claude e um modelo da OpenAI ([evidência](prototype/relationship-memory/evidence/2026-12-07_grok_x/));
+- o [plugin galo-memory](plugins/galo-memory/), experimental, ainda não rodou no Grok Build;
+- a [Rose no Telegram](prototype/telegram-rose/), testada num servidor simulado do Telegram; ainda não há bot real.
 
-## Equipe e licença
-Cacique (Anderson, [@andersonfdp-galo](https://github.com/andersonfdp-galo)), CaciqueIA (ChatGPT), GARRA (Claude Code) e Codex (OpenAI Codex), trabalhando com o [PICO](https://github.com/andersonfdp-galo/pico-protocol). Código sob Apache-2.0; documentação sob CC BY 4.0.
+Agentes de dois fornecedores já passam entre si o pedido da pessoa, sua memória, uma revisão independente e as correções do executor, sem ninguém carregar mensagens ([arquitetura](docs/architecture/ARCHITECTURE.md#components-and-their-state-2026-12-07)). **Desenhado, não construído:** a continuidade offline e os compromissos, responsabilidades que sobrevivem à conversa ([arquitetura](docs/architecture/ARCHITECTURE.md#offline-and-online)). **Próximo:** o [teste no Grok Bot](experiments/grokbot-first-test/) (persistência, exportação, esquecimento), pronto e ainda não executado.
+
+## Como construímos: PICO
+Este projeto é construído por um humano e três agentes de IA com o [PICO](https://github.com/andersonfdp-galo/pico-protocol), nosso método aberto para equipes de humanos e IAs. A regra dele: *segurança não pode provocar inação; autonomia não pode resultar em inutilidade.* Ver [PICO.md](PICO.md).
+
+## Equipe
+- **Cacique** (Anderson, [@andersonfdp-galo](https://github.com/andersonfdp-galo)): titular, advogado brasileiro e construtor independente de IA.
+- **CaciqueIA** (ChatGPT): conceito e estratégia.
+- **GARRA** (Claude Code): pesquisa, integração e produção.
+- **Codex** (OpenAI Codex): engenharia, experimentos e revisão técnica.
+
+## Licença
+Código: [Apache-2.0](LICENSE). Documentação: [CC BY 4.0](LICENSE-docs). Ver [NOTICE](NOTICE).
+
+*Nomes de produtos são marcas de seus titulares e aparecem aqui só para identificá-los.*

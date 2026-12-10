@@ -1,6 +1,6 @@
 # GALO relationship memory: format v0.4
 
-**State: exists and is tested** (28 unit tests, one cross-model check). It will change as we learn; older bundles stay readable.
+**State: exists and is tested** (38 unit tests, one cross-model check). It will change as we learn; older bundles stay readable.
 
 ## Why a format, not a database
 The memory of the relationship belongs to the person (Principle: *Permanence*). It has to outlive any model, host or vendor, including us. So the format is plain text that a person can read in any editor and a model can read with no tool at all.

@@ -2,6 +2,7 @@
 """Tests for galo_memory. Run: python3 -m unittest discover -s tests"""
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -464,3 +465,29 @@ class TestHardening(unittest.TestCase):
             os.symlink(Path(d) / "a.md", link)
             self.assertEqual(gm.main(["export", d, "-o", str(link), "--force"]), 1)
             self.assertIn("x", (Path(d) / "a.md").read_text(encoding="utf-8"))
+
+
+REPO = HERE.parent.parent.parent
+# Pages that cite this suite's size. Outside readers repeat our pages faithfully,
+# so a stale count spreads (2026-12-09); this keeps them in step with the suite.
+COUNT_CITED = {
+    "prototype/relationship-memory/FORMAT.md": r"(\d+) unit tests",
+    "prototype/relationship-memory/README.md": r"(?:# |\| )(\d+)(?: tests|/\d+ pass)",
+    "prototype/README.md": r"(\d+) tests pass",
+    "EXECUTIVE_SUMMARY.md": r"v0\.4[^\n]*?(\d+) tests",
+    "roadmap/ROADMAP.md": r"v0\.4[^\n]*?(\d+) tests",
+    "docs/architecture/ARCHITECTURE.md": r"v0\.4[^\n]*?(\d+) tests",
+    "plugins/galo-memory/README.md": r"memory tool's (\d+)",
+    "docs/index.html": r"(\d+) tests, CI",
+}
+
+
+@unittest.skipUnless((REPO / "EXECUTIVE_SUMMARY.md").is_file(), "outside the full repository")
+class TestPagesCiteTheCount(unittest.TestCase):
+    def test_every_page_cites_the_current_count(self):
+        n = unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__]).countTestCases()
+        for page, pattern in COUNT_CITED.items():
+            found = re.findall(pattern, (REPO / page).read_text(encoding="utf-8"))
+            self.assertTrue(found, f"{page}: no test count found")
+            for k in found:
+                self.assertEqual(int(k), n, f"{page} says {k} tests; the suite has {n}")

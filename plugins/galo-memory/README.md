@@ -26,7 +26,7 @@ Grok Build: the manifest is in `.grok-plugin/plugin.json`, following the [xAI pl
 
 ## State
 Version 0.3.0, experimental.
-- **Tested:** structure, least privilege and the skill's commands, in CI (7 tests), plus the memory tool's 37. Independent security review by another vendor, findings fixed ([reviews](reviews/)); the review and the marketplace checks below were done on version 0.1.0. Checked locally with the xAI marketplace's own `validate-catalog.py` and `generate-plugin-index.py --check`, as a local entry and as a remote entry pinned to our commit: both pass. **Passing those scripts is not approval by xAI**, and the plugin has not run in Grok Build.
+- **Tested:** structure, least privilege and the skill's commands, in CI (7 tests), plus the memory tool's 38. Independent security review by another vendor, findings fixed ([reviews](reviews/)); the review and the marketplace checks below were done on version 0.1.0. Checked locally with the xAI marketplace's own `validate-catalog.py` and `generate-plugin-index.py --check`, as a local entry and as a remote entry pinned to our commit: both pass. **Passing those scripts is not approval by xAI**, and the plugin has not run in Grok Build.
 - **Run:** three isolated Claude Code sessions ([evidence](EVIDENCE.md)). The first run found that the model read the files directly instead of using the skill, so the skill was fixed; restricted entries stayed out.
 - **Not listed** in any marketplace. Submitting one is the owner's decision.
 

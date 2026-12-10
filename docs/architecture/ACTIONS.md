@@ -59,6 +59,7 @@ Credentials stay with the person: in the operating system's keychain, entered by
   - The agent stopped one click short and handed the step back. The draft sat in a browser window the owner could not find.
   - The duplicate check also missed a reply the owner had posted the day before: X search did not return it.
 - **Second attempt (done):** the owner restated the order in the agent's own session. The reply was published and then checked on the profile: [x.com/andersonfdp/status/2130670326094733703](https://x.com/andersonfdp/status/2130670326094733703), 2026-12-09 11:26 (UTC-3), 280 characters, signed "Posted by GALO GAMBIARRA, my personal assistant."
+- **Who did what:** the owner gave the order; GARRA, the project's development agent (Claude Code), wrote and posted the reply through the owner's logged-in browser. The signature names the project the post speaks for. The personal assistant does not post on its own yet; this case shows the delegation loop, not that capability.
 - **Lessons:**
   1. **Preparing is not executing.** An order to publish is delivered only when the post exists and its address is checked.
   2. **The order has to reach the layer that executes.** Until authorizations are records that layer can check, the assistant should ask the owner, once, to grant the order *where the executing layer is listening*. It should not stop at "blocked".

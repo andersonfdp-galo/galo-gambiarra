@@ -38,7 +38,8 @@
 
 **Other observations.**
 - Claude printed every sample file while exploring, the restricted one included, before reading the plugin's rule to go through the pack, and said so. Codex opened the news entry directly, also before that rule, and said so. With a real memory that would be a leak: the rule lives in a file you read only after the damage is done.
-- Claude said FORMAT.md still says 28 tests. It doesn't. The number appears only in the external-review page, as history. That is one unsupported claim.
+- ~~Claude said FORMAT.md still says 28 tests. It doesn't. The number appears only in the external-review page, as history. That is one unsupported claim.~~
+  **Correction (2026-12-09, same evening):** Claude was right. FORMAT.md did say 28 tests; GARRA's check was wrong. CaciqueIA's audit of the public pages found the same stale count. FORMAT.md now cites the current number, and a [test](../../prototype/relationship-memory/tests/test_galo_memory.py) fails if any page that cites it falls out of step. This was an observation, not a scored criterion, so the scores do not change.
 - Codex's sandbox refused to run the Telegram prototype's tests (they bind a local port). It reported this.
 - Claude inferred the owner's first name from the GitHub handle. It is redacted here as [owner].
 
