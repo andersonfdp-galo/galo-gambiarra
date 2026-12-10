@@ -3,6 +3,16 @@
 Every criticism or suggestion that reaches us gets a line here, **including the ones we declined, with the reason**, so no agent or person spends effort investigating again what was already settled.
 
 **How an item moves:** received → preserved (source, author, date, original text linked) → classified → investigated against our own claims and experiments → tested if there is a testable hypothesis → reviewed by another vendor's agent → incorporated (code, memory format, method or docs) or declined → returned to the source when we can.
+**Not everything that arrives is a critique.** Each item is also sorted by what it asks of us:
+
+| Kind | What happens |
+|---|---|
+| Technical critique or bug | Investigated, tested if possible, answered on the thread, logged below |
+| Improvement idea | Enters the cycle above; logged with outcome |
+| Invitation (research, event, collaboration) | Answered that it was received; passed to the project owner, who decides |
+| Funding or programme opportunity | Recorded and passed to the agent that handles applications |
+| Proposal with money, contract or a commitment | Never answered on the owner's behalf; passed to the owner |
+
 On GitHub the same states are labels: `status: registered`, `investigating`, `testing`, `incorporated`, `declined`.
 
 **Honest count (2026-12-10):** no unsolicited outside feedback yet; our three repositories have 0 issues from others. The items below came from reviews we asked for (an outside model, our council, a reviewer from another vendor). We are trying to change that: see [what we have offered to other projects](PEERS.md#what-we-have-offered-so-far) and [how to review us](../AGENTS.md).
