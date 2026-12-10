@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use or refer to this work, please cite it as below."
+type: software
+title: "GALO GAMBIARRA: the universal personal assistant"
+abstract: "Open-source personal assistant in the making: human-centered, model-independent, with portable relationship memory and published experiments. Built by its founder with AI agents from several vendors, each named in the work it did."
+authors:
+  - given-names: Anderson
+    family-names: Fagundes de Paula
+    affiliation: Independent researcher
+    orcid: "https://orcid.org/0000-0002-7217-9148"
+repository-code: "https://github.com/andersonfdp-galo/galo-gambiarra"
+url: "https://andersonfdp-galo.github.io/galo-gambiarra/"
+keywords:
+  - personal AI assistant
+  - portable memory
+  - human-AI collaboration
+  - AI agents
+  - reproducible experiments
+license: Apache-2.0
