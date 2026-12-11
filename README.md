@@ -114,7 +114,7 @@ No horizon depends on the next one. H0 works without anyone's approval. See [roa
 ## Status
 
 **Developed in the open from day one. The pieces below are tested; the assistant they add up to is still a vision.** The [prototype](prototype/README.md) folder holds only what runs and has been tested:
-- the [relationship memory](prototype/relationship-memory/), format v0.4, read correctly by models from three vendors. **Grok included:** the Grok model, through Grok in X, answered the memory test 5/5 on 2026-12-07, like Claude and an OpenAI model ([evidence](prototype/relationship-memory/evidence/2026-12-07_grok_x/));
+- the [relationship memory](prototype/relationship-memory/), format v0.5. An earlier version (v0.2) was read correctly by models from three vendors; v0.5 has not been retested on them yet. **Grok included:** the Grok model, through Grok in X, answered the memory test 5/5 on 2026-12-07, like Claude and an OpenAI model ([evidence](prototype/relationship-memory/evidence/2026-12-07_grok_x/));
 - the [galo-memory plugin](plugins/galo-memory/), experimental, not yet run in Grok Build;
 - [Rose on Telegram](prototype/telegram-rose/), tested on a fake Telegram server; no real bot yet;
 - [commitments](prototype/commitments/), built by Codex and reviewed by GARRA, running every hour without anyone starting it.

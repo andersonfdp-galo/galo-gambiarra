@@ -102,7 +102,7 @@ Nenhum horizonte depende do seguinte. O H0 funciona sem aprovação de ninguém.
 
 ## Estado
 **Desenvolvido em aberto desde o primeiro dia. As peças abaixo estão testadas; o assistente que elas compõem ainda é visão.** A pasta [`prototype/`](prototype/README.md) só recebe o que roda e foi testado:
-- a [memória do relacionamento](prototype/relationship-memory/), formato v0.4, lida corretamente por modelos de três fornecedores. **Grok incluído:** o modelo Grok, pelo Grok no X, acertou 5 de 5 no teste de memória em 07/12/2026, como Claude e um modelo da OpenAI ([evidência](prototype/relationship-memory/evidence/2026-12-07_grok_x/));
+- a [memória do relacionamento](prototype/relationship-memory/), formato v0.5. Uma versão anterior (v0.2) foi lida corretamente por modelos de três fornecedores; a v0.5 ainda não foi testada de novo neles. **Grok incluído:** o modelo Grok, pelo Grok no X, acertou 5 de 5 no teste de memória em 07/12/2026, como Claude e um modelo da OpenAI ([evidência](prototype/relationship-memory/evidence/2026-12-07_grok_x/));
 - o [plugin galo-memory](plugins/galo-memory/), experimental, ainda não rodou no Grok Build;
 - a [Rose no Telegram](prototype/telegram-rose/), testada num servidor simulado do Telegram; ainda não há bot real.
 
