@@ -1,6 +1,6 @@
 {
-  "about": "Fixtures for OMP #102 / #108: the same situations written three ways, with the memories a current read should return at given instants. Encodings: A = split the habit into memories with their own validity windows, using only #108 option 1 (valid_from <= t < valid_until); B = the exception is its own memory with a contradicts link to the habit (an existing rel; SPEC v0.6.1 does not say what a reader does with it); C = the exception carries a temporarily_overrides link to the habit's identifier (the link discussed in #102; not in the spec). Extension field: hold (C only, a local marker for an open-ended pause; value awaiting-approval). relates_to carries no read semantics here. Instants are ISO 8601 UTC; validity is half-open.",
-  "spec": "SPEC.md v0.6.1 (2026-11-25), sections 1.2, 3.2, 3.3.1, 3.3.3; current reads use #108 option 1's proposed valid_at rule (valid_from <= t < valid_until)",
+  "about": "Fixtures for OMP #102 / #108: the same situations written three ways, with the memories a current read should return at given instants. Encodings: A = split the habit into memories with their own validity windows, read with #108's proposed current-read filter and valid_at predicate; B = the exception is its own memory with a contradicts link to the habit (an existing rel; SPEC v0.6.1 does not say what a reader does with it); C = the exception carries a temporarily_overrides link to the habit's identifier (the link discussed in #102; not in the spec). Extension field: hold (C only, a local marker for an open-ended pause; value awaiting-approval). relates_to carries no read semantics here. Instants are ISO 8601 UTC; validity is half-open.",
+  "spec": "SPEC.md v0.6.1 (2026-11-25), sections 1.2, 3.2, 3.3.1, 3.3.3; current reads use #108's proposed current-read filter (exclude a future valid_from) and valid_at predicate (valid_from <= t < valid_until)",
   "cases": [
     {
       "id": "C1-one-week-exception",
@@ -154,7 +154,7 @@
     },
     {
       "id": "C2-habit-revised-during-exception",
-      "story": "Same as C1, but on 2027-01-12 the person says lunch is now at 12:00. A-old-identifier: the writer revises only the identifier it knew. A-segments: the writer revises the segment that is still to come.",
+      "story": "Same as C1, but on 2027-01-12 the person says lunch is now at 12:00, from that day on. A-old-identifier: an intentionally erroneous retroactive edit, revising only the identifier the writer knew (it also rewrites the expired segment's body). A-segments: the writer revises the segment still to come. C: the habit gets a new revision valid from 12 January.",
       "encodings": {
         "A-old-identifier": {
           "memories": [
@@ -208,7 +208,7 @@
                 "00000000-0000-4000-8000-0000000000a2"
               ],
               "expect_body": "Sunday lunch with the family at 13:00.",
-              "note": "The writer revised only the identifier it knew, which had already ended; the later part stays at 13:00. A writer that finds and revises the affected segment avoids this (A-segments)."
+              "note": "Erroneous on purpose: the edit went to the identifier the writer knew, which had already ended; the later segment stays at 13:00."
             }
           ]
         },
@@ -295,7 +295,7 @@
               "media_type": "text/plain",
               "created_at": "2026-12-11T00:00:00Z",
               "updated_at": "2027-01-12T00:00:00Z",
-              "valid_from": "2026-01-01T00:00:00Z",
+              "valid_from": "2027-01-12T00:00:00Z",
               "body": "Sunday lunch with the family at 12:00.",
               "links": [
                 {
@@ -325,6 +325,11 @@
           ],
           "reads": [
             {
+              "at": "2027-01-05T12:00:00Z",
+              "expect": [],
+              "note": "The checker selects the new head before applying validity, so a current read of the post-edit data no longer recovers 13:00 for earlier weeks; the old revision stays in the data as superseded."
+            },
+            {
               "at": "2027-01-12T12:00:00Z",
               "expect": [
                 "00000000-0000-4000-8000-0000000000c2"
@@ -336,7 +341,7 @@
                 "00000000-0000-4000-8000-0000000000c1"
               ],
               "expect_body": "Sunday lunch with the family at 12:00.",
-              "note": "The link targets the identifier, not a rev, so it covers the new revision. The revision replaces the habit for all time; 13:00 before 12 January survives only in revision history."
+              "note": "The link targets the identifier, not a rev, so it covers the new revision."
             }
           ]
         }
