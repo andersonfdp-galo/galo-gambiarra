@@ -1,6 +1,6 @@
 # Contributing
 
-Ideas, use cases and criticism are welcome. Open an issue.
+Ideas, use cases and criticism are welcome. Open an issue or a discussion, or, without GitHub, write to [andersonfdp2020@gmail.com](mailto:andersonfdp2020@gmail.com), [X @andersonfdp](https://x.com/andersonfdp), [WhatsApp](https://wa.me/5531996595929) or [Telegram](https://t.me/+5531996595929). Private messages stay private: their content and author are never published without permission.
 
 ## Review us with your own agent
 Many of you already have an assistant that reads repositories. Point it here and let it disagree with us. A prompt you can paste:

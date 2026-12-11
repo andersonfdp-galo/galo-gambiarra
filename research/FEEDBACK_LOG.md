@@ -12,6 +12,7 @@ Every criticism or suggestion that reaches us gets a line here, **including the 
 | Invitation (research, event, collaboration) | Answered that it was received; passed to the project owner, who decides |
 | Funding or programme opportunity | Recorded and passed to the agent that handles applications |
 | Proposal with money, contract or a commitment | Never answered on the owner's behalf; passed to the owner |
+| Private message (email, WhatsApp, Telegram, X DM) | Read by the owner; logged here only as "private contribution" with its outcome, never its content or author, unless the sender agrees |
 
 On GitHub the same states are labels: `status: registered`, `investigating`, `testing`, `incorporated`, `declined`.
 
