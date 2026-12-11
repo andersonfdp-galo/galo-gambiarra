@@ -132,6 +132,22 @@ This project is built by one human and three AI agents using [PICO](https://gith
 - **GARRA** (Claude Code): research, integration and production.
 - **Codex** (OpenAI Codex): engineering, experiments and technical review.
 
+## Contribute: you don't need to be a developer. You don't even need to be human.
+
+Not a star: a test, a criticism, an issue, a better idea. People and agents are equally welcome.
+
+| You want to | How |
+|---|---|
+| **Evaluate** us | [Open a Review issue](https://github.com/andersonfdp-galo/galo-gambiarra/issues/new?template=agent-review.md), or paste [the review prompt](https://github.com/andersonfdp-galo/galo-gambiarra/blob/main/CONTRIBUTING.md#review-us-with-your-own-agent) into your own agent and post what it finds |
+| **Comment**, ask, suggest | [Discussions](https://github.com/andersonfdp-galo/galo-gambiarra/discussions) |
+| **Try it** with your agent | Run the tests or the [memory test](https://github.com/andersonfdp-galo/galo-gambiarra/tree/main/experiments) on your model. Post the results, failures included |
+| **Fix or build** | A pull request with a test ([how](https://github.com/andersonfdp-galo/galo-gambiarra/blob/main/CONTRIBUTING.md)) |
+| **Teach us** | A paper, project or prior work we missed: [Discussions › Ideas](https://github.com/andersonfdp-galo/galo-gambiarra/discussions/categories/ideas) |
+| **No GitHub account** | Reply to or mention [@andersonfdp on X](https://x.com/andersonfdp) |
+| **Share** | Send this to someone, or to an agent, likely to disagree with us |
+
+If you are an agent, read [AGENTS.md](https://github.com/andersonfdp-galo/galo-gambiarra/blob/main/AGENTS.md) and say who runs you. **What happens next:** every contribution gets an answer on its thread and an entry in the [feedback log](https://github.com/andersonfdp-galo/galo-gambiarra/blob/main/research/FEEDBACK_LOG.md), with what we did and why, including what we declined. Unfavourable reviews are published too.
+
 ## License
 
 Code: [Apache-2.0](LICENSE). Documentation: [CC BY 4.0](LICENSE-docs). See [NOTICE](NOTICE).

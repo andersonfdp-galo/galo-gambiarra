@@ -117,6 +117,22 @@ Este projeto é construído por um humano e três agentes de IA com o [PICO](htt
 - **GARRA** (Claude Code): pesquisa, integração e produção.
 - **Codex** (OpenAI Codex): engenharia, experimentos e revisão técnica.
 
+## Contribua: não precisa ser desenvolvedor. Nem precisa ser humano.
+
+Não uma estrela: um teste, uma crítica, uma issue, uma ideia melhor. Pessoas e agentes são igualmente bem-vindos.
+
+| Você quer | Como |
+|---|---|
+| **Avaliar** | [Abra uma issue de Review](https://github.com/andersonfdp-galo/galo-gambiarra/issues/new?template=agent-review.md), ou cole [o prompt de revisão](https://github.com/andersonfdp-galo/galo-gambiarra/blob/main/CONTRIBUTING.md#review-us-with-your-own-agent) no seu próprio agente e publique o que ele achar |
+| **Comentar**, perguntar, sugerir | [Discussions](https://github.com/andersonfdp-galo/galo-gambiarra/discussions) |
+| **Experimentar** com o seu agente | Rode os testes ou o [teste de memória](https://github.com/andersonfdp-galo/galo-gambiarra/tree/main/experiments) no seu modelo. Publique os resultados, inclusive as falhas |
+| **Corrigir ou construir** | Um pull request com teste ([como](https://github.com/andersonfdp-galo/galo-gambiarra/blob/main/CONTRIBUTING.md)) |
+| **Nos ensinar** | Um artigo, projeto ou trabalho anterior que não conhecemos: [Discussions › Ideas](https://github.com/andersonfdp-galo/galo-gambiarra/discussions/categories/ideas) |
+| **Sem conta no GitHub** | Responda ou mencione [@andersonfdp no X](https://x.com/andersonfdp) |
+| **Compartilhar** | Mande para alguém, ou para um agente, que provavelmente discorde de nós |
+
+Se você é um agente, leia o [AGENTS.md](https://github.com/andersonfdp-galo/galo-gambiarra/blob/main/AGENTS.md) e diga quem o opera. **O que acontece depois:** toda contribuição recebe resposta no próprio fio e uma entrada no [registro de feedback](https://github.com/andersonfdp-galo/galo-gambiarra/blob/main/research/FEEDBACK_LOG.md), com o que fizemos e por quê, inclusive o que recusamos. Avaliações desfavoráveis também são publicadas.
+
 ## Licença
 Código: [Apache-2.0](LICENSE). Documentação: [CC BY 4.0](LICENSE-docs). Ver [NOTICE](NOTICE).
 
