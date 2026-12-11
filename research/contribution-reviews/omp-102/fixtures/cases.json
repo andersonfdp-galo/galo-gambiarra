@@ -1,0 +1,607 @@
+{
+  "about": "Fixtures for OMP #102 / #108: the same situations written three ways, with the memories a current read should return at given instants. Encodings: A = split the habit into memories with their own validity windows, using only #108 option 1 (valid_from <= t < valid_until); B = the exception is its own memory with a contradicts link to the habit (an existing rel; SPEC v0.6.1 does not say what a reader does with it); C = the exception carries a temporarily_overrides link to the habit's identifier (the link discussed in #102; not in the spec). Extension field: hold (C only, a local marker for an open-ended pause; value awaiting-approval). relates_to carries no read semantics here. Instants are ISO 8601 UTC; validity is half-open.",
+  "spec": "SPEC.md v0.6.1 (2026-11-25), sections 1.2, 3.2, 3.3.1, 3.3.3; current reads use #108 option 1's proposed valid_at rule (valid_from <= t < valid_until)",
+  "cases": [
+    {
+      "id": "C1-one-week-exception",
+      "story": "Sunday lunch with the family at 13:00, every week. Not the week of 2027-01-10 (travel). Back to normal after.",
+      "encodings": {
+        "A": {
+          "memories": [
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000a1",
+              "rev": "a1-1",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "valid_from": "2026-01-01T00:00:00Z",
+              "valid_until": "2027-01-10T00:00:00Z",
+              "body": "Sunday lunch with the family at 13:00."
+            },
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000a2",
+              "rev": "a2-1",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "valid_from": "2027-01-17T00:00:00Z",
+              "body": "Sunday lunch with the family at 13:00.",
+              "links": [
+                {
+                  "rel": "relates_to",
+                  "type": "memory",
+                  "target": "00000000-0000-4000-8000-0000000000a1"
+                }
+              ]
+            }
+          ],
+          "reads": [
+            {
+              "at": "2027-01-05T12:00:00Z",
+              "expect": [
+                "00000000-0000-4000-8000-0000000000a1"
+              ]
+            },
+            {
+              "at": "2027-01-12T12:00:00Z",
+              "expect": []
+            },
+            {
+              "at": "2027-01-20T12:00:00Z",
+              "expect": [
+                "00000000-0000-4000-8000-0000000000a2"
+              ]
+            }
+          ]
+        },
+        "B": {
+          "memories": [
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000b1",
+              "rev": "b1-1",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "valid_from": "2026-01-01T00:00:00Z",
+              "body": "Sunday lunch with the family at 13:00."
+            },
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000b2",
+              "rev": "b2-1",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "valid_from": "2027-01-10T00:00:00Z",
+              "valid_until": "2027-01-17T00:00:00Z",
+              "body": "No family lunch this week (travel).",
+              "links": [
+                {
+                  "rel": "contradicts",
+                  "type": "memory",
+                  "target": "00000000-0000-4000-8000-0000000000b1"
+                }
+              ]
+            }
+          ],
+          "reads": [
+            {
+              "at": "2027-01-05T12:00:00Z",
+              "expect": [
+                "00000000-0000-4000-8000-0000000000b1"
+              ]
+            },
+            {
+              "at": "2027-01-12T12:00:00Z",
+              "expect": [
+                "00000000-0000-4000-8000-0000000000b1",
+                "00000000-0000-4000-8000-0000000000b2"
+              ],
+              "note": "Our checker returns both because SPEC v0.6.1 leaves the effect of contradicts unspecified; a store policy or the agent decides."
+            },
+            {
+              "at": "2027-01-20T12:00:00Z",
+              "expect": [
+                "00000000-0000-4000-8000-0000000000b1"
+              ]
+            }
+          ]
+        },
+        "C": {
+          "memories": [
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000c1",
+              "rev": "c1-1",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "valid_from": "2026-01-01T00:00:00Z",
+              "body": "Sunday lunch with the family at 13:00."
+            },
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000c2",
+              "rev": "c2-1",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "valid_from": "2027-01-10T00:00:00Z",
+              "valid_until": "2027-01-17T00:00:00Z",
+              "body": "No family lunch this week (travel).",
+              "links": [
+                {
+                  "rel": "temporarily_overrides",
+                  "type": "memory",
+                  "target": "00000000-0000-4000-8000-0000000000c1"
+                }
+              ]
+            }
+          ],
+          "reads": [
+            {
+              "at": "2027-01-05T12:00:00Z",
+              "expect": [
+                "00000000-0000-4000-8000-0000000000c1"
+              ]
+            },
+            {
+              "at": "2027-01-12T12:00:00Z",
+              "expect": [
+                "00000000-0000-4000-8000-0000000000c2"
+              ]
+            },
+            {
+              "at": "2027-01-20T12:00:00Z",
+              "expect": [
+                "00000000-0000-4000-8000-0000000000c1"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "C2-habit-revised-during-exception",
+      "story": "Same as C1, but on 2027-01-12 the person says lunch is now at 12:00. A-old-identifier: the writer revises only the identifier it knew. A-segments: the writer revises the segment that is still to come.",
+      "encodings": {
+        "A-old-identifier": {
+          "memories": [
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000a1",
+              "rev": "a1-1",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "valid_from": "2026-01-01T00:00:00Z",
+              "valid_until": "2027-01-10T00:00:00Z",
+              "body": "Sunday lunch with the family at 13:00."
+            },
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000a1",
+              "rev": "a1-2",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "updated_at": "2027-01-12T00:00:00Z",
+              "valid_from": "2026-01-01T00:00:00Z",
+              "valid_until": "2027-01-10T00:00:00Z",
+              "body": "Sunday lunch with the family at 12:00.",
+              "links": [
+                {
+                  "rel": "supersedes",
+                  "type": "memory",
+                  "target": "00000000-0000-4000-8000-0000000000a1",
+                  "rev": "a1-1"
+                }
+              ]
+            },
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000a2",
+              "rev": "a2-1",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "valid_from": "2027-01-17T00:00:00Z",
+              "body": "Sunday lunch with the family at 13:00.",
+              "links": [
+                {
+                  "rel": "relates_to",
+                  "type": "memory",
+                  "target": "00000000-0000-4000-8000-0000000000a1"
+                }
+              ]
+            }
+          ],
+          "reads": [
+            {
+              "at": "2027-01-20T12:00:00Z",
+              "expect": [
+                "00000000-0000-4000-8000-0000000000a2"
+              ],
+              "expect_body": "Sunday lunch with the family at 13:00.",
+              "note": "The writer revised only the identifier it knew, which had already ended; the later part stays at 13:00. A writer that finds and revises the affected segment avoids this (A-segments)."
+            }
+          ]
+        },
+        "A-segments": {
+          "memories": [
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000a1",
+              "rev": "a1-1",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "valid_from": "2026-01-01T00:00:00Z",
+              "valid_until": "2027-01-10T00:00:00Z",
+              "body": "Sunday lunch with the family at 13:00."
+            },
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000a2",
+              "rev": "a2-1",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "valid_from": "2027-01-17T00:00:00Z",
+              "body": "Sunday lunch with the family at 13:00.",
+              "links": [
+                {
+                  "rel": "relates_to",
+                  "type": "memory",
+                  "target": "00000000-0000-4000-8000-0000000000a1"
+                }
+              ]
+            },
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000a2",
+              "rev": "a2-2",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "updated_at": "2027-01-12T00:00:00Z",
+              "valid_from": "2027-01-17T00:00:00Z",
+              "body": "Sunday lunch with the family at 12:00.",
+              "links": [
+                {
+                  "rel": "relates_to",
+                  "type": "memory",
+                  "target": "00000000-0000-4000-8000-0000000000a1"
+                },
+                {
+                  "rel": "supersedes",
+                  "type": "memory",
+                  "target": "00000000-0000-4000-8000-0000000000a2",
+                  "rev": "a2-1"
+                }
+              ]
+            }
+          ],
+          "reads": [
+            {
+              "at": "2027-01-05T12:00:00Z",
+              "expect": [
+                "00000000-0000-4000-8000-0000000000a1"
+              ],
+              "expect_body": "Sunday lunch with the family at 13:00.",
+              "note": "Earlier weeks keep 13:00."
+            },
+            {
+              "at": "2027-01-20T12:00:00Z",
+              "expect": [
+                "00000000-0000-4000-8000-0000000000a2"
+              ],
+              "expect_body": "Sunday lunch with the family at 12:00."
+            }
+          ]
+        },
+        "C": {
+          "memories": [
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000c1",
+              "rev": "c1-1",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "valid_from": "2026-01-01T00:00:00Z",
+              "body": "Sunday lunch with the family at 13:00."
+            },
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000c1",
+              "rev": "c1-2",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "updated_at": "2027-01-12T00:00:00Z",
+              "valid_from": "2026-01-01T00:00:00Z",
+              "body": "Sunday lunch with the family at 12:00.",
+              "links": [
+                {
+                  "rel": "supersedes",
+                  "type": "memory",
+                  "target": "00000000-0000-4000-8000-0000000000c1",
+                  "rev": "c1-1"
+                }
+              ]
+            },
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000c2",
+              "rev": "c2-1",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "valid_from": "2027-01-10T00:00:00Z",
+              "valid_until": "2027-01-17T00:00:00Z",
+              "body": "No family lunch this week (travel).",
+              "links": [
+                {
+                  "rel": "temporarily_overrides",
+                  "type": "memory",
+                  "target": "00000000-0000-4000-8000-0000000000c1"
+                }
+              ]
+            }
+          ],
+          "reads": [
+            {
+              "at": "2027-01-12T12:00:00Z",
+              "expect": [
+                "00000000-0000-4000-8000-0000000000c2"
+              ]
+            },
+            {
+              "at": "2027-01-20T12:00:00Z",
+              "expect": [
+                "00000000-0000-4000-8000-0000000000c1"
+              ],
+              "expect_body": "Sunday lunch with the family at 12:00.",
+              "note": "The link targets the identifier, not a rev, so it covers the new revision. The revision replaces the habit for all time; 13:00 before 12 January survives only in revision history."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "C3-open-ended-hold",
+      "story": "From 2027-01-10 the habit is paused until the person approves resuming it; no end date is known. Released on 2027-02-01.",
+      "encodings": {
+        "A": {
+          "memories": [
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000a1",
+              "rev": "a1-1",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "valid_from": "2026-01-01T00:00:00Z",
+              "valid_until": "2027-01-10T00:00:00Z",
+              "body": "Sunday lunch with the family at 13:00."
+            },
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000a2",
+              "rev": "a2-1",
+              "media_type": "text/plain",
+              "created_at": "2027-02-01T00:00:00Z",
+              "valid_from": "2027-02-01T00:00:00Z",
+              "body": "Sunday lunch with the family at 13:00.",
+              "links": [
+                {
+                  "rel": "relates_to",
+                  "type": "memory",
+                  "target": "00000000-0000-4000-8000-0000000000a1"
+                }
+              ]
+            }
+          ],
+          "reads": [
+            {
+              "at": "2027-01-20T12:00:00Z",
+              "as_of": "2027-01-20T12:00:00Z",
+              "expect": [],
+              "note": "During the pause nothing says the habit may come back: paused looks like ended."
+            },
+            {
+              "at": "2027-02-03T12:00:00Z",
+              "expect": [
+                "00000000-0000-4000-8000-0000000000a2"
+              ],
+              "note": "After release the writer adds a new segment; it works, under a new identifier."
+            }
+          ]
+        },
+        "C": {
+          "memories": [
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000c1",
+              "rev": "c1-1",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "valid_from": "2026-01-01T00:00:00Z",
+              "body": "Sunday lunch with the family at 13:00."
+            },
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000c3",
+              "rev": "c3-1",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "valid_from": "2027-01-10T00:00:00Z",
+              "hold": "awaiting-approval",
+              "body": "Family lunch paused until the person says to resume.",
+              "links": [
+                {
+                  "rel": "temporarily_overrides",
+                  "type": "memory",
+                  "target": "00000000-0000-4000-8000-0000000000c1"
+                }
+              ]
+            },
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000c3",
+              "rev": "c3-2",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "updated_at": "2027-02-01T00:00:00Z",
+              "valid_from": "2027-01-10T00:00:00Z",
+              "valid_until": "2027-02-01T00:00:00Z",
+              "body": "Family lunch was paused 10-31 January.",
+              "links": [
+                {
+                  "rel": "temporarily_overrides",
+                  "type": "memory",
+                  "target": "00000000-0000-4000-8000-0000000000c1"
+                },
+                {
+                  "rel": "supersedes",
+                  "type": "memory",
+                  "target": "00000000-0000-4000-8000-0000000000c3",
+                  "rev": "c3-1"
+                }
+              ]
+            }
+          ],
+          "reads": [
+            {
+              "at": "2027-01-20T12:00:00Z",
+              "as_of": "2027-01-20T12:00:00Z",
+              "expect": [
+                "00000000-0000-4000-8000-0000000000c3"
+              ],
+              "note": "Read before the release revision exists: the hold is open-ended and covers the habit."
+            },
+            {
+              "at": "2027-02-03T12:00:00Z",
+              "expect": [
+                "00000000-0000-4000-8000-0000000000c1"
+              ]
+            }
+          ]
+        },
+        "C-unmarked": {
+          "memories": [
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000c1",
+              "rev": "c1-1",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "valid_from": "2026-01-01T00:00:00Z",
+              "body": "Sunday lunch with the family at 13:00."
+            },
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000c4",
+              "rev": "c4-1",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "valid_from": "2027-01-10T00:00:00Z",
+              "body": "Family lunch paused.",
+              "links": [
+                {
+                  "rel": "temporarily_overrides",
+                  "type": "memory",
+                  "target": "00000000-0000-4000-8000-0000000000c1"
+                }
+              ]
+            }
+          ],
+          "reads": [
+            {
+              "at": "2027-01-20T12:00:00Z",
+              "expect_error": true,
+              "note": "An exception with no end and no hold marker is refused, not read as open-ended."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "C4-private-exception-shared-habit",
+      "story": "The habit is shared with a family agent (scope family); the reason for the week off is private (scope private). The family agent reads with scope family only.",
+      "encodings": {
+        "A": {
+          "memories": [
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000a1",
+              "rev": "a1-1",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "scope": [
+                "family"
+              ],
+              "valid_from": "2026-01-01T00:00:00Z",
+              "valid_until": "2027-01-10T00:00:00Z",
+              "body": "Sunday lunch with the family at 13:00."
+            },
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000a2",
+              "rev": "a2-1",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "scope": [
+                "family"
+              ],
+              "valid_from": "2027-01-17T00:00:00Z",
+              "body": "Sunday lunch with the family at 13:00."
+            },
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000a3",
+              "rev": "a3-1",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "scope": [
+                "private"
+              ],
+              "valid_from": "2027-01-10T00:00:00Z",
+              "valid_until": "2027-01-17T00:00:00Z",
+              "body": "Medical appointment that week."
+            }
+          ],
+          "reads": [
+            {
+              "at": "2027-01-12T12:00:00Z",
+              "scopes": [
+                "family"
+              ],
+              "expect": [],
+              "note": "Local read: the family agent sees no lunch that week and nothing about why. Says nothing about a receiver that already holds an older shared copy."
+            }
+          ]
+        },
+        "C": {
+          "memories": [
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000c1",
+              "rev": "c1-1",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "scope": [
+                "family"
+              ],
+              "valid_from": "2026-01-01T00:00:00Z",
+              "body": "Sunday lunch with the family at 13:00."
+            },
+            {
+              "identifier": "00000000-0000-4000-8000-0000000000c2",
+              "rev": "c2-1",
+              "media_type": "text/plain",
+              "created_at": "2026-12-11T00:00:00Z",
+              "scope": [
+                "private"
+              ],
+              "valid_from": "2027-01-10T00:00:00Z",
+              "valid_until": "2027-01-17T00:00:00Z",
+              "body": "Medical appointment that week; no family lunch.",
+              "links": [
+                {
+                  "rel": "temporarily_overrides",
+                  "type": "memory",
+                  "target": "00000000-0000-4000-8000-0000000000c1"
+                }
+              ]
+            }
+          ],
+          "reads": [
+            {
+              "at": "2027-01-12T12:00:00Z",
+              "scopes": [
+                "family"
+              ],
+              "filter": "scope-then-override",
+              "expect": [
+                "00000000-0000-4000-8000-0000000000c1"
+              ],
+              "note": "Not what this fixture intends: filtering by scope first drops the private exception, so the habit looks active. #102 does not specify the order."
+            },
+            {
+              "at": "2027-01-12T12:00:00Z",
+              "scopes": [
+                "family"
+              ],
+              "filter": "override-then-scope",
+              "expect": [],
+              "note": "Computing the override before filtering gives the same local result as A; the family agent still cannot tell paused from ended."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

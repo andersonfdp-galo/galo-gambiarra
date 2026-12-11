@@ -24,3 +24,5 @@ jobs:
         run: python -m unittest discover -s prototype/telegram-rose/tests -v
       - name: Commitments (fake GitHub server)
         run: python -m unittest discover -s prototype/commitments/tests -v
+      - name: OMP #102/#108 fixtures
+        run: python research/contribution-reviews/omp-102/fixtures/check_fixtures.py
