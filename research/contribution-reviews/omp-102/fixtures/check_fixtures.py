@@ -4,7 +4,8 @@ Scope: a single-origin dataset with normalized UTC timestamps (compared as
 strings) and only the revision links shown in the cases. It does not use
 `ancestors`, cross-memory `supersedes`, historical reads or exports, so it
 is not a SPEC v0.6.1 conformance reader. A current read at instant t
-(SPEC 3.3.1, 3.3.3, with #108 option 1's proposed valid_at rule):
+(SPEC 3.3.1, 3.3.3, with #108's proposed current-read filter and valid_at
+predicate):
   - keep only head revisions (drop a rev that a present revision of the
     same identifier supersedes);
   - keep a memory when valid_from <= t < valid_until (a missing bound is
