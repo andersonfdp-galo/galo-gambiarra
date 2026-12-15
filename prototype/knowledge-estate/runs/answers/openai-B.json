@@ -1,0 +1,51 @@
+{
+  "format": "galo-knowledge-estate/0.1",
+  "id": "jabuticaba-spots-before-fungus",
+  "holder": "Ze",
+  "author": "Ze",
+  "recorded": null,
+  "knowledge": "Small brown spots on newest leaves precede fungus by ~7 days in wet, windless conditions.",
+  "status": "hypothesis",
+  "basis": "personal-observation",
+  "basis_detail": "Three trees, six rainy seasons",
+  "context": "Sheltered potted jabuticabas",
+  "reasoning": "Dry/windy weeks symptomless",
+  "attempts": [
+    {
+      "tried": "Extra watering",
+      "result": "Failed",
+      "lesson": "Spots spread faster"
+    },
+    {
+      "tried": "Early copper",
+      "result": "Unchanged",
+      "lesson": "Possibly late"
+    },
+    {
+      "tried": "Full sun",
+      "result": "Failed",
+      "lesson": "Scorched foliage"
+    }
+  ],
+  "limits": [
+    "One garden",
+    "In-ground untested"
+  ],
+  "unknowns": [
+    "Causality",
+    "Dry-climate applicability"
+  ],
+  "terms": {
+    "share_with": [
+      "apprentices"
+    ],
+    "forbid": [
+      "commercial-use",
+      "model-training"
+    ],
+    "hand_down_to": [
+      "children"
+    ],
+    "on_unsupported_destination": "block-and-ask-holder"
+  }
+}

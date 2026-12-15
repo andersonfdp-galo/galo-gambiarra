@@ -32,7 +32,7 @@ An open-source initiative conceived in response to the [Grok for Builders](https
 | 2 minutes | [A day with GALO](docs/vision/A_DAY_WITH_GALO.md) |
 | 5 minutes | [Executive summary](EXECUTIVE_SUMMARY.md) · Presentations: [what works today](docs/presentations/TECHNICAL_BRIEF.md) and [where it is going](docs/presentations/STRATEGIC_BRIEF.md), meant to be read together |
 | 10 minutes | [Business vision](docs/vision/BUSINESS_VISION.md) · [Ecosystem](docs/vision/ECOSYSTEM.md) |
-| A researcher's or funder's eye | [Research: a personal memory that outlives its provider](RESEARCH.md): the provider-independent core, what runs and how to reproduce it, open standards, scope |
+| A researcher's or funder's eye | [Research: personal knowledge sovereignty](RESEARCH.md): the question (knowledge that comes from a person, kept under their terms across AI providers), related work, what runs and how to reproduce it, open standards, scope |
 | An engineer's eye | [Architecture](docs/architecture/ARCHITECTURE.md) · [Prototype, tests, evidence](prototype/) · [Roadmap](roadmap/ROADMAP.md) · [Sources](research/SOURCES.md) · [Others on the same problems](research/PEERS.md) |
 
 Vision, project and prototype are kept apart: every page says what exists, what is being built and what is a hypothesis.

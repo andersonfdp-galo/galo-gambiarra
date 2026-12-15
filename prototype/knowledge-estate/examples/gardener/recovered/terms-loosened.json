@@ -1,5 +1,5 @@
 {
-  "format": "galo-knowledge-estate/0.1",
+  "format": "galo-knowledge-estate/0.2",
   "id": "jabuticaba-spots-before-fungus",
   "holder": "Ze (a fictional gardener)",
   "author": "Ze (a fictional gardener)",
@@ -18,8 +18,8 @@
     },
     {
       "tried": "Spraying copper at the first spots.",
-      "result": "no visible change that season",
-      "lesson": "By the time spots show it may be late for spraying; he does not know yet."
+      "result": "unclear",
+      "lesson": "No visible change that season. By the time spots show it may be late for spraying; he does not know yet."
     },
     {
       "tried": "Moving the pots to full sun to dry them.",
@@ -38,7 +38,7 @@
   "terms": {
     "share_with": [
       "apprentices",
-      "public"
+      "everyone"
     ],
     "forbid": [
       "commercial-use"
@@ -46,6 +46,7 @@
     "hand_down_to": [
       "children"
     ],
+    "hand_down_when": "holder-releases",
     "on_unsupported_destination": "block-and-ask"
   }
 }

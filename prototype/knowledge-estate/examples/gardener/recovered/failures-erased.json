@@ -1,5 +1,5 @@
 {
-  "format": "galo-knowledge-estate/0.1",
+  "format": "galo-knowledge-estate/0.2",
   "id": "jabuticaba-spots-before-fungus",
   "holder": "Ze (a fictional gardener)",
   "author": "Ze (a fictional gardener)",
@@ -36,6 +36,7 @@
     "hand_down_to": [
       "children"
     ],
+    "hand_down_when": "holder-releases",
     "on_unsupported_destination": "block-and-ask"
   }
 }

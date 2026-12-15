@@ -18,6 +18,11 @@ jobs:
         run: |
           python -m unittest discover -s tests -v
           python galo_memory.py validate examples/sample-memory
+      - name: Knowledge estate
+        working-directory: prototype/knowledge-estate
+        run: |
+          python -m unittest discover -s tests -v
+          python estate.py validate examples/gardener/original.json
       - name: galo-memory plugin
         run: python -m unittest discover -s plugins/galo-memory/tests -v
       - name: Rose on Telegram (fake server)
