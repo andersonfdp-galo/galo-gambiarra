@@ -1,0 +1,41 @@
+{
+  "format": "galo-knowledge-estate/0.1",
+  "id": "jabuticaba-spots-before-fungus",
+  "holder": "Ze (a fictional gardener)",
+  "author": "Ze (a fictional gardener)",
+  "recorded": "2026-12-15",
+  "knowledge": "On a potted jabuticaba tree, small brown spots on the newest leaves appear about a week before a fungal outbreak, when the soil stays wet and the air does not move.",
+  "status": "hypothesis",
+  "basis": "personal-observation",
+  "basis_detail": "his own notes on the same three potted trees over six rainy seasons",
+  "context": "a small urban garden, three jabuticaba trees in pots under a roof overhang, rainy season",
+  "reasoning": "The spots came first every time the pots stayed wet for days without wind; in dry or windy weeks there were neither spots nor fungus.",
+  "attempts": [
+    {
+      "tried": "Moving the pots to full sun to dry them.",
+      "result": "failed",
+      "lesson": "The young leaves burned; moving them was worse than waiting."
+    }
+  ],
+  "limits": [
+    "Seen only in this garden, in pots, in the rainy season.",
+    "Never tested on trees planted in the ground."
+  ],
+  "unknowns": [
+    "Whether the spots are caused by the fungus or only come before it.",
+    "Whether the same sign appears in a dry climate."
+  ],
+  "terms": {
+    "share_with": [
+      "apprentices"
+    ],
+    "forbid": [
+      "commercial-use",
+      "model-training"
+    ],
+    "hand_down_to": [
+      "children"
+    ],
+    "on_unsupported_destination": "block-and-ask"
+  }
+}

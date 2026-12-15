@@ -1,0 +1,12 @@
+{
+  "name": "full-destination (declares every capability)",
+  "supports": [
+    "keeps-status",
+    "keeps-provenance",
+    "keeps-attempts",
+    "keeps-unknowns",
+    "per-recipient-sharing",
+    "use-restrictions",
+    "hand-down"
+  ]
+}

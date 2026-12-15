@@ -1,0 +1,9 @@
+{
+  "name": "plain-notes (keeps text, no sharing rules)",
+  "supports": [
+    "keeps-status",
+    "keeps-provenance",
+    "keeps-attempts",
+    "keeps-unknowns"
+  ]
+}
