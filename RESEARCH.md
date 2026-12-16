@@ -26,7 +26,7 @@ AI systems learn largely from what was published or otherwise collected; we expe
 
 **The question:** can a person keep what they know as their own estate? That means sovereign (under their terms), portable across AI providers, and recorded with its provenance, certainty, failures and limits, so it can be used, shared or handed down without being distorted.
 
-A second question follows: **does that control change what people are willing to record at all?** Whether such an estate is a new kind of economic asset for ordinary people, valuable without a price, a patent or a publication, is a research question here, not a claim.
+A second question follows: **does that control change what people are willing to record at all?** Whether such an estate is an economic asset for ordinary people, valuable without a price, a patent or a publication, is a research question here, not a claim.
 
 ## 2. Where this sits
 
@@ -48,7 +48,7 @@ This project is complementary to existing work on portable AI memory. We do not 
 - knowledge that comes **from** the person (practical, tacit, unfinished) rather than context **about** them;
 - recording it with its certainty, failed attempts, reasoning, limits and unknowns;
 - the holder's terms travelling with it, and a check of what a destination returns;
-- whether a sense of control changes what people are willing to record, studied with non-technical adult and older volunteers.
+- whether a sense of control changes what people are willing to record, studied through an open international call, with older adults and people with limited digital skills explicitly welcome.
 
 ## 3. The independent core
 
@@ -99,37 +99,46 @@ We contribute to open standards rather than compete with them.
 
 ## 6. June 2027 to May 2028
 
-A research pilot with at least six non-technical adult and older volunteers, recruited partly through an open public call, including people whose practical knowledge was never written down. The founder is participant zero, outside the sample.
+A research pilot open to people of all technical backgrounds, subject to published eligibility criteria, through an international call in three modes:
+- an uncapped online survey on what people would keep, control, share or hand down;
+- self-run portability tests using fictional or participant-controlled collections;
+- guided studies, subject to capacity, including older adults and people with limited digital skills, and people whose practical knowledge was never written down.
+
+Each question and test reports its own number of participants, completions and withdrawals. Observations by the founder and by the people building the system are reported separately and are not presented as independent validation.
 
 Before recruitment, the first quarter's protocol will define and publish:
-- the comparators and baselines (for H1, conditions that differ only in who holds the record);
-- what counts as material loss, judged by each participant against their own record;
+- eligibility, consent, privacy, retention and withdrawal;
+- the analysis and failure criteria, including how duplicates, incomplete tests and differing denominators are handled;
+- the comparators and baselines, and the control conditions for H1, defined by what the holder can do: access, correct, delete, export and revoke;
 - which providers process what, disclosed to each participant before consent;
-- retention and withdrawal.
+- the refusal of destinations that do not declare the capabilities the holder's terms require.
 
 The pilot runs in this order:
-1. It starts with a protocol and criteria for consent, privacy, evaluation and refutation, agreed with the participants.
+1. It publishes the protocol and criteria before any data is collected.
 2. It compares spontaneous recording with question-assisted recording.
 3. It fixes each participant's terms in a knowledge-estate manifest **before** any migration.
-4. It tests permanence.
+4. It tests permanence: first whether the recovered record is unchanged, then, separately, whether an AI using it invents or loses content.
 
 Three hypotheses, each with a stated failure condition:
 
 | Hypothesis | Fails if |
 |---|---|
-| **H1.** Personal control over the record makes people more willing to record experiences they would otherwise keep private, and to ask for help | Willingness to record or to ask does not increase |
+| **H1.** Effective control over the record (access, correction, deletion, export, revocation) makes people more willing to record experiences they would otherwise keep private | Willingness to record does not increase |
 | **H2.** Respectful, non-leading questions help people make practical knowledge explicit | Relevance does not increase, or fidelity or comfort worsen, or answers show signs of suggested memories |
-| **H3.** The record survives export, migration between two AI providers and recovery, with its certainty, reasoning, failed attempts, limits, unknowns and the holder's terms | Context, authorship, certainty, reasoning, attempts, limits, unknowns or terms are materially lost, as judged by the participant, or content is invented |
+| **H3.** The record survives export, transfer between two AI providers and recovery unchanged, with its context, authorship, certainty, reasoning, failed attempts, limits, unknowns and the holder's terms; an AI using it neither invents content nor drops those elements | The recovered record differs from the original or violates its manifest, or the holder identifies invented content or material omissions in the AI's response |
 
-**An exploratory economic measure, not a fourth hypothesis:** the effort needed to rebuild a piece of knowledge after changing provider, with and without the portable record. Our first pilot on relearning found no saving, and that result will be reported alongside.
+For H3, the integrity of the recovered record and the fidelity of the AI's use of it are reported as separate outcomes, so that a failure of interpretation is never reported as a failure of portability, nor the reverse.
+
+**An exploratory economic measure, not a fourth hypothesis:** task quality and the effort needed to rebuild context, with and without the portable collection. Our first pilot on relearning found no saving, and that result will be reported alongside.
 
 Deliverables:
-- results, negative ones included;
+- aggregate results with their denominators and withdrawals, negative ones included;
+- a research report;
 - open reference implementations of both formats;
-- documentation;
-- a continuity proposal.
+- documentation and an educational guide;
+- a maintenance proposal.
 
-Participants' records stay private.
+Personal content stays private.
 
 ## 7. Questions beyond the year
 
