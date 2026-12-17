@@ -115,7 +115,7 @@ Before recruitment, the first quarter's protocol will define and publish:
 
 The pilot runs in this order:
 1. It publishes the protocol and criteria before any data is collected.
-2. It compares spontaneous recording with question-assisted recording.
+2. It compares spontaneous recording with question-assisted recording. In an exploratory third condition, participants review and correct a draft assembled from their own existing material, which they voluntarily provide after giving informed consent. No material is collected before consent. Participants must exclude third-party content and personal information about others. The study does not access participants' platform accounts or retrieve material on their behalf.
 3. It fixes each participant's terms in a knowledge-estate manifest **before** any migration.
 4. It tests permanence: first whether the recovered record is unchanged, then, separately, whether an AI using it invents or loses content.
 
@@ -126,6 +126,8 @@ Three hypotheses, each with a stated failure condition:
 | **H1.** Effective control over the record (access, correction, deletion, export, revocation) makes people more willing to record experiences they would otherwise keep private | Willingness to record does not increase |
 | **H2.** Respectful, non-leading questions help people make practical knowledge explicit | Relevance does not increase, or fidelity or comfort worsen, or answers show signs of suggested memories |
 | **H3.** The record survives export, transfer between two AI providers and recovery unchanged, with its context, authorship, certainty, reasoning, failed attempts, limits, unknowns and the holder's terms; an AI using it neither invents content nor drops those elements | The recovered record differs from the original or violates its manifest, or the holder identifies invented content or material omissions in the AI's response |
+
+**Exploratory rationale (2026-12-17), recorded before pilot data collection.** An outside review questioned whether people would systematically record doubts, failures and limits at scale ([F-018](research/FEEDBACK_LOG.md)). The founder countered that people already post even what they eat and that a son will ask a streaming service what his father used to listen to ([F-019](research/FEEDBACK_LOG.md)). This prompted us to explore whether existing personal material can help participants articulate their reasoning, doubts, failures and limits. The pilot will not establish whether people do so at scale.
 
 For H3, the integrity of the recovered record and the fidelity of the AI's use of it are reported as separate outcomes, so that a failure of interpretation is never reported as a failure of portability, nor the reverse.
 
