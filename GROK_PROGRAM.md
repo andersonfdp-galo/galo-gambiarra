@@ -1,5 +1,14 @@
 # Why GALO GAMBIARRA fits the Grok for Builders program
 
+## Why GrokBot-first (the first deployment target)
+
+1. **Sufficiency, not supremacy.** Our research question is: *what is the minimum AI capability that meaningfully changes an ordinary person's life?* We don't need Grok to win every benchmark (Claude and GPT lead in several). We think it is already more than enough to be the bridge, and we intend to show it experimentally.
+2. **A persistent agent.** Grok Bot runs as an agent with its own cloud computer, coordinates with other bots and can be shared as a template. Those are the building blocks a lifelong assistant needs. *(Officially documented, see [research/SOURCES.md](research/SOURCES.md). We have not tested GALO on Grok Bot yet.)*
+3. **The competitive paradox.** Grok Bot is our first planned deployment target, and we intend to let the assistant call Claude, Codex or Gemini when they are better for a task (not built yet; today our agents of several vendors cooperate through PICO, with a person in the loop). The relationship with the human stays in one place, so the platform that hosts the relationship wins even when another model does the work.
+4. **An ecosystem that reaches people.** Connectivity, vehicles, energy, robots and new interfaces are all aimed at mass adoption. Mass adoption needs a mediator that speaks human. See [the vision](docs/vision/ECOSYSTEM.md).
+
+*Moved here from the README on 2026-12-17, when the project's public framing moved to personal knowledge sovereignty (the assistant stays as the interface). The reasoning above still describes why Grok is the first planned deployment target.*
+
 ## A two-way opportunity
 
 | For us | For the Grok ecosystem |

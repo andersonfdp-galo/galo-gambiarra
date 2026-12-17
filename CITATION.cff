@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use or refer to this work, please cite it as below."
 type: software
-title: "GALO GAMBIARRA: the universal personal assistant"
-abstract: "Open-source personal assistant in the making: human-centered, model-independent, with portable relationship memory and published experiments. Built by its founder with AI agents from several vendors, each named in the work it did."
+title: "GALO GAMBIARRA: research on personal knowledge sovereignty"
+abstract: "Open-source research on personal knowledge sovereignty: how people can record what they know with its basis, failures, limits and doubts, decide who may use it, and pass it on across generations, organisations and AI providers. Includes a proposed knowledge-estate format with a checker, a portable relationship memory, a proposed personal assistant as its interface (Grok is the first planned deployment target), and published experiments with their failures. Built by its founder with AI agents from several vendors, each named in the work it did."
 authors:
   - given-names: Anderson
     family-names: Fagundes de Paula
@@ -11,7 +11,10 @@ authors:
 repository-code: "https://github.com/andersonfdp-galo/galo-gambiarra"
 url: "https://andersonfdp-galo.github.io/galo-gambiarra/"
 keywords:
-  - personal AI assistant
+  - personal knowledge
+  - knowledge sovereignty
+  - tacit knowledge
+  - digital legacy
   - portable memory
   - human-AI collaboration
   - AI agents

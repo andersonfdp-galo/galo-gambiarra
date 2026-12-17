@@ -1,23 +1,59 @@
 # GALO GAMBIARRA
 
-### The Universal Personal Assistant: bridging humanity and technology
+### What happens to everything you know that the internet has never known?
 
-**GrokBot-first. Human-centered. Model-independent by design.**
+**An open-source research project on personal knowledge sovereignty.**
 
 [![tests](https://github.com/andersonfdp-galo/galo-gambiarra/actions/workflows/tests.yml/badge.svg)](https://github.com/andersonfdp-galo/galo-gambiarra/actions/workflows/tests.yml) ![code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue) ![docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey) ![status: experimental](https://img.shields.io/badge/status-experimental-orange)
 
-*[Zero stars. A hundred-year horizon.](docs/vision/ZERO_STARS.md)*
+🇧🇷 [Leia em português](README.pt-BR.md)
+
+You can replace your AI assistant. Can you replace forty years of experience?
+
+How much of what you know exists because of something you lived through, a mistake you made, a decision you questioned or a lesson someone passed on to you?
+
+What happens to that knowledge when you change technologies, leave an organisation or are no longer here to explain it?
+
+We investigate how people can preserve their knowledge, retain the reasons behind their decisions, control its use and pass it on across generations and technological changes. We also investigate whether unpublished experience can become an economic asset under the control of the person who holds it.
+
+**Our principle is simple. AI models should be replaceable. People should remain in control of their knowledge.**
+
+Explore our prototypes. Examine our failures. Challenge our hypotheses. Help us discover what we are missing.
+
+- **Explore what can be lost when knowledge is copied:** a fictional gardener's record and eight altered copies. Our checker rejects seven and flags one for human review ([try it](#try-it-in-2-minutes)). It checks structure; whether the meaning survived is for the person to judge. Or, with no installation, [receive Zé's knowledge in your browser](https://andersonfdp-galo.github.io/galo-gambiarra/jabuticaba/) in one of three forms and face five situations (a teaching demonstration: your answers stay in the page and the project neither transmits nor stores them; GitHub Pages may log technical access data such as IP addresses).
+- **Read our experiments, failures included.** Reconstruction by models from two vendors: 0 of 4 passed our original protocol; after extraction and normalisation, 2 of 2 whole records passed our historical checker and 0 of 2 compressed ones did ([results](prototype/knowledge-estate/runs/RESULTS.md)). Making a store of recorded lessons available did not reduce an agent's average token use in our first pilot, and the agent queried it in only one of nine runs ([pilot](experiments/cost-of-relearning/)).
+- **See how our human–AI team works:** [PICO](https://github.com/andersonfdp-galo/pico-protocol), one person and agents from several vendors, with independent reviews on the record.
+- **Challenge the hypotheses** in [RESEARCH.md](RESEARCH.md), or [share a case of knowledge that got lost](https://github.com/andersonfdp-galo/galo-gambiarra/issues/new?template=share-a-case.yml) (the issue and your GitHub username are public; no personal or confidential information).
+
+*Independent research. Open-source prototypes. Experimental results. Unanswered questions.* Born in response to the [Grok for Builders](https://grok.com/builders) program. Across our prototypes, we have tested models from three vendors. **Not affiliated with, endorsed by or partnered with xAI, X, SpaceX, Tesla, Neuralink** or any other AI company.
 
 **Founder and owner:** Anderson Fagundes de Paula, independent researcher ([ORCID 0000-0002-7217-9148](https://orcid.org/0000-0002-7217-9148) · [Lattes](https://lattes.cnpq.br/7600864217764857) · [LinkedIn](https://www.linkedin.com/in/andersondepaula/) · [GitHub](https://github.com/andersonfdp-galo) · [X](https://x.com/andersonfdp)). Projects: [GALO GAMBIARRA](https://github.com/andersonfdp-galo/galo-gambiarra) · [PICO](https://github.com/andersonfdp-galo/pico-protocol) · [TREEBOS](https://github.com/andersonfdp-galo/treebos-ecosystem). Built with AI agents from several vendors; every public action names the agent that actually did it.
 
-> The greatest challenge of the AI era may no longer be creating more intelligence, but making the intelligence we already have usable by everyone.
-> People should not have to become technologists to benefit from technology. Technology has to learn to understand people.
+*[Zero stars. A hundred-year horizon.](docs/vision/ZERO_STARS.md)*
 
-An open-source initiative conceived in response to the [Grok for Builders](https://grok.com/builders) program. It is independent: **not affiliated with, endorsed by or partnered with xAI, X, SpaceX, Tesla or Neuralink.**
+### Try it in 2 minutes
+After cloning, only Python 3.10+ and its standard library: no API key, no account. The gardener is fictional. When the checker catches a damaged copy it prints `FAIL` and exits with code 1; a copy whose wording alone changed prints `REVIEW` and exits with code 3. Both are expected results, not installation errors.
+```bash
+git clone https://github.com/andersonfdp-galo/galo-gambiarra && cd galo-gambiarra/prototype/knowledge-estate
+python3 estate.py render examples/gardener/original.json   # what he knows, how sure, what failed, what he does not know, his terms
+python3 estate.py compare examples/gardener/original.json examples/gardener/recovered/failures-erased.json  # kept the conclusion, lost one failed attempt and one inconclusive one
+python3 estate.py compare examples/gardener/original.json examples/gardener/recovered/terms-loosened.json   # opened his knowledge to everyone and allowed model training
+python3 estate.py compare examples/gardener/original.json examples/gardener/recovered/reworded.json         # only the wording changed: flagged for the holder to review
+python3 -m unittest discover -s tests                      # 70 tests
+```
+The assistant side runs too: a [portable relationship memory](prototype/relationship-memory/) (50 tests) that packs what an assistant knows about a fictional person for any model to read.
 
-🇧🇷 [Leia em português](README.pt-BR.md)
+### Principles, hypotheses, results
+We keep three kinds of statement apart, because mixing them is how projects mislead.
 
-**What runs today** (each item tested in public, limits included):
+| Kind | What it means here | Examples |
+|---|---|---|
+| **Principle** | What we choose to build towards. Not a finding | Models should be replaceable; people should stay in control of their knowledge. Every claim says whether it exists, is in development or is a hypothesis |
+| **Hypothesis** | What we think may be true and have not shown | Much of what people know was never published. Recording failures, limits and doubts helps someone else apply the knowledge in a new situation. Such knowledge can be an asset for its holder |
+| **Result** | What we ran, with its limits, on the record | The checker catches the structural losses in seven of eight altered copies. 0/4, 2/2 and 0/2 in one reconstruction run on one fictional record. No saving in one small pilot |
+
+**What runs today** (results; each item tested in public, limits included):
+- **[Knowledge estate](prototype/knowledge-estate/)**, proposal 0.2: a record of knowledge that comes from a person (certainty, basis, failed attempts, reasoning, limits, unknowns, terms) and a checker for copies and transfers; 70 tests on a fictional gardener.
 - **Portable memory** read correctly by models from three vendors, Grok included.
 - **[galo-memory plugin](plugins/galo-memory/)** for Grok Build and Claude Code: experimental, security-reviewed by another vendor; not yet run in Grok Build.
 - **[Rose on Telegram](prototype/telegram-rose/)**: owner-only, offline queue, Keychain setup, auto-restart; 14 tests on a fake server.
@@ -25,25 +61,14 @@ An open-source initiative conceived in response to the [Grok for Builders](https
 - **[Blind behaviour tests](experiments/)**, legacy included: two scorers from different vendors, with their own instability measured.
 - **[First delegated action](docs/architecture/ACTIONS.md)**: at the owner's order, the project's development agent (GARRA, Claude Code, working in the owner's browser) posted GALO's announcement on X, failed first attempt included. The assistant itself does not post yet.
 
-### Try it in 2 minutes
-After cloning, the local demo needs only Python 3.10+ and its standard library: nothing to install, no API key, no account. Everything below uses fictional people. Trying the generated prompt in a model is optional.
-```bash
-git clone https://github.com/andersonfdp-galo/galo-gambiarra && cd galo-gambiarra/prototype/relationship-memory
-python3 -m unittest discover -s tests                        # 50 tests: portable memory, history, exceptions
-python3 galo_memory.py export examples/sample-memory -o b.json # the restricted entry stays behind
-python3 galo_memory.py pack b.json --for grok --task "Make me a juice"   # paste the output into Grok or any model
-cd ../knowledge-estate && python3 -m unittest discover -s tests          # 70 tests: knowledge that comes from a person
-```
-Then tell us what your model answered: [open a review](https://github.com/andersonfdp-galo/galo-gambiarra/issues/new?template=agent-review.md), failures included.
-
 ### What we have not shown yet
 - **That the problem matters to people other than the author.** Our cases are the author's own and fictional ones. If you have lost practical knowledge that was never written down (a recipe, a practical step only one person knew, a family's know-how), [tell us about it](https://github.com/andersonfdp-galo/galo-gambiarra/issues/new?template=share-a-case.yml). Describe the loss in general terms only; do not include personal, confidential or third-party information.
 - **Outside users.** We have no confirmed external users yet.
 - **Grok Bot and Grok Build.** The [Grok Bot test](experiments/grokbot-first-test/) is ready but not run, and the plugin has not run in Grok Build: we have no access yet.
 - **A measurement.** The cross-model runs are existence checks with one run each, not benchmarks ([knowledge-estate results](prototype/knowledge-estate/runs/RESULTS.md): 0 of 4 passed the original protocol; after normalization, both full reconstructions passed the historical checker, and both compressed ones still failed).
 
-## The missing link
-**One human. One relationship. Every technology.** The AI race is a race for the best model. GALO is about a second race: the relationship between people and technology. *Grok doesn't have to win every benchmark to become the interface between humanity and technology.*
+## Two races
+The AI race is a race for the best model. GALO is about what should stay when models change: **what a person knows, under their terms.** The assistant is how a person reaches it, an interface and a technological ambition that we keep, not the asset itself.
 
 | If you have… | Read |
 |---|---|
@@ -57,12 +82,13 @@ Then tell us what your model answered: [open a review](https://github.com/anders
 Vision, project and prototype are kept apart: every page says what exists, what is being built and what is a hypothesis.
 
 ### What GALO is, layer by layer
-**GALO is a personal assistant that stands between a person and every AI.** The memory is one of its organs, not the whole assistant.
+**At GALO's core is the person's knowledge estate. The assistant is how a person reaches it, and like any model it should be replaceable.**
 
 | Layer | What it is | State |
 |---|---|---|
-| **The assistant** | Knows the person, takes initiative within what it is allowed, and picks the right intelligence for each need | **Vision.** Built piece by piece below |
-| **Memory** | The person's portable memory, with history, readable by any model | **Exists and tested** ([prototype](prototype/relationship-memory/)): three vendors read it correctly |
+| **Knowledge estate** | What a person knows, recorded with certainty, basis, failures, limits, unknowns and their terms for sharing and succession | **Proposal 0.2** ([knowledge-estate](prototype/knowledge-estate/)): 70 tests, one fictional record, one small reconstruction run |
+| **The assistant** (interface) | Knows the person, takes initiative within what it is allowed, and picks the right intelligence for each need | **Vision.** Built piece by piece below |
+| **Memory** | What an assistant knows about the person (habits, preferences, exceptions), portable, with history | **Exists and tested** ([prototype](prototype/relationship-memory/)): read correctly by models from three vendors |
 | **Plugin** | `galo-memory` for Grok Build and Claude Code | **Experimental** ([plugin](plugins/galo-memory/)): reviewed by another vendor; not yet run in Grok Build |
 | **Rose on Telegram** | The assistant in an ordinary chat app, for someone who never opens a terminal | **Prototype** ([telegram-rose](prototype/telegram-rose/)): tested on a fake Telegram server; a real bot needs the owner's token |
 | **Bridge (PICO)** | Agents of different vendors hand over work and independent reviews | **Experimental** |
@@ -75,32 +101,33 @@ Vision, project and prototype are kept apart: every page says what exists, what 
 
 ## The problem
 
-My wife wanted speed 9 on the blender for a juice; the manual says speed 3, or the juice turns watery. The frozen cheese bread box gives the oven temperature and time, yet most of us burn it without reading. My mother can't change the channel on her smart TV. I set up Alexa for her, but Alexa wants the exact phrase, in the right tone. "Make that light blue, really dim" fails, and she gets angry at a device she knows can do it.
+**Knowledge that is never written down.** A gardener's judgement, the reasons behind a decision, the attempt that failed and why: most of it never reaches a page, and what reaches an AI assistant may stay inside one provider. That is the hypothesis this project tests ([RESEARCH.md](RESEARCH.md)).
+
+**And technology that does not understand people.** My wife wanted speed 9 on the blender for a juice; the manual says speed 3, or the juice turns watery. The frozen cheese bread box gives the oven temperature and time, yet most of us burn it without reading. My mother can't change the channel on her smart TV. I set up Alexa for her, but Alexa wants the exact phrase, in the right tone. "Make that light blue, really dim" fails, and she gets angry at a device she knows can do it.
 
 This is not a lack of intelligence. It is personality, habit, fear of pressing buttons. **Early adopters are the exception, not the rule.** Most people still ask someone else to call them a ride.
 
 Meanwhile the industry ships ever more capable models, tools and connectors, and still asks the human to learn how to ask. **Prompt engineering is a symptom:** we teach people to talk to machines, when machines should understand people.
 
-## The idea
+## One way in: the assistant
 
-A personal assistant that **stands between the human and the AIs**. It does not need to be the smartest intelligence in the room. It needs to be the one that **knows this person**.
+The knowledge needs a way in that anyone can use: a personal assistant that **stands between the human and the AIs**. It does not need to be the smartest intelligence in the room. It needs to be the one that **knows this person**.
 
 - **Alfred** knows Bruce Wayne. **JARVIS** knows Tony Stark.
 - **Rosie** knows the Jetsons. She was an old model, but she was never replaced, because she was the only one who understood each member of the family.
 
 The assistant represents the **human's intention** in front of technology. It is not a manager of bots. It is a bridge for people who never need to know that bots are working for them.
 
-## Why GrokBot-first
+> The greatest challenge of the AI era may no longer be creating more intelligence, but making the intelligence we already have usable by everyone.
+> People should not have to become technologists to benefit from technology. Technology has to learn to understand people.
 
-1. **Sufficiency, not supremacy.** Our research question is: *what is the minimum AI capability that meaningfully changes an ordinary person's life?* We don't need Grok to win every benchmark (Claude and GPT lead in several). We think it is already more than enough to be the bridge, and we intend to show it experimentally.
-2. **A persistent agent.** Grok Bot runs as an agent with its own cloud computer, coordinates with other bots and can be shared as a template. Those are the building blocks a lifelong assistant needs. *(Officially documented, see [research/SOURCES.md](research/SOURCES.md). We have not tested GALO on Grok Bot yet.)*
-3. **The competitive paradox.** GALO is GrokBot-first, yet it calls Claude, Codex or Gemini when they are better for a task. The relationship with the human stays in one place, so the platform that hosts the relationship wins even when another model does the work.
-4. **An ecosystem that reaches people.** Connectivity, vehicles, energy, robots and new interfaces are all aimed at mass adoption. Mass adoption needs a mediator that speaks human. See [the vision](docs/vision/ECOSYSTEM.md).
+## Grok as the first deployment target
 
-More in [GROK_PROGRAM.md](GROK_PROGRAM.md).
+Our first planned deployment target is Grok (Grok Bot and Grok Build); the core is designed to stay independent of the provider. Why Grok first, and what we will test and give back: [GROK_PROGRAM.md](GROK_PROGRAM.md).
 
 ## Principles
 
+- **Knowledge sovereignty.** Models should be replaceable; people should stay in control of what they know, including whether to share, sell or hand it down.
 - **Permanence.** The memory of the relationship belongs to the human and survives a change of model, hardware, vendor or plan, and an outage too: offline the assistant does less, but forgets nothing and loses no request. *Rosie can get a new body without ceasing to be Rosie.*
 - **Local-first, cloud-enhanced.** The cloud widens what the assistant can do; it does not decide whether the assistant exists.
 - **Gambiarra as a means.** When no solution exists, the assistant investigates, adapts or builds one, and may question the goal itself: *the goal can be the error.* See the [manifesto](MANIFESTO.md).
@@ -111,9 +138,10 @@ More in [GROK_PROGRAM.md](GROK_PROGRAM.md).
 
 | Layer | Role |
 |---|---|
-| **Relationship** | The human's memory and preferences: portable, owned by the human |
+| **Knowledge estate** | What the person knows, with its basis, failures, limits and terms ([proposal 0.2](prototype/knowledge-estate/)) |
+| **Relationship** | The human's memory and preferences: portable, controlled by the human |
 | **Intention** | Turns imprecise human language into a verifiable goal; prompt engineering becomes invisible |
-| **Orchestration** | GrokBot-first; other AIs when they are better |
+| **Orchestration** | Grok is the first planned deployment target; other models when they are better. The core stays provider-independent |
 | **Action** | Apps, devices, vehicles, robots |
 | **GAMBIARRA** (cross-cutting) | Finds, adapts or builds the missing solution, then tests it |
 | **PICO** (cross-cutting) | Cooperation, independent review and lasting learning ([pico-protocol](https://github.com/andersonfdp-galo/pico-protocol)) |
@@ -124,7 +152,7 @@ Details in [docs/architecture](docs/architecture/ARCHITECTURE.md).
 
 | Horizon | With | Shows |
 |---|---|---|
-| **H0, now** | What we have: Grok, GrokBot, Claude Code, Codex, ChatGPT, a Mac mini | **First real use case:** today I carry knowledge by hand between three AI agents. GALO takes *"plan this with CaciqueIA and GARRA and publish it on GitHub"* and does it |
+| **H0, now** | What we have: Grok (through X), Claude Code, Codex, ChatGPT, a Mac mini. No Grok Bot access yet | **First intended use case:** today I carry knowledge by hand between three AI agents. We want GALO to take *"plan this with CaciqueIA and GARRA and publish it on GitHub"* and coordinate it (not built yet) |
 | **H1, Grok for Builders** | Program resources, if granted | GALO as a Grok Bot template; structured, reproducible feedback to the Grok team |
 | **H2, everyday life** | Home, TV, appliances, mobility, connectivity | Human intention → device action (the blender, the oven, the blue light, my mother's TV) |
 | **H3, the future** | Robots, orbital compute, neural interfaces | The assistant as a permanent bridge: models and bodies change, the relationship stays |
@@ -133,7 +161,7 @@ No horizon depends on the next one. H0 works without anyone's approval. See [roa
 
 ## Status
 
-**Developed in the open from day one. The pieces below are tested; the assistant they add up to is still a vision.** The [prototype](prototype/README.md) folder holds only what runs and has been tested:
+**Developed in the open from day one. The pieces below are tested; the estate and the assistant they add up to are still research and vision.** The [prototype](prototype/README.md) folder holds only what runs and has been tested:
 - the [relationship memory](prototype/relationship-memory/), format v0.5. An earlier version (v0.2) was read correctly by models from three vendors; v0.5 has not been retested on them yet. **Grok included:** the Grok model, through Grok in X, answered the memory test 5/5 on 2026-12-07, like Claude and an OpenAI model ([evidence](prototype/relationship-memory/evidence/2026-12-07_grok_x/));
 - the [galo-memory plugin](plugins/galo-memory/), experimental, not yet run in Grok Build;
 - [Rose on Telegram](prototype/telegram-rose/), tested on a fake Telegram server; no real bot yet;

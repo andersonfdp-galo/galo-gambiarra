@@ -1,4 +1,6 @@
 # GALO GAMBIARRA: From Artificial Intelligence to Lifelong Human Assistance
+
+> **Earlier formulation (written before 2026-12-17).** This page describes the personal-assistant framing of GALO GAMBIARRA. Since 2026-12-17 the project presents itself as research on personal knowledge sovereignty, with the assistant as the interface and a technological ambition ([README](../../README.md), [RESEARCH.md](../../RESEARCH.md)). Kept unchanged as part of the project's history.
 *Strategic brief: where GALO is going. Read it together with the [technical brief](TECHNICAL_BRIEF.md) on what works today. Independent, open-source project, not affiliated with xAI, X or any company named here. Each claim is marked* **[works today]**, **[being built]** *or* **[vision]**.
 
 ## 1. The opportunity

@@ -1,20 +1,24 @@
 # Architecture (conceptual, v0.2)
 
-**GrokBot-first · human-centered · model-independent · local-first · offline-capable · cloud-enhanced**
+**Knowledge estate at the core · human-centered · model-independent · Grok as the first planned deployment target · local-first · offline-capable · cloud-enhanced**
 
 ```
             HUMAN  (speaks naturally: "that light is too strong, make it bluish")
               │
    ┌──────────▼───────────┐
-   │ 1. RELATIONSHIP      │  memory owned by the human: survives a change of model, device, vendor or plan
+   │ 0. KNOWLEDGE ESTATE  │  what the person knows, with basis, failures, limits, unknowns and terms (proposal 0.2)
+   ├──────────────────────┤
+   │ 1. RELATIONSHIP      │  memory about the human, under their control: survives a change of model, device, vendor or plan
    ├──────────────────────┤
    │ 2. INTENTION         │  imprecise language → verifiable goal (+ asks back only when it must)
    ├──────────────────────┤
-   │ 3. ORCHESTRATION     │  GrokBot-first; calls other AIs when better; tools before tokens
+   │ 3. ORCHESTRATION     │  Grok first (planned); other AIs when better; tools before tokens
    │    + CONTINUITY      │  missions, results, reviews and pending actions survive outages and restarts
    ├──────────────────────┤
    │ 4. ACTION            │  apps, devices, vehicles, robots, publishing
    └──────────────────────┘
+   Layer 0 is the persistent foundation: it is the person's, and every layer above, the assistant
+   included, should be replaceable without losing it. Layers 1 to 4 are the assistant (the interface).
    cross-cutting:  GAMBIARRA (find/adapt/build the missing solution, then test)
                    PICO      (independent review, delivery, lasting learning)
 ```
@@ -93,6 +97,7 @@ We do not reinvent synchronization. The local-first principles (Kleppmann, Wiggi
 
 | Component | What it does | Author | State |
 |---|---|---|---|
+| [Knowledge estate](../../prototype/knowledge-estate/) (added 2026-12-15) | Proposed format 0.2 for knowledge that comes from a person: claim, certainty, basis, context, reasoning, attempts, limits, unknowns, terms; a checker that fails a recovered copy or a transfer on structural losses and flags reworded text for the holder | GARRA, reviewed by Codex | **Proposal**: 70 tests; one fictional record; checks structure, not meaning; one small reconstruction run ([results](../../prototype/knowledge-estate/runs/RESULTS.md)) |
 | [Relationship memory](../../prototype/relationship-memory/) | Open Markdown format, classification, history (supersede / revoke), hash-verified export/import, model-neutral context pack | GARRA | **Exists**: format v0.5 (validity windows, named exceptions, owner's time zone), 50 tests; a v0.2 pack was answered 5/5 by Claude, an OpenAI model and Grok (via Grok in X) on 2026-12-07; v0.5 not yet retested on models |
 | Continuity transport | Durable local inbox: versioned envelopes, recipients, result→review links, receipts, deduplication, export/import | Codex | **Exists** outside this repository (8 tests); to be added by its author |
 | Bridge v1 | Person's request → memory pack → executor → independent reviewer of another vendor → executor decides per point (incorporate / contest / ask the person) → second review → delivery | GARRA | **Experimental, 3 real rounds** ([evidence](../../prototype/relationship-memory/evidence/2026-12-07_bridge_v1/)): 1 human intervention, 0 manual hand-offs, history kept across runs, restricted content blocked in the request itself |

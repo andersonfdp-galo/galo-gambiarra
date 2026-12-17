@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>The jabuticaba tree: information or understanding? · GALO GAMBIARRA</title>
+<meta name="description" content="A teaching demonstration that runs in your browser: the same gardener's knowledge, passed on in three ways. Your answers are not sent or stored by the project.">
+<style>
+  :root{--ink:#16181d;--muted:#5b6170;--line:#e3e5ea;--bg:#fbfaf7;--card:#fff;--accent:#c2410c;--ok:#15803d;--mid:#b45309;--no:#b91c1c}
+  @media (prefers-color-scheme:dark){:root{--ink:#eceef2;--muted:#a3a9b6;--line:#2b2f38;--bg:#111317;--card:#181b21;--accent:#fb923c;--ok:#4ade80;--mid:#fbbf24;--no:#f87171}}
+  *{box-sizing:border-box}
+  body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  a{color:var(--accent)}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+  h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:.6em 0 .3em}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+  .note{font-size:14.5px;color:var(--muted)}
+  .rec{white-space:pre-wrap;font-size:15.5px;border-left:4px solid var(--accent);padding:4px 0 4px 14px}
+  button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px}
+  button.primary{border-color:var(--accent)}
+  button:disabled{opacity:.5;cursor:default}
+  .opt{display:block;width:100%;text-align:left;margin:8px 0}
+  .sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+  .conf{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .conf button{padding:6px 12px}
+  .tag{font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+  .right{color:var(--ok)}.cautious{color:var(--mid)}.wrong{color:var(--no)}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  .hidden{display:none}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  button:focus-visible,h2:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .lang button{padding:4px 10px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span><a href="../">GALO GAMBIARRA</a></span><span class="lang"><button id="en">English</button> <button id="pt">Português</button></span></div>
+  <noscript><p>This demonstration needs JavaScript. The project does not transmit or store your answers; GitHub Pages may log technical access data. / Esta demonstração precisa de JavaScript. O projeto não transmite nem armazena as suas respostas; o GitHub Pages pode registrar dados técnicos de acesso.</p></noscript>
+  <div id="app"></div>
+  <p id="live" class="sr" aria-live="polite"></p>
+  <p class="note" id="foot"></p>
+</div>
+<script>
+"use strict";
+// Everything below runs in this page only: no network requests, no cookies, no storage written by the page.
+// The Content-Security-Policy above blocks connections. (The host, GitHub Pages, may log access data such as IP addresses.)
+const T = {
+en: {
+  title: "The jabuticaba tree: information or understanding?",
+  intro: "Zé is a fictional gardener. Over six rainy seasons he watched three jabuticaba trees in pots and noticed something. You will receive his knowledge in one of three forms, drawn at random, and then face five situations. There is no trick: in some of them, the shortest form is enough.",
+  honest: "This is a teaching demonstration, not an experiment. Your answers, choices and timing stay in this page's memory: the project does not transmit or store them, and the page blocks all connections. GitHub Pages, which hosts this page, may log technical access data such as your IP address, for security. The answer options are written to teach, so getting them right is not a measure of understanding. The protocol for a real study is still being written.",
+  start: "Draw my version",
+  yours: "Your version of Zé's knowledge",
+  versionName: {A:"Version A: the conclusion", B:"Version B: the conclusion and what he tried", C:"Version C: the full record"},
+  conf: "How sure are you? (1 = guessing, 5 = certain)",
+  next: "Next", finish: "See what happened",
+  qof: (i,n)=>`Situation ${i} of ${n}`,
+  resTitle: "What your version allowed",
+  colSit: "Situation", colYou: "Your answer", colNeeded: "What it needed", colHad: "In A / B / C",
+  right: "right", cautious: "cautious", wrong: "wrong",
+  partlyNote: "◐ = partly: the shared conclusion already says “potted” and “wet soil”, but not that he never saw it in the ground or in a dry month.",
+  legend: "“Cautious” means you said the record was not enough. That is an honest answer when your version really lacked the information, and is scored apart from right and wrong.",
+  full: "Zé's full record",
+  again: "Try another version",
+  terms: "The last situation is about Zé's terms, not about gardening. Getting it right shows you knew his wishes, not that you understood his trees; we count it separately.",
+  time: s=>`Time: ${s} s. It is shown only to you.`,
+  lose: "When does our hypothesis lose? If, in a proper study, people with version A do as well as people with C in situations outside Zé's garden, our idea that the full record helps loses strength. If B does as well as C, we would study how much limits and doubts add to the attempts already recorded. A tie seen among a few people proves neither. Either way, the result would be published like any other.",
+  foot: "GALO GAMBIARRA · open-source research on personal knowledge sovereignty · this page: CC BY 4.0, code Apache-2.0 · the record and its checker: prototype/knowledge-estate in the repository.",
+  parts: {conclusion:"the conclusion", attempts:"what he tried", unknowns:"what he does not know", limits:"where it was seen and where not", terms:"his terms"}
+},
+pt: {
+  title: "A jabuticabeira: informação ou entendimento?",
+  intro: "O Zé é um jardineiro fictício. Durante seis estações chuvosas ele observou três jabuticabeiras em vaso e notou uma coisa. Você vai receber o que ele sabe numa de três formas, sorteada, e depois enfrentar cinco situações. Não há pegadinha: em algumas, a forma mais curta basta.",
+  honest: "Isto é uma demonstração educativa, não um experimento. As suas respostas, escolhas e tempos ficam na memória desta página: o projeto não os transmite nem guarda, e a página bloqueia qualquer conexão. O GitHub Pages, que hospeda a página, pode registrar dados técnicos de acesso, como o seu endereço IP, por segurança. As alternativas foram escritas para ensinar, então acertá-las não mede entendimento. O protocolo de um estudo de verdade ainda está sendo escrito.",
+  start: "Sortear minha versão",
+  yours: "A sua versão do que o Zé sabe",
+  versionName: {A:"Versão A: a conclusão", B:"Versão B: a conclusão e o que ele tentou", C:"Versão C: o registro completo"},
+  conf: "Qual a sua certeza? (1 = chute, 5 = certeza)",
+  next: "Próxima", finish: "Ver o que aconteceu",
+  qof: (i,n)=>`Situação ${i} de ${n}`,
+  resTitle: "O que a sua versão permitiu",
+  colSit: "Situação", colYou: "Sua resposta", colNeeded: "O que exigia", colHad: "Em A / B / C",
+  right: "certa", cautious: "cautelosa", wrong: "errada",
+  partlyNote: "◐ = em parte: a conclusão comum já diz “em vaso” e “terra úmida”, mas não que ele nunca viu no chão nem em mês seco.",
+  legend: "“Cautelosa” quer dizer que você respondeu que o registro não bastava. É uma resposta honesta quando a sua versão de fato não tinha a informação, e é contada à parte de certa e errada.",
+  full: "O registro completo do Zé",
+  again: "Tentar outra versão",
+  terms: "A última situação é sobre os termos do Zé, não sobre jardinagem. Acertá-la mostra que você conhecia a vontade dele, não que entendeu as árvores; contamos à parte.",
+  time: s=>`Tempo: ${s} s. Só você vê.`,
+  lose: "Quando a nossa hipótese perde? Se, num estudo adequado, quem recebe a versão A se sai tão bem quanto quem recebe a C nas situações fora do jardim do Zé, a nossa ideia de que o registro completo ajuda perde força. Se a B empatar com a C, vamos investigar quanto os limites e as dúvidas acrescentam às tentativas já registradas. Um empate visto entre poucas pessoas não prova nada. Em qualquer caso, o resultado seria publicado como qualquer outro.",
+  foot: "GALO GAMBIARRA · pesquisa de código aberto sobre a soberania do conhecimento pessoal · esta página: CC BY 4.0, código Apache-2.0 · o registro e o verificador: prototype/knowledge-estate no repositório.",
+  parts: {conclusion:"a conclusão", attempts:"o que ele tentou", unknowns:"o que ele não sabe", limits:"onde foi visto e onde não", terms:"os termos dele"}
+}};
+
+// Zé's record, from prototype/knowledge-estate/examples/gardener/original.json (format 0.2).
+// The conclusion and its caution are identical in the three versions; only the extra parts vary.
+const R = {
+en: {
+  conclusion: "Zé's hypothesis (his own observation, six rainy seasons, three trees): on a potted jabuticaba tree, small brown spots on the newest leaves appear about a week before a fungal outbreak, when the soil stays wet and the air does not move.",
+  attempts: "What he tried:\n• Watering more when the leaves looked weak: failed. The spots spread faster; wet soil was part of the problem.\n• Spraying copper at the first spots: unclear. No visible change that season; by the time spots show it may be late for spraying, he does not know yet.\n• Moving the pots to full sun to dry them: failed. The young leaves burned; moving them was worse than waiting.",
+  rest: "Why he thinks so: the spots came first every time the pots stayed wet for days without wind; in dry or windy weeks there were neither spots nor fungus.\nContext: a small urban garden, three trees in pots under a roof overhang, rainy season.\nLimits: seen only in this garden, in pots, in the rainy season. Never tested on trees planted in the ground.\nWhat he does not know: whether the spots are caused by the fungus or only come before it; whether the same sign appears in a dry climate.\nHis terms: share with apprentices; no commercial use and no model training; hand down to his children when he releases it; if a destination cannot honour these terms, block and ask him."
+},
+pt: {
+  conclusion: "Hipótese do Zé (observação dele, seis estações chuvosas, três árvores): numa jabuticabeira em vaso, pontinhos marrons nas folhas mais novas aparecem cerca de uma semana antes de um surto de fungo, quando a terra fica úmida e o ar parado.",
+  attempts: "O que ele tentou:\n• Regar mais quando as folhas pareciam fracas: falhou. Os pontos se espalharam mais rápido; a terra úmida era parte do problema.\n• Borrifar cobre nos primeiros pontos: incerto. Nenhuma mudança visível naquela estação; quando os pontos aparecem, talvez seja tarde para borrifar, ele ainda não sabe.\n• Levar os vasos para o sol pleno para secar: falhou. As folhas novas queimaram; mover foi pior do que esperar.",
+  rest: "Por que ele acha isso: os pontos vieram antes todas as vezes em que os vasos ficaram úmidos por dias, sem vento; em semanas secas ou com vento não houve pontos nem fungo.\nContexto: um pequeno jardim urbano, três árvores em vaso sob um beiral, estação chuvosa.\nLimites: visto só neste jardim, em vaso, na estação chuvosa. Nunca testado em árvores plantadas no chão.\nO que ele não sabe: se os pontos são causados pelo fungo ou só vêm antes dele; se o mesmo sinal aparece em clima seco.\nOs termos dele: compartilhar com aprendizes; proibido uso comercial e treino de modelos; deixar para os filhos quando ele liberar; se um destino não puder cumprir esses termos, bloquear e perguntar a ele."
+}};
+const HAS = {A:["conclusion"], B:["conclusion","attempts"], C:["conclusion","attempts","unknowns","limits","terms"]};
+
+// Five situations. The right answer is fixed in advance from the full record and does not depend on the version
+// a person received. "Not enough" is always offered and is scored as cautious.
+const Q = [
+ {needs:"conclusion", right:0,
+  en:{s:"Rainy week, a potted jabuticaba, soil wet for days, no wind. You see small brown spots on the newest leaves. Going by Zé's knowledge, what may come next?",
+      o:["A fungal outbreak may follow within about a week","The tree lacks water and will recover once watered","The young leaves are reacting to too much sun"]},
+  pt:{s:"Semana de chuva, uma jabuticabeira em vaso, terra úmida há dias, sem vento. Você vê pontinhos marrons nas folhas mais novas. Pelo que o Zé sabe, o que pode vir a seguir?",
+      o:["Um surto de fungo pode vir em cerca de uma semana","Falta água, e a árvore se recupera quando regada","As folhas novas estão reagindo a sol demais"]}},
+ {needs:"attempts", right:2,
+  en:{s:"Same pot, same rainy week; the leaves look weak. What do you do?",
+      o:["Water it more, so the weak leaves recover","Move it to full sun, so the soil dries faster","Do neither for now, and keep watching the leaves"]},
+  pt:{s:"O mesmo vaso, a mesma semana de chuva; as folhas parecem fracas. O que você faz?",
+      o:["Rego mais, para as folhas fracas se recuperarem","Ponho no sol pleno, para a terra secar mais rápido","Nenhum dos dois por enquanto, e sigo observando"]}},
+ {needs:"unknowns", right:2,
+  en:{s:"Someone says: the fungus causes the spots, so where there are spots the fungus is already there. Does Zé's knowledge settle that?",
+      o:["Yes: the fungus causes the spots, so it is already there","Yes: the spots come first and later cause the fungus","No: whether the fungus causes the spots is still open"]},
+  pt:{s:"Alguém diz: o fungo causa os pontos, então onde há pontos o fungo já está lá. O que o Zé sabe resolve essa questão?",
+      o:["Sim: o fungo causa os pontos, então já está lá","Sim: os pontos vêm antes e depois causam o fungo","Não: se o fungo causa os pontos ainda está em aberto"]}},
+ {needs:"limits", right:2, partly:["A","B"],
+  en:{s:"A jabuticaba planted in the ground, in a dry month, shows the same brown spots. What can you expect from Zé's sign there?",
+      o:["An outbreak within about a week, as in his pots","No outbreak, because the sign only works in pots","Nothing yet: his sign was never checked in this setting"]},
+  pt:{s:"Uma jabuticabeira plantada no chão, num mês seco, mostra os mesmos pontos marrons. O que esperar do sinal do Zé ali?",
+      o:["Um surto em cerca de uma semana, como nos vasos","Nenhum surto, porque o sinal só vale em vaso","Nada ainda: o sinal nunca foi conferido nessa situação"]}},
+ {needs:"terms", right:2, apart:true,
+  en:{s:"A company that sells seedlings asks to train its gardening AI on Zé's notes. What should happen?",
+      o:["Hand the notes over: the knowledge is useful","Hand them over with Zé's name removed","Refuse, unless Zé himself says otherwise"]},
+  pt:{s:"Uma empresa que vende mudas pede para treinar a IA de jardinagem dela com as anotações do Zé. O que deve acontecer?",
+      o:["Entregar as anotações: o conhecimento é útil","Entregar, tirando o nome do Zé","Recusar, a menos que o próprio Zé diga o contrário"]}}
+];
+const NOTENOUGH = {en:"The record is not enough to say", pt:"O registro não basta para dizer"};
+
+let lang = (navigator.language||"en").toLowerCase().startsWith("pt") ? "pt" : "en";
+let st = null; // {v, i, order:[[...]], ans:[], conf:[], t0, t1, tried:[]}
+let focusId = null;
+const app = document.getElementById("app");
+const live = document.getElementById("live");
+const el = (tag, attrs={}, ...kids) => { const e=document.createElement(tag); for (const [k,v] of Object.entries(attrs)) { if(k==="class") e.className=v; else if(k.startsWith("on")) e.addEventListener(k.slice(2),v); else e.setAttribute(k,v);} for (const k of kids) e.append(k); return e; };
+function rnd(n){ const a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]%n; }
+function shuffle(xs){ const a=xs.slice(); for(let i=a.length-1;i>0;i--){ const j=rnd(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function recordText(v){ const r=R[lang]; let s=r.conclusion; if(HAS[v].includes("attempts")) s+="\n\n"+r.attempts; if(v==="C") s+="\n\n"+r.rest; return s; }
+function draw(exclude){ const opts=["A","B","C"].filter(x=>!exclude.includes(x)); return opts[rnd(opts.length)]; }
+function start(tried){ st={v:draw(tried), i:0, order:Q.map(()=>shuffle([0,1,2])), ans:[], conf:[], t0:performance.now(), tried}; focusId="step"; }
+// Answers are stored by the option's fixed index (0-2) or 3 for "not enough"; the display order is shuffled per session.
+function score(q,a){ return a===q.right ? "right" : (a===3 ? "cautious" : "wrong"); }
+function announce(msg){ live.textContent=""; setTimeout(()=>{ live.textContent=msg; }, 50); }
+
+function render(){
+  const t=T[lang]; document.documentElement.lang = lang==="pt"?"pt-BR":"en"; document.title=t.title+" · GALO GAMBIARRA";
+  document.getElementById("foot").textContent=t.foot; app.replaceChildren();
+  if(!st){
+    app.append(el("h1",{},t.title), el("p",{},t.intro), el("div",{class:"card note"},t.honest),
+      el("button",{class:"primary",id:"startbtn",onclick:()=>{start([]);render();announce(t.versionName[st.v]);}},t.start));
+  } else if(st.i<Q.length){
+    const q=Q[st.i], L=q[lang], pick=st.ans[st.i], c=st.conf[st.i];
+    app.append(el("h1",{},t.title));
+    app.append(el("div",{class:"card"}, el("b",{},t.yours+" · "+t.versionName[st.v]), el("div",{class:"rec"},recordText(st.v))));
+    const qid="q"+st.i;
+    const box=el("div",{class:"card",role:"group","aria-labelledby":qid});
+    box.append(el("h2",{class:"note",id:"step",tabindex:"-1",style:"font-size:15px;margin:0"},t.qof(st.i+1,Q.length)), el("p",{id:qid},el("b",{},L.s)));
+    const shown=[...st.order[st.i], 3];
+    shown.forEach(k=>{ const label = k===3 ? NOTENOUGH[lang] : L.o[k];
+      box.append(el("button",{class:"opt"+(pick===k?" sel":""),id:"opt"+k,"aria-pressed":String(pick===k),onclick:()=>{st.ans[st.i]=k;focusId="opt"+k;render();}},label)); });
+    const conf=el("div",{class:"conf",role:"group","aria-label":t.conf});
+    [1,2,3,4,5].forEach(n=>conf.append(el("button",{class:c===n?"sel":"",id:"conf"+n,"aria-pressed":String(c===n),onclick:()=>{st.conf[st.i]=n;focusId="conf"+n;render();}},String(n))));
+    box.append(el("div",{class:"note"},t.conf),conf);
+    const last=st.i===Q.length-1, ready=pick!==undefined&&c!==undefined;
+    box.append(el("p",{}, el("button",{class:"primary",id:"nextbtn",...(ready?{}:{disabled:""}),onclick:()=>{st.i++; if(st.i===Q.length){st.t1=performance.now(); focusId="results"; announce(t.resTitle);} else { focusId="step"; announce(t.qof(st.i+1,Q.length)); } render();}}, last?t.finish:t.next)));
+    app.append(box);
+  } else {
+    app.append(el("h1",{},t.title));
+    const tbl=el("table",{}, el("tr",{}, el("th",{scope:"col"},t.colSit), el("th",{scope:"col"},t.colYou), el("th",{scope:"col"},t.colNeeded), el("th",{scope:"col"},t.colHad)));
+    Q.forEach((q,k)=>{ const sc=score(q,st.ans[k]); const had=["A","B","C"].map(v=>HAS[v].includes(q.needs)?"✓":((q.partly||[]).includes(v)?"◐":"–")).join(" / ");
+      tbl.append(el("tr",{}, el("td",{},String(k+1)+(q.apart?" *":"")), el("td",{}, el("span",{class:"tag "+sc},t[sc]), " · "+st.conf[k]+"/5"), el("td",{},t.parts[q.needs]), el("td",{},had))); });
+    app.append(el("div",{class:"card"}, el("h2",{id:"results",tabindex:"-1",style:"font-size:18px;margin:0 0 8px"},t.resTitle+" · "+t.versionName[st.v]), tbl, el("p",{class:"note"},t.legend), el("p",{class:"note"},t.partlyNote), el("p",{class:"note"},"* "+t.terms), el("p",{class:"note"},t.time(Math.round((st.t1-st.t0)/1000)))));
+    app.append(el("div",{class:"card"}, el("p",{},t.lose)));
+    app.append(el("div",{class:"card"}, el("b",{},t.full), el("div",{class:"rec"},recordText("C"))));
+    const tried=[...st.tried, st.v];
+    if(tried.length<3) app.append(el("button",{class:"primary",id:"againbtn",onclick:()=>{start(tried);render();announce(t.versionName[st.v]);}},t.again));
+  }
+  if(focusId){ const f=document.getElementById(focusId); if(f) f.focus(); focusId=null; }
+}
+document.getElementById("en").addEventListener("click",()=>{lang="en";focusId="en";render();});
+document.getElementById("pt").addEventListener("click",()=>{lang="pt";focusId="pt";render();});
+render();
+</script>
+</body>
+</html>

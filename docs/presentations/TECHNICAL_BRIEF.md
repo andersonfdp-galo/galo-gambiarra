@@ -1,4 +1,6 @@
 # GALO GAMBIARRA: the person's memory, in every assistant
+
+> **Earlier formulation (written before 2026-12-17).** This page describes the personal-assistant framing of GALO GAMBIARRA. Since 2026-12-17 the project presents itself as research on personal knowledge sovereignty, with the assistant as the interface and a technological ambition ([README](../../README.md), [RESEARCH.md](../../RESEARCH.md)). Kept unchanged as part of the project's history.
 *Technical brief, 2 minutes: what works today. Read it together with the [strategic brief](STRATEGIC_BRIEF.md) on where GALO is going. Independent, open-source project (Apache-2.0 / CC BY 4.0). Not affiliated with xAI, X or any company named here. Updated 2026-12-09.*
 
 ## The gap

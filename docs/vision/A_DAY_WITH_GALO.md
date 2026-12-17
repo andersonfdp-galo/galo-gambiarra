@@ -1,5 +1,7 @@
 # A day with GALO
 
+> **Earlier formulation (written before 2026-12-17).** This page describes the personal-assistant framing of GALO GAMBIARRA. Since 2026-12-17 the project presents itself as research on personal knowledge sovereignty, with the assistant as the interface and a technological ambition ([README](../../README.md), [RESEARCH.md](../../RESEARCH.md)). Kept unchanged as part of the project's history.
+
 **Illustrative scenes of the intended experience, not features the prototype has shown.** The right-hand column says honestly how far each scene is from today.
 
 One person, one relationship, many devices. The assistant is not on the phone or in the car. It *shows up* through whatever is at hand.

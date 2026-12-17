@@ -435,10 +435,24 @@ class PagesCiteTheCount(unittest.TestCase):
             "prototype/knowledge-estate/README.md": r"(\d+) unit tests",
             "prototype/README.md": r"Proposal 0\.2[^\n]*?(\d+) unit tests",
             "RESEARCH.md": r"knowledge-estate\]\(prototype/knowledge-estate/\): (\d+) unit tests",
+            "docs/llms.txt": r"(\d+) tests on a fictional gardener",
+            "docs/index.html": r"(\d+) tests, CI; one fictional record",
+            "EXECUTIVE_SUMMARY.md": r"Proposal\*\*: (\d+) tests, CI",
+            "docs/architecture/ARCHITECTURE.md": r"\*\*Proposal\*\*: (\d+) tests; one fictional",
         }
-        for page, pat in pages.items():
+        # One pattern per citation in the READMEs; every pattern must find its citation.
+        cites = [
+            ("README.md", r"tests\s+# (\d+) tests\n"),
+            ("README.md", r"proposal 0\.2: [^\n]*?; (\d+) tests on a fictional gardener"),
+            ("README.md", r"\*\*Proposal 0\.2\*\* \(\[knowledge-estate\]\(prototype/knowledge-estate/\)\): (\d+) tests"),
+            ("README.pt-BR.md", r"tests\s+# (\d+) testes\n"),
+            ("README.pt-BR.md", r"proposta 0\.2: [^\n]*?; (\d+) testes sobre um jardineiro"),
+            ("README.pt-BR.md", r"\*\*Proposta 0\.2\*\* \(\[knowledge-estate\]\(prototype/knowledge-estate/\)\): (\d+) testes"),
+        ]
+        checks = list(pages.items()) + cites
+        for page, pat in checks:
             found = re.findall(pat, (repo / page).read_text(encoding="utf-8"))
-            self.assertTrue(found, f"{page}: no count found")
+            self.assertTrue(found, f"{page}: no count found for {pat}")
             for k in found:
                 self.assertEqual(int(k), n, f"{page} says {k}; the suite has {n}")
 

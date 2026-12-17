@@ -1,5 +1,7 @@
 # Roadmap
 
+> **Earlier formulation (written before 2026-12-17).** This page describes the personal-assistant framing of GALO GAMBIARRA. Since 2026-12-17 the project presents itself as research on personal knowledge sovereignty, with the assistant as the interface and a technological ambition ([README](../README.md), [RESEARCH.md](../RESEARCH.md)). Kept unchanged as part of the project's history.
+
 | Horizon | Goal | Done when | State (2026-12-07) |
 |---|---|---|---|
 | **H0** | Relationship memory in an open, exportable format | Exported and re-imported into another model, **including Grok** | **In progress:** format v0.5 with history, validity windows and named exceptions, 50 tests ([prototype](../prototype/relationship-memory/)); the same pack read correctly by Claude, an OpenAI model and Grok (via Grok in X, 2026-12-07); Grok Bot test [ready to run](../experiments/grokbot-first-test/), not run (updated 2026-12-09) |

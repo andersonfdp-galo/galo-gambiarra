@@ -1,5 +1,7 @@
 # The vision: an assistant as the human front door to an ecosystem
 
+> **Earlier formulation (written before 2026-12-17).** This page describes the personal-assistant framing of GALO GAMBIARRA. Since 2026-12-17 the project presents itself as research on personal knowledge sovereignty, with the assistant as the interface and a technological ambition ([README](../../README.md), [RESEARCH.md](../../RESEARCH.md)). Kept unchanged as part of the project's history.
+
 **Read this as a vision, not a product sheet.** Each row states what is **available** today, what is **in development** and what is **our hypothesis**. No integration below exists or has been announced as part of this project. This project is not affiliated with any of these companies. Sources and verification status are in [research/SOURCES.md](../../research/SOURCES.md).
 
 | Piece | What it could bring to a personal assistant | Status of the piece | GALO integration |

@@ -1,5 +1,7 @@
 # Zero stars. A hundred-year horizon.
 
+> **Earlier formulation (written before 2026-12-17).** This vision statement speaks of the personal assistant. Since 2026-12-17 the project presents itself as research on personal knowledge sovereignty, with the assistant as the interface and a technological ambition ([README](../../README.md), [RESEARCH.md](../../RESEARCH.md)). The hundred-year horizon applies even more to what a person knows. Kept unchanged as part of the project's history.
+
 *Vision statement, 2026-12-09. Words of the project owner and CaciqueIA, edited by GARRA. The examples are **product requirements**, not features the prototype already has ([what runs today](../../README.md)).*
 
 Recognizing the potential of Google today is easy. Recognizing it in 1996, when it was BackRub, a research project at Stanford that ranked web pages, took vision.

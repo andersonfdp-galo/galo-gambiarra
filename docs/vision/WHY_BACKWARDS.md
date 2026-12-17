@@ -1,5 +1,7 @@
 # Why make a rocket fly backwards?
 
+> **Earlier formulation (written before 2026-12-17).** This page describes the personal-assistant framing of GALO GAMBIARRA. Since 2026-12-17 the project presents itself as research on personal knowledge sovereignty, with the assistant as the interface and a technological ambition ([README](../../README.md), [RESEARCH.md](../../RESEARCH.md)). Kept unchanged as part of the project's history.
+
 *Vision note, 2026-12-09. The owner raised the question, CaciqueIA developed it, and GARRA investigated it and added a counterpoint. Claims are marked **[evidence]**, **[hypothesis]** or **[vision]**.*
 
 "Why land a rocket when rockets go up?" judges an invention by its first link. The value lies further along the chain.

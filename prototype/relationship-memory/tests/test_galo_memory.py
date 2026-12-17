@@ -479,6 +479,8 @@ COUNT_CITED = {
     "docs/architecture/ARCHITECTURE.md": r"v0\.5[^\n]*?(\d+) tests",
     "plugins/galo-memory/README.md": r"memory tool's (\d+)",
     "docs/index.html": r"(\d+) tests, CI; read correctly",
+    "README.md": r"relationship memory\]\(prototype/relationship-memory/\) \((\d+) tests\)",
+    "README.pt-BR.md": r"relacionamento portátil\]\(prototype/relationship-memory/\) \((\d+) testes\)",
 }
 
 

@@ -3,9 +3,11 @@
 *Independent, open-source project (Apache-2.0). Not affiliated with xAI, X, SpaceX, Tesla or any company named here.*
 
 ## The thesis
-The AI race is a race for the best model. A second race matters at least as much: the race for **the relationship between people and technology**. The model race is won by answering best; the relationship race by understanding the person, staying with them through life, and connecting them to whatever technology helps.
+**What happens to everything a person knows that the internet has never known?** GALO GAMBIARRA is open-source research on personal knowledge sovereignty: how people can record what they know with its basis, failures, limits and doubts, decide who may use it, and pass it on across generations, organisations and AI providers ([RESEARCH.md](RESEARCH.md)). Principle: models should be replaceable; people should stay in control of their knowledge. Hypothesis, not yet measured: much of that knowledge was never published and may be lost with the person. Whether it can be an asset for its holder is a research question.
 
-**Grok doesn't have to win every benchmark to become the interface between people and technology.** An assistant trusted with the relationship (which belongs to the person) can call any intelligence, including a competitor's, when it is better for the task.
+**The assistant is the way in.** The AI race is a race for the best model. A second race matters at least as much: the race for **the relationship between people and technology**. The model race is won by answering best; the relationship race by understanding the person, staying with them through life, and connecting them to whatever technology helps.
+
+**For the assistant layer, Grok doesn't have to win every benchmark to become the interface between people and technology.** An assistant trusted with the relationship (which belongs to the person) can call any intelligence, including a competitor's, when it is better for the task.
 
 ## The problem
 Most people will never read a manual, configure an agent or write a prompt. The capability of AI, cars, robots and connected homes stops at that point. Each device brings its own assistant, and each starts from zero.
@@ -22,7 +24,8 @@ Most people will never read a manual, configure an agent or write a prompt. The 
 ## What exists today (verifiable in this repository)
 | Component | State |
 |---|---|
-| Relationship memory: open format v0.5 with history, validity windows, hash-verified export/import, data classification | **Exists**: 50 tests, CI. Read correctly by models from three vendors (Claude, OpenAI, Grok) |
+| Knowledge estate: proposed format 0.2 for knowledge that comes from a person (certainty, basis, failed attempts, reasoning, limits, unknowns, terms) and a checker for copies and transfers | **Proposal**: 70 tests, CI; one fictional record; the checker catches structural losses, not meaning. One small reconstruction run: 0/4 on the original protocol, then 2/2 whole and 0/2 compressed records on the historical checker |
+| Relationship memory: open format v0.5 with history, validity windows, hash-verified export/import, data classification | **Exists**: 50 tests, CI. An earlier version (v0.2) was read correctly by models from three vendors (Claude, OpenAI, Grok), one run each; v0.5 not yet retested |
 | Bridge between agents: request → memory → executor → independent reviewer of another vendor → the executor answers each point → second review → delivery | **Experimental**, several real rounds; 1 human intervention, 0 messages carried by hand |
 | Privacy by design: restricted data never leaves; executors see only what the task needs and nothing of the owner's accounts | **Tested**, including a real problem our trials found and fixed |
 | Offline continuity (local-first) | **Designed**; implementation in progress |

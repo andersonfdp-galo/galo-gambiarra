@@ -64,7 +64,7 @@ The core is not a model and not a platform. It is **the person's records, kept i
 
 **Providers are replaceable implementations.** Models from three vendors (Claude, OpenAI, Grok) have read the same memory. The chat prototype already switches its model with one setting (`ROSE_EXECUTOR=claude` or `codex`).
 
-**On "GrokBot-first".** The project began as a response to the [Grok for Builders](https://grok.com/builders) programme. The [README](README.md) presents Grok Bot as the first place to deploy, with an argument addressed to that programme: the platform that hosts the relationship benefits even when another model does the work. That is one deployment strategy, not a dependency of the core. The project is not affiliated with or endorsed by any vendor.
+**On "GrokBot-first".** The project began as a response to the [Grok for Builders](https://grok.com/builders) programme. [GROK_PROGRAM.md](GROK_PROGRAM.md) presents Grok Bot as the first planned place to deploy, with an argument addressed to that programme: the platform that hosts the relationship benefits even when another model does the work. That is one deployment strategy, not a dependency of the core. The project is not affiliated with or endorsed by any vendor.
 
 **What a research grant would fund** is the provider-neutral part: the open formats, the tools to export, check and recover them, the behaviour rules, and the pilot below. The pilot does not need Grok Bot or any single provider: participants keep their records in files they hold, and the study itself moves them between two providers. A Grok Bot deployment, if any, would be a separate track.
 

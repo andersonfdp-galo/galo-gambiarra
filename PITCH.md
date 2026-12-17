@@ -2,6 +2,8 @@
 
 *Independent, open-source project. Not affiliated with xAI, X, SpaceX, Tesla or any company named here. [Português abaixo](#o-elo-que-falta).*
 
+> **Where this pitch sits (2026-12-17).** GALO GAMBIARRA is now presented as research on personal knowledge sovereignty: what happens to everything a person knows that the internet has never known ([README](README.md), [RESEARCH.md](RESEARCH.md)). This pitch describes the personal assistant, which remains the interface and the technological ambition, not the asset itself. Our principle: models should be replaceable; people should stay in control of their knowledge.
+
 ## Why make a rocket fly backwards?
 Because the landing is not the point. Reuse is, then cost, then frequency, then a new industry. Every innovation is judged by its first link and justified by its last. An AI that knows how history turned out still rated the home-sharing site 4/10 and the landing rocket 5/10 "as things stand", and 9/10 looking ahead ([our test](experiments/beyond-the-present/)): **maturity today and potential tomorrow are different questions.** GALO's first link is a light that turns blue. Its last is a daughter asking "how would Dad have solved this?" fifty years from now ([the chain, and where our evidence stops](docs/vision/WHY_BACKWARDS.md)).
 
@@ -41,6 +43,8 @@ O rádio nunca exigiu que alguém soubesse a banda, o formato, o direito autoral
 **Zero estrelas. Um horizonte de cem anos.**
 
 ## O elo que falta
+
+> **Onde este pitch se encaixa (17/12/2026).** O GALO GAMBIARRA agora se apresenta como pesquisa sobre a soberania do conhecimento pessoal: o que acontece com tudo o que uma pessoa sabe e que a internet nunca soube ([README](README.pt-BR.md)). Este pitch descreve o assistente pessoal, que continua sendo a interface e a ambição tecnológica, não o ativo em si. Nosso princípio: os modelos devem ser substituíveis; as pessoas devem continuar no controle do que sabem.
 
 E se o Grok não precisasse ser a inteligência artificial mais inteligente do mundo para se tornar o assistente pessoal mais valioso?
 

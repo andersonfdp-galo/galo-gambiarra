@@ -1,5 +1,7 @@
 # Use cases
 
+> **Earlier formulation (written before 2026-12-17).** This page describes the personal-assistant framing of GALO GAMBIARRA. Since 2026-12-17 the project presents itself as research on personal knowledge sovereignty, with the assistant as the interface and a technological ambition ([README](../README.md), [RESEARCH.md](../RESEARCH.md)). Kept unchanged as part of the project's history.
+
 Each case is a real situation told by the project owner. The assistant succeeds when the human gets the result **without learning the technology**.
 
 | # | Situation | What the human says | What the assistant must do | Horizon |
