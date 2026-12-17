@@ -28,7 +28,7 @@ Most people will never read a manual, configure an agent or write a prompt. The 
 | Relationship memory: open format v0.5 with history, validity windows, hash-verified export/import, data classification | **Exists**: 50 tests, CI. An earlier version (v0.2) was read correctly by models from three vendors (Claude, OpenAI, Grok), one run each; v0.5 not yet retested |
 | Bridge between agents: request → memory → executor → independent reviewer of another vendor → the executor answers each point → second review → delivery | **Experimental**, several real rounds; 1 human intervention, 0 messages carried by hand |
 | Privacy by design: restricted data never leaves; executors see only what the task needs and nothing of the owner's accounts | **Tested**, including a real problem our trials found and fixed |
-| Offline continuity (local-first) | **Designed**; implementation in progress |
+| Offline continuity (local-first) | **Designed**, not built yet |
 | Grok | **First run:** the Grok model answered the memory test 5/5 through Grok in X ([evidence](prototype/relationship-memory/evidence/2026-12-07_grok_x/)) |
 | Grok Bot | **Not yet run.** The [test](experiments/grokbot-first-test/) for persistence, export and forgetting is ready |
 | Devices, TVs, cars, homes | **Vision** |

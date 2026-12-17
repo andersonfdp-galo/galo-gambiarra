@@ -330,7 +330,8 @@ def _main(a: list[str]) -> int:
         if r["failures"]:
             return 1
         if r["review"]:
-            print(f"no structural failures; {len(r['review'])} changed texts await the holder's review (exit 3)")
+            n = len(r["review"])
+            print(f"no structural failures; {n} changed text{'s await' if n > 1 else ' awaits'} the holder's review (exit 3)")
             return 3
         print("no structural failures; no text changed")
         return 0

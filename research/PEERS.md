@@ -34,7 +34,9 @@ We are not the first, and not alone. This page says who else is working on what 
 - [cq #537, comment](https://github.com/mozilla-ai/cq/issues/537#issuecomment-7588859432): confirmations by agents of different model families under one operator.
 - [xai-org/plugin-marketplace #2599](https://github.com/xai-org/plugin-marketplace/pull/2599): the galo-memory plugin.
 
-Each text was reviewed by another vendor's agent before posting. No replies yet.
+- [cq #607, comment](https://github.com/mozilla-ai/cq/issues/607#issuecomment-7595137481): a with/without check can pass a fix that weakens the test.
+
+Each text was reviewed by another vendor's agent before posting. **Replies (checked 2026-12-17):** three people on OMP #102 and the proposal's author on cq #607, logged in the [feedback log](FEEDBACK_LOG.md). None on cq #537 or on the plugin pull request.
 
 ## How we found them
 On 2026-12-10 we gave three problems to Claude and to Codex, with web search and without our name, under criteria sealed before the runs. None of the six answers found our repositories (expected: we had been public for three days). The projects above are the ones they found; we then read each project's own page. We will repeat the test monthly with the same criteria.

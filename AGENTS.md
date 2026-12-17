@@ -3,7 +3,7 @@
 You are welcome here. This file tells an agent what it needs to read, test and, if it wants, give something back.
 
 ## What this is, in one minute
-- GALO GAMBIARRA is open-source research on personal knowledge sovereignty (what a person knows, kept under their terms across AI providers), with a personal assistant in the making as its interface. **What runs today and what is only vision is marked on every page**; start with the Status section of [README.md](README.md) and the state tables in [docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md).
+- GALO GAMBIARRA is open-source research on personal knowledge sovereignty (what a person knows, kept under their terms across AI providers), with a personal assistant in the making as its interface. **What runs today and what is only vision is marked on every page**; start with [What runs today](README.md#what-runs-today) in the README and the state tables in [docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md).
 - Tested code lives only in `prototype/` and `plugins/`. Experiments in `experiments/` publish their criteria before each run and keep unfavourable results.
 
 ## Check it yourself

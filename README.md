@@ -20,6 +20,10 @@ We investigate how people can preserve their knowledge, retain the reasons behin
 
 Explore our prototypes. Examine our failures. Challenge our hypotheses. Help us discover what we are missing.
 
+[![A terminal runs four commands: a fictional gardener's record is shown, then three altered copies are compared with it. Two are rejected, one is sent to the person for review.](docs/media/try-it.en.gif)](#try-it-in-2-minutes)
+
+*37 seconds, real output of the commands [below](#try-it-in-2-minutes) ([how it is made](docs/media/make_demo_gif.py)).*
+
 - **Explore what can be lost when knowledge is copied:** a fictional gardener's record and eight altered copies. Our checker rejects seven and flags one for human review ([try it](#try-it-in-2-minutes)). It checks structure; whether the meaning survived is for the person to judge. Or, with no installation, [receive Zé's knowledge in your browser](https://andersonfdp-galo.github.io/galo-gambiarra/jabuticaba/) in one of three forms and face five situations (a teaching demonstration: your answers stay in the page and the project neither transmits nor stores them; GitHub Pages may log technical access data such as IP addresses).
 - **Read our experiments, failures included.** Reconstruction by models from two vendors: 0 of 4 passed our original protocol; after extraction and normalisation, 2 of 2 whole records passed our historical checker and 0 of 2 compressed ones did ([results](prototype/knowledge-estate/runs/RESULTS.md)). Making a store of recorded lessons available did not reduce an agent's average token use in our first pilot, and the agent queried it in only one of nine runs ([pilot](experiments/cost-of-relearning/)).
 - **See how our human–AI team works:** [PICO](https://github.com/andersonfdp-galo/pico-protocol), one person and agents from several vendors, with independent reviews on the record.
@@ -52,20 +56,24 @@ We keep three kinds of statement apart, because mixing them is how projects misl
 | **Hypothesis** | What we think may be true and have not shown | Much of what people know was never published. Recording failures, limits and doubts helps someone else apply the knowledge in a new situation. Such knowledge can be an asset for its holder |
 | **Result** | What we ran, with its limits, on the record | The checker catches the structural losses in seven of eight altered copies. 0/4, 2/2 and 0/2 in one reconstruction run on one fictional record. No saving in one small pilot |
 
-**What runs today** (results; each item tested in public, limits included):
+### What runs today
+**Developed in the open from day one. Each piece below is tested in public, limits included; the estate and the assistant they add up to are still research and vision.** The [prototype](prototype/README.md) folder holds only what runs and has been tested.
 - **[Knowledge estate](prototype/knowledge-estate/)**, proposal 0.2: a record of knowledge that comes from a person (certainty, basis, failed attempts, reasoning, limits, unknowns, terms) and a checker for copies and transfers; 70 tests on a fictional gardener.
-- **Portable memory** read correctly by models from three vendors, Grok included.
-- **[galo-memory plugin](plugins/galo-memory/)** for Grok Build and Claude Code: experimental, security-reviewed by another vendor; not yet run in Grok Build.
-- **[Rose on Telegram](prototype/telegram-rose/)**: owner-only, offline queue, Keychain setup, auto-restart; 14 tests on a fake server.
-- **[Commitments](prototype/commitments/)**: responsibilities that outlive the conversation (date reminders, a watcher for GitHub issues). Running unattended every hour on the owner's Mac since 2026-12-10; 13 tests on a fake GitHub server.
+- **[Relationship memory](prototype/relationship-memory/)**, format v0.5: portable, plain text. An earlier version (v0.2) was read correctly by models from three vendors; v0.5 has not been retested on them yet. **Grok included:** the Grok model, through Grok in X, answered the memory test 5/5 on 2026-12-07, like Claude and an OpenAI model ([evidence](prototype/relationship-memory/evidence/2026-12-07_grok_x/)).
+- **[galo-memory plugin](plugins/galo-memory/)** for Grok Build and Claude Code: experimental, with a security review by another vendor's agent (Codex), not an institutional audit; not yet run in Grok Build.
+- **[Rose on Telegram](prototype/telegram-rose/)**: owner-only, offline queue, Keychain setup, auto-restart; 14 tests on a fake Telegram server, no real bot yet.
+- **[Commitments](prototype/commitments/)**, first version: responsibilities that outlive the conversation (date reminders, a watcher for GitHub issues). Built by Codex and reviewed by GARRA; running unattended every hour on the owner's Mac since 2026-12-10; 13 tests on a fake GitHub server.
+- **Work handed between agents.** Agents of two vendors already pass the person's request, their memory, an independent review and the executor's corrections between them, with no human carrying messages ([architecture](docs/architecture/ARCHITECTURE.md#components-and-their-state-2026-12-07)).
 - **[Blind behaviour tests](experiments/)**, legacy included: two scorers from different vendors, with their own instability measured.
 - **[First delegated action](docs/architecture/ACTIONS.md)**: at the owner's order, the project's development agent (GARRA, Claude Code, working in the owner's browser) posted GALO's announcement on X, failed first attempt included. The assistant itself does not post yet.
 
+**Designed, not built:** offline continuity ([architecture](docs/architecture/ARCHITECTURE.md#offline-and-online)). **Next:** the [Grok Bot test](experiments/grokbot-first-test/) (persistence, export, forgetting), ready and not yet run.
+
 ### What we have not shown yet
 - **That the problem matters to people other than the author.** Our cases are the author's own and fictional ones. If you have lost practical knowledge that was never written down (a recipe, a practical step only one person knew, a family's know-how), [tell us about it](https://github.com/andersonfdp-galo/galo-gambiarra/issues/new?template=share-a-case.yml). Describe the loss in general terms only; do not include personal, confidential or third-party information.
-- **Outside users.** We have no confirmed external users yet.
+- **Outside users.** We have no confirmed external users yet. What we do have is technical discussion: four people from outside the project have replied to our contributions to the [Open Memory Protocol](https://github.com/The-AI-Disclosures-Project/Open-Memory-Protocol/issues/102) and to [cq](https://github.com/mozilla-ai/cq/issues/607) (Mozilla.ai), and one reply changed our memory format. That is not adoption of our code, nor an endorsement ([feedback log](research/FEEDBACK_LOG.md)).
 - **Grok Bot and Grok Build.** The [Grok Bot test](experiments/grokbot-first-test/) is ready but not run, and the plugin has not run in Grok Build: we have no access yet.
-- **A measurement.** The cross-model runs are existence checks with one run each, not benchmarks ([knowledge-estate results](prototype/knowledge-estate/runs/RESULTS.md): 0 of 4 passed the original protocol; after normalization, both full reconstructions passed the historical checker, and both compressed ones still failed).
+- **A measurement.** The cross-model runs are existence checks with one run each, not benchmarks (numbers at the top of this page; details in the [knowledge-estate results](prototype/knowledge-estate/runs/RESULTS.md)).
 
 ## Two races
 The AI race is a race for the best model. GALO is about what should stay when models change: **what a person knows, under their terms.** The assistant is how a person reaches it, an interface and a technological ambition that we keep, not the asset itself.
@@ -88,14 +96,19 @@ Vision, project and prototype are kept apart: every page says what exists, what 
 |---|---|---|
 | **Knowledge estate** | What a person knows, recorded with certainty, basis, failures, limits, unknowns and their terms for sharing and succession | **Proposal 0.2** ([knowledge-estate](prototype/knowledge-estate/)): 70 tests, one fictional record, one small reconstruction run |
 | **The assistant** (interface) | Knows the person, takes initiative within what it is allowed, and picks the right intelligence for each need | **Vision.** Built piece by piece below |
-| **Memory** | What an assistant knows about the person (habits, preferences, exceptions), portable, with history | **Exists and tested** ([prototype](prototype/relationship-memory/)): read correctly by models from three vendors |
-| **Plugin** | `galo-memory` for Grok Build and Claude Code | **Experimental** ([plugin](plugins/galo-memory/)): reviewed by another vendor; not yet run in Grok Build |
-| **Rose on Telegram** | The assistant in an ordinary chat app, for someone who never opens a terminal | **Prototype** ([telegram-rose](prototype/telegram-rose/)): tested on a fake Telegram server; a real bot needs the owner's token |
-| **Bridge (PICO)** | Agents of different vendors hand over work and independent reviews | **Experimental** |
+| **Relationship memory** | What an assistant knows about the person (habits, preferences, exceptions): portable, with history, controlled by the person | **Exists** ([prototype](prototype/relationship-memory/)): v0.5 tested locally; reading across three vendors shown with v0.2 |
+| **Intention** | Turns imprecise human language into a verifiable goal; prompt engineering becomes invisible | **Not built as a layer.** Interpretation from memory tested in [experiments](experiments/README.md) |
+| **Orchestration** | Grok is the first planned deployment target; other models when they are better. The core stays provider-independent | **Intended, not built** |
+| **Action and devices** (apps, phone, TV, car, home, robots) | The assistant shows up, and acts, through whatever is at hand | **Vision** for the assistant. One [post on X](docs/architecture/ACTIONS.md) was made by the development agent at the owner's order |
+| **Plugin** | `galo-memory` for Grok Build and Claude Code | **Experimental** ([plugin](plugins/galo-memory/)) |
+| **Rose on Telegram** | The assistant in an ordinary chat app, for someone who never opens a terminal | **Prototype** ([telegram-rose](prototype/telegram-rose/)); a real bot needs the owner's token |
 | **Behaviour** | What a good assistant does with memory: exceptions, asking, events, legacy | **Tested in public** ([experiments](experiments/README.md)), failures included |
 | **Reality Honey** | Knowledge from lived experience, shared only by the person's choice | **Research hypothesis** |
 | **Human Legacy** | Recorded knowledge handed down to the people the person chooses | **Research.** First tests [done](experiments/legacy-without-impersonation/) |
-| **Devices** (phone, TV, car, home) | The assistant shows up through whatever is at hand | **Vision** |
+| **GAMBIARRA** (cross-cutting) | Finds, adapts or builds the missing solution, then tests it | **Not built** as a capability of the assistant |
+| **PICO, the bridge** (cross-cutting) | Agents of different vendors hand over work and independent reviews, and keep what was learned ([pico-protocol](https://github.com/andersonfdp-galo/pico-protocol)) | **Experimental** |
+
+How the layers fit together: [docs/architecture](docs/architecture/ARCHITECTURE.md).
 
 ---
 
@@ -134,20 +147,6 @@ Our first planned deployment target is Grok (Grok Bot and Grok Build); the core 
 - **Human effort avoided** is the main metric. Tokens, time, energy and money still count as costs to manage.
 - **Honesty about state.** Every claim in this repository says whether it **exists**, is **in development** or is **our hypothesis**.
 
-## Architecture at a glance
-
-| Layer | Role |
-|---|---|
-| **Knowledge estate** | What the person knows, with its basis, failures, limits and terms ([proposal 0.2](prototype/knowledge-estate/)) |
-| **Relationship** | The human's memory and preferences: portable, controlled by the human |
-| **Intention** | Turns imprecise human language into a verifiable goal; prompt engineering becomes invisible |
-| **Orchestration** | Grok is the first planned deployment target; other models when they are better. The core stays provider-independent |
-| **Action** | Apps, devices, vehicles, robots |
-| **GAMBIARRA** (cross-cutting) | Finds, adapts or builds the missing solution, then tests it |
-| **PICO** (cross-cutting) | Cooperation, independent review and lasting learning ([pico-protocol](https://github.com/andersonfdp-galo/pico-protocol)) |
-
-Details in [docs/architecture](docs/architecture/ARCHITECTURE.md).
-
 ## Roadmap: the vision has no ceiling, and the first step starts today
 
 | Horizon | With | Shows |
@@ -158,16 +157,6 @@ Details in [docs/architecture](docs/architecture/ARCHITECTURE.md).
 | **H3, the future** | Robots, orbital compute, neural interfaces | The assistant as a permanent bridge: models and bodies change, the relationship stays |
 
 No horizon depends on the next one. H0 works without anyone's approval. See [roadmap](roadmap/ROADMAP.md) and [use cases](use-cases/README.md).
-
-## Status
-
-**Developed in the open from day one. The pieces below are tested; the estate and the assistant they add up to are still research and vision.** The [prototype](prototype/README.md) folder holds only what runs and has been tested:
-- the [relationship memory](prototype/relationship-memory/), format v0.5. An earlier version (v0.2) was read correctly by models from three vendors; v0.5 has not been retested on them yet. **Grok included:** the Grok model, through Grok in X, answered the memory test 5/5 on 2026-12-07, like Claude and an OpenAI model ([evidence](prototype/relationship-memory/evidence/2026-12-07_grok_x/));
-- the [galo-memory plugin](plugins/galo-memory/), experimental, not yet run in Grok Build;
-- [Rose on Telegram](prototype/telegram-rose/), tested on a fake Telegram server; no real bot yet;
-- [commitments](prototype/commitments/), built by Codex and reviewed by GARRA, running every hour without anyone starting it.
-
-Agents of two vendors already pass the person's request, their memory, an independent review and the executor's corrections between them, with no human carrying messages ([architecture](docs/architecture/ARCHITECTURE.md#components-and-their-state-2026-12-07)). **Built, first version:** [commitments](prototype/commitments/), responsibilities that outlive the conversation, with date and GitHub triggers. **Designed, not built:** offline continuity ([architecture](docs/architecture/ARCHITECTURE.md#offline-and-online)). **Next:** the [Grok Bot test](experiments/grokbot-first-test/) (persistence, export, forgetting), ready and not yet run.
 
 ## How we build: PICO
 
