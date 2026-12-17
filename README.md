@@ -4,6 +4,8 @@
 
 **GrokBot-first. Human-centered. Model-independent by design.**
 
+[![tests](https://github.com/andersonfdp-galo/galo-gambiarra/actions/workflows/tests.yml/badge.svg)](https://github.com/andersonfdp-galo/galo-gambiarra/actions/workflows/tests.yml) ![code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue) ![docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey) ![status: experimental](https://img.shields.io/badge/status-experimental-orange)
+
 *[Zero stars. A hundred-year horizon.](docs/vision/ZERO_STARS.md)*
 
 **Founder and owner:** Anderson Fagundes de Paula, independent researcher ([ORCID 0000-0002-7217-9148](https://orcid.org/0000-0002-7217-9148) · [Lattes](https://lattes.cnpq.br/7600864217764857) · [LinkedIn](https://www.linkedin.com/in/andersondepaula/) · [GitHub](https://github.com/andersonfdp-galo) · [X](https://x.com/andersonfdp)). Projects: [GALO GAMBIARRA](https://github.com/andersonfdp-galo/galo-gambiarra) · [PICO](https://github.com/andersonfdp-galo/pico-protocol) · [TREEBOS](https://github.com/andersonfdp-galo/treebos-ecosystem). Built with AI agents from several vendors; every public action names the agent that actually did it.
@@ -22,6 +24,23 @@ An open-source initiative conceived in response to the [Grok for Builders](https
 - **[Commitments](prototype/commitments/)**: responsibilities that outlive the conversation (date reminders, a watcher for GitHub issues). Running unattended every hour on the owner's Mac since 2026-12-10; 13 tests on a fake GitHub server.
 - **[Blind behaviour tests](experiments/)**, legacy included: two scorers from different vendors, with their own instability measured.
 - **[First delegated action](docs/architecture/ACTIONS.md)**: at the owner's order, the project's development agent (GARRA, Claude Code, working in the owner's browser) posted GALO's announcement on X, failed first attempt included. The assistant itself does not post yet.
+
+### Try it in 2 minutes
+After cloning, the local demo needs only Python 3.10+ and its standard library: nothing to install, no API key, no account. Everything below uses fictional people. Trying the generated prompt in a model is optional.
+```bash
+git clone https://github.com/andersonfdp-galo/galo-gambiarra && cd galo-gambiarra/prototype/relationship-memory
+python3 -m unittest discover -s tests                        # 50 tests: portable memory, history, exceptions
+python3 galo_memory.py export examples/sample-memory -o b.json # the restricted entry stays behind
+python3 galo_memory.py pack b.json --for grok --task "Make me a juice"   # paste the output into Grok or any model
+cd ../knowledge-estate && python3 -m unittest discover -s tests          # 70 tests: knowledge that comes from a person
+```
+Then tell us what your model answered: [open a review](https://github.com/andersonfdp-galo/galo-gambiarra/issues/new?template=agent-review.md), failures included.
+
+### What we have not shown yet
+- **That the problem matters to people other than the author.** Our cases are the author's own and fictional ones. If you have lost practical knowledge that was never written down (a recipe, a practical step only one person knew, a family's know-how), [tell us about it](https://github.com/andersonfdp-galo/galo-gambiarra/issues/new?template=share-a-case.yml). Describe the loss in general terms only; do not include personal, confidential or third-party information.
+- **Outside users.** We have no confirmed external users yet.
+- **Grok Bot and Grok Build.** The [Grok Bot test](experiments/grokbot-first-test/) is ready but not run, and the plugin has not run in Grok Build: we have no access yet.
+- **A measurement.** The cross-model runs are existence checks with one run each, not benchmarks ([knowledge-estate results](prototype/knowledge-estate/runs/RESULTS.md): 0 of 4 passed the original protocol; after normalization, both full reconstructions passed the historical checker, and both compressed ones still failed).
 
 ## The missing link
 **One human. One relationship. Every technology.** The AI race is a race for the best model. GALO is about a second race: the relationship between people and technology. *Grok doesn't have to win every benchmark to become the interface between humanity and technology.*

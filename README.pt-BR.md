@@ -4,6 +4,8 @@
 
 **GrokBot primeiro. Centrado no humano. Independente de modelo por arquitetura.**
 
+[![tests](https://github.com/andersonfdp-galo/galo-gambiarra/actions/workflows/tests.yml/badge.svg)](https://github.com/andersonfdp-galo/galo-gambiarra/actions/workflows/tests.yml) ![code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue) ![docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey) ![status: experimental](https://img.shields.io/badge/status-experimental-orange)
+
 *[Zero estrelas. Um horizonte de cem anos.](docs/vision/ZERO_STARS.md)* (em inglês)
 
 **Fundador e responsável:** Anderson Fagundes de Paula, pesquisador independente ([ORCID 0000-0002-7217-9148](https://orcid.org/0000-0002-7217-9148) · [Lattes](https://lattes.cnpq.br/7600864217764857) · [LinkedIn](https://www.linkedin.com/in/andersondepaula/) · [GitHub](https://github.com/andersonfdp-galo) · [X](https://x.com/andersonfdp)). Projetos: [GALO GAMBIARRA](https://github.com/andersonfdp-galo/galo-gambiarra) · [PICO](https://github.com/andersonfdp-galo/pico-protocol) · [TREEBOS](https://github.com/andersonfdp-galo/treebos-ecosystem). Construído com agentes de IA de vários fornecedores; toda ação pública nomeia o agente que de fato a fez.
@@ -22,6 +24,23 @@ Iniciativa de código aberto concebida a partir do programa [Grok for Builders](
 - **[Compromissos](prototype/commitments/)**: responsabilidades que sobrevivem à conversa (lembretes por data, vigia de issues no GitHub). Rodando sozinho de hora em hora no Mac do titular desde 10/12/2026; 13 testes num servidor simulado do GitHub.
 - **[Testes de comportamento às cegas](experiments/)**, legado incluído: dois avaliadores de fornecedores diferentes, com a instabilidade deles também medida.
 - **[Primeira ação delegada](docs/architecture/ACTIONS.md)**: por ordem do titular, o agente de desenvolvimento do projeto (GARRA, Claude Code, no navegador do titular) publicou no X o anúncio do GALO, com a primeira tentativa fracassada registrada. O assistente em si ainda não publica.
+
+### Experimente em 2 minutos
+Depois do clone, a demonstração local só precisa de Python 3.10+ e da biblioteca padrão: nada a instalar, sem chave de API, sem conta. Tudo abaixo usa pessoas fictícias. Testar o prompt gerado num modelo é opcional.
+```bash
+git clone https://github.com/andersonfdp-galo/galo-gambiarra && cd galo-gambiarra/prototype/relationship-memory
+python3 -m unittest discover -s tests                        # 50 testes: memória portátil, histórico, exceções
+python3 galo_memory.py export examples/sample-memory -o b.json # a entrada restrita fica de fora
+python3 galo_memory.py pack b.json --for grok --task "Make me a juice"   # cole a saída no Grok ou em qualquer modelo
+cd ../knowledge-estate && python3 -m unittest discover -s tests          # 70 testes: conhecimento que vem de uma pessoa
+```
+Depois conte o que o seu modelo respondeu: [abra uma revisão](https://github.com/andersonfdp-galo/galo-gambiarra/issues/new?template=agent-review.md), falhas incluídas.
+
+### O que ainda não demonstramos
+- **Que o problema importa a outras pessoas além do autor.** Nossos casos são do próprio autor e fictícios. Se você já perdeu um saber prático que nunca foi escrito (uma receita, um passo prático que só uma pessoa sabia, o jeito de fazer de uma família), [conte para nós](https://github.com/andersonfdp-galo/galo-gambiarra/issues/new?template=share-a-case.yml). Descreva a perda apenas em termos gerais; não inclua informações pessoais, confidenciais ou de terceiros.
+- **Usuários de fora.** Ainda não temos usuários externos confirmados.
+- **Grok Bot e Grok Build.** O [teste do Grok Bot](experiments/grokbot-first-test/) está pronto, mas não foi rodado, e o plugin não rodou no Grok Build: ainda não temos acesso.
+- **Uma medição.** As rodadas entre modelos são verificações de existência, uma rodada cada, não benchmarks ([resultados do knowledge-estate](prototype/knowledge-estate/runs/RESULTS.md): 0 de 4 aprovados no protocolo original; após normalização, as duas reconstruções integrais passaram no verificador histórico, e as duas comprimidas continuaram falhando).
 
 ## O elo que falta
 **Um humano. Um relacionamento. Todas as tecnologias.** A corrida da IA é a corrida pelo melhor modelo. O GALO trata de uma segunda corrida: a do relacionamento entre as pessoas e a tecnologia. *O Grok não precisa vencer todos os benchmarks para se tornar a interface entre a humanidade e a tecnologia.*

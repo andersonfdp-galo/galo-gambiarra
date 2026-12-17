@@ -1,0 +1,53 @@
+name: Share a case (knowledge that got lost)
+description: Practical knowledge that was never written down and was lost, or almost lost. Helps us check whether the problem we work on is real for people other than us.
+title: "[case] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We are testing a hypothesis, not collecting stories to sell. Your case may show that the problem is smaller than we think; that is useful too.
+
+        **This issue and your GitHub username are public.** Do not include names, health data, addresses, or details that could identify someone indirectly. Do not include confidential information, trade secrets, unpublished results, or anything that belongs to an employer, client, lab or other third party. Describe the kind of knowledge, not the person. Cases may be quoted in the project's research, publications and presentations, with a link to this issue.
+
+        **Esta issue e o seu usuário do GitHub são públicos.** Não inclua nomes, dados de saúde, endereços, detalhes que identifiquem alguém indiretamente, informação confidencial ou que pertença a empregador, cliente, laboratório ou terceiros. Os casos podem ser citados em pesquisas, publicações e apresentações do projeto, com link para esta issue pública.
+
+        **Esta issue y su usuario de GitHub son públicos.** No incluya nombres, datos de salud, direcciones, detalles que identifiquen a alguien indirectamente, información confidencial o que pertenezca a un empleador, cliente, laboratorio o terceros. Los casos pueden citarse en investigaciones, publicaciones y presentaciones del proyecto, con enlace a esta issue pública.
+
+        Portuguese, Spanish and English are all fine.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - Family or home (recipes, repairs, care, crafts)
+        - Lab or research group
+        - Work or trade (farm, kitchen, workshop, office)
+        - Community or culture
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What knowledge was lost or almost lost?
+      description: Example "the exact way my grandmother judged when the dough was ready" or "a practical step in a public method that only one person knew". General terms only; nothing confidential.
+    validations:
+      required: true
+  - type: textarea
+    id: cost
+    attributes:
+      label: What did losing it cost?
+      description: Time to rediscover, failed attempts, money, something that can no longer be done. A rough guess is fine.
+  - type: textarea
+    id: tried
+    attributes:
+      label: Was anything written down, recorded or shared? Why did it not survive?
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Before you submit
+      options:
+        - label: I removed personal data and anything confidential or belonging to third parties.
+          required: true
+        - label: I understand this issue and my GitHub username are public, and I consent to the use of this case in the project's research, including quotations and links to this public issue.
+          required: true
