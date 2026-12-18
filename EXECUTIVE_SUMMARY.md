@@ -9,14 +9,18 @@
 
 **For the assistant layer, Grok doesn't have to win every benchmark to become the interface between people and technology.** An assistant trusted with the relationship (which belongs to the person) can call any intelligence, including a competitor's, when it is better for the task.
 
-## The problem
-Most people will never read a manual, configure an agent or write a prompt. The capability of AI, cars, robots and connected homes stops at that point. Each device brings its own assistant, and each starts from zero.
+## Who prepares a record?
 
-## The proposal: GALO GAMBIARRA
-**One human. One relationship. Every technology.** A personal assistant that:
-1. **Remembers the person.** It keeps an open, portable memory that the person owns. That memory survives any change of model, device, vendor or plan.
+The person can begin with an account, a question or material they already hold. In the proposed workflow, an authorised helper or assistant can prepare a source-linked draft. The person can correct it, leave a gap unresolved, control reuse or discard it. Someone may recover a decision for their own use today without sharing it with anyone. The [planned pilot](RESEARCH.md#6-june-2027-to-may-2028) compares spontaneous and question-assisted recording and explores drafts assembled from existing material. Much of the raw material often exists already, scattered across a person's photos, messages, records and app histories. More in the [founding document](FOUNDATION.md#origem).
+
+## The problem
+A person who wants to find a film should be able to ask for it without knowing which service has it or how to configure an integration. The same problem arises when useful records are scattered across devices.
+
+## The proposed assistant (design goals)
+The following capabilities describe our intended design. Current evidence follows in the next section.
+1. **Remembers the person.** It keeps an open, portable memory that the person owns. We aim to preserve it across changes of model, device, vendor and plan.
 2. **Shows up everywhere.** Phone, computer, TV, car, home devices, whatever is at hand, from any maker.
-3. **Keeps working offline.** It does less without a signal but forgets nothing, and it catches up when the connection returns.
+3. **Keeps working offline.** We aim to keep a limited set of functions available and reconcile changes when the connection returns.
 4. **Uses the best intelligence for each task.** It is GrokBot-first and model-independent by design.
 5. **Builds the bridge when there isn't one (the gambiarra).** It finds, adapts or builds the missing integration, then tests it.
 6. **Reviews before it acts (PICO).** Another agent reviews independently, and the author answers each point.

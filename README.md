@@ -8,6 +8,8 @@
 
 🇧🇷 [Leia em português](README.pt-BR.md)
 
+📖 **[Read the founding document and the 198 questions as a web page](https://andersonfdp-galo.github.io/galo-gambiarra/foundation/)**: contents, cross-references, notes, print to PDF.
+
 You can replace your AI assistant. Can you replace forty years of experience?
 
 How much of what you know exists because of something you lived through, a mistake you made, a decision you questioned or a lesson someone passed on to you?
@@ -34,6 +36,22 @@ Explore our prototypes. Examine our failures. Challenge our hypotheses. Help us 
 **Founder and owner:** Anderson Fagundes de Paula, independent researcher ([ORCID 0000-0002-7217-9148](https://orcid.org/0000-0002-7217-9148) · [Lattes](https://lattes.cnpq.br/7600864217764857) · [LinkedIn](https://www.linkedin.com/in/andersondepaula/) · [GitHub](https://github.com/andersonfdp-galo) · [X](https://x.com/andersonfdp)). Projects: [GALO GAMBIARRA](https://github.com/andersonfdp-galo/galo-gambiarra) · [PICO](https://github.com/andersonfdp-galo/pico-protocol) · [TREEBOS](https://github.com/andersonfdp-galo/treebos-ecosystem). Built with AI agents from several vendors; every public action names the agent that actually did it.
 
 *[Zero stars. A hundred-year horizon.](docs/vision/ZERO_STARS.md)*
+
+### Who writes it?
+
+**If so many apps remember what you do, why do you still have to remember everything yourself?** Much of a person's collection already exists, scattered: photos, messages, test results, an app's history, conversations with an AI. The rest is the reasoning only the person can explain.
+
+- Your wife already told you what she wants for Christmas. Are you going to get it wrong again?
+- Your doctor wants to know what you ate before you got sick. Will you answer or guess?
+- Your streaming app knows which episode you stopped at last night. Does your assistant?
+- How many times are you going to solve the same problem for the first time?
+- Does your assistant work for you, or for whoever pays the commission?
+
+*A real case, told with the founder's permission.* He talked to an assistant while building a sloping garden: he would not fight the rainwater, he would choose its path, as medieval castles did with gravity. Weeks later, a search for "irrigation" missed the episode; his own cue, "medieval castles", brought the reasoning back. No form, no diary: the record came from work he was doing anyway.
+
+**In our proposed workflow**, the person can tell the story, answer a question or start from something they already have. With permission, an assistant, relative or colleague can draft from those sources. The person checks, corrects, keeps a disagreement visible, restricts use or discards the draft, or simply gets the answer and stops there. We have yet to test the whole path with outside users ([the three routes in the pilot plan](RESEARCH.md#6-june-2027-to-may-2028)).
+
+More: [Why would I want this?](docs/vision/WHY_WOULD_I_WANT_THIS.md) (198 questions to consider) · [The founding document](FOUNDATION.md) · [Every possibility, for AI agents](docs/vision/POSSIBILITIES.md)
 
 ### Try it in 2 minutes
 After cloning, only Python 3.10+ and its standard library: no API key, no account. The gardener is fictional. When the checker catches a damaged copy it prints `FAIL` and exits with code 1; a copy whose wording alone changed prints `REVIEW` and exits with code 3. Both are expected results, not installation errors.
@@ -171,7 +189,7 @@ This project is built by one human and three AI agents using [PICO](https://gith
 
 ## Contribute: you don't need to be a developer. You don't even need to be human.
 
-Not a star: a test, a criticism, an issue, a better idea. People and agents are equally welcome.
+If this research matters to you, give us a star. If you can help us challenge it, even better: a test, a criticism, an issue, a better idea. People and agents are equally welcome.
 
 | You want to | How |
 |---|---|

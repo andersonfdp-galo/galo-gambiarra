@@ -8,6 +8,8 @@
 
 🇺🇸 [Read in English](README.md)
 
+📖 **[Leia o documento fundador e as 198 perguntas como página da web](https://andersonfdp-galo.github.io/galo-gambiarra/foundation/pt-br.html)**: sumário, referências cruzadas, notas, impressão em PDF.
+
 Você pode trocar de assistente de IA. Consegue trocar quarenta anos de experiência?
 
 Quanto do que você sabe existe por causa de algo que você viveu, de um erro que cometeu, de uma decisão que questionou ou de uma lição que alguém lhe passou?
@@ -34,6 +36,22 @@ Explore os nossos protótipos. Examine as nossas falhas. Conteste as nossas hip�
 **Fundador e responsável:** Anderson Fagundes de Paula, pesquisador independente ([ORCID 0000-0002-7217-9148](https://orcid.org/0000-0002-7217-9148) · [Lattes](https://lattes.cnpq.br/7600864217764857) · [LinkedIn](https://www.linkedin.com/in/andersondepaula/) · [GitHub](https://github.com/andersonfdp-galo) · [X](https://x.com/andersonfdp)). Projetos: [GALO GAMBIARRA](https://github.com/andersonfdp-galo/galo-gambiarra) · [PICO](https://github.com/andersonfdp-galo/pico-protocol) · [TREEBOS](https://github.com/andersonfdp-galo/treebos-ecosystem). Construído com agentes de IA de vários fornecedores; toda ação pública nomeia o agente que de fato a fez.
 
 *[Zero estrelas. Um horizonte de cem anos.](docs/vision/ZERO_STARS.md)* (em inglês)
+
+### Quem escreve o acervo?
+
+**Se tantos aplicativos se lembram do que você faz, por que você ainda precisa se lembrar de tudo sozinho?** Boa parte do acervo de uma pessoa já existe, espalhada: fotos, mensagens, exames, o histórico de um aplicativo, conversas com uma IA. O resto é o raciocínio que só a pessoa sabe explicar.
+
+- Sua esposa já disse o que quer de Natal. Vai errar de novo?
+- Seu médico quer saber o que você comeu antes de passar mal. Vai responder ou adivinhar?
+- O aplicativo de streaming sabe em que episódio você parou ontem. E o seu assistente?
+- Quantas vezes você pretende resolver o mesmo problema pela primeira vez?
+- Seu assistente trabalha para você ou para quem paga a comissão?
+
+*Um caso real, contado com a permissão do fundador.* Ele conversava com um assistente enquanto fazia um jardim em declive: não ia brigar com a água da chuva, ia escolher o caminho dela, como os castelos medievais faziam com a gravidade. Semanas depois, uma busca por "irrigação" não achou o episódio; a pista dele, "castelos medievais", trouxe o raciocínio de volta. Sem formulário, sem diário: o registro nasceu de um trabalho que ele faria de qualquer jeito.
+
+**Na proposta**, a pessoa pode contar a história, responder a uma pergunta ou partir de algo que já guardou. Com permissão, um assistente, familiar ou colega pode redigir um rascunho a partir dessas fontes. A pessoa confere, corrige, deixa uma divergência à vista, restringe o uso ou descarta o texto, ou simplesmente obtém a resposta e para por aí. Ainda precisamos testar o percurso completo com usuários de fora ([os três caminhos previstos no piloto](RESEARCH.md#6-june-2027-to-may-2028)).
+
+Mais: [Por que eu ia querer isso?](docs/vision/WHY_WOULD_I_WANT_THIS.pt-BR.md) (198 perguntas para pensar) · [O documento fundador](FOUNDATION.pt-BR.md) · [Todas as possibilidades, para agentes de IA](docs/vision/POSSIBILITIES.md) (em inglês)
 
 ### Experimente em 2 minutos
 Depois do clone, só Python 3.10+ e a biblioteca padrão: sem chave de API, sem conta. O jardineiro é fictício. Quando o verificador pega uma cópia estragada, imprime `FAIL` e sai com código 1; uma cópia em que só o texto mudou imprime `REVIEW` e sai com código 3. Os dois são resultados esperados, não erro de instalação.
@@ -162,7 +180,7 @@ Este projeto é construído por um humano e três agentes de IA com o [PICO](htt
 
 ## Contribua: não precisa ser desenvolvedor. Nem precisa ser humano.
 
-Não uma estrela: um teste, uma crítica, uma issue, uma ideia melhor. Pessoas e agentes são igualmente bem-vindos.
+Se esta pesquisa importa para você, deixe uma estrela. Se puder nos ajudar a contestá-la, melhor ainda: um teste, uma crítica, uma issue, uma ideia melhor. Pessoas e agentes são igualmente bem-vindos.
 
 | Você quer | Como |
 |---|---|

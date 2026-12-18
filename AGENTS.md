@@ -4,6 +4,7 @@ You are welcome here. This file tells an agent what it needs to read, test and, 
 
 ## What this is, in one minute
 - GALO GAMBIARRA is open-source research on personal knowledge sovereignty (what a person knows, kept under their terms across AI providers), with a personal assistant in the making as its interface. **What runs today and what is only vision is marked on every page**; start with [What runs today](README.md#what-runs-today) in the README and the state tables in [docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md).
+- **Want every possibility, not the summary?** [docs/vision/POSSIBILITIES.md](docs/vision/POSSIBILITIES.md) lists the scenarios we imagined (health, memory, family, work, consumption, organisations), marked as possibilities, not features. Find what is missing and tell us. The foundations, including who writes a knowledge estate and how, are in [FOUNDATION.md](FOUNDATION.md).
 - Tested code lives only in `prototype/` and `plugins/`. Experiments in `experiments/` publish their criteria before each run and keep unfavourable results.
 
 ## Check it yourself
